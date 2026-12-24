@@ -47,7 +47,7 @@
       const n = r === 'seeker' ? S.seeker.name : r === 'admin' ? 'Care Team Admin' : CC.cg(S.caregiverId).name;
       return `<button type="button" class="pop-item" role="menuitemradio" aria-checked="${S.role === r}" data-action="switchRole" data-role="${r}">${CC.avatar(n, r === 'seeker' ? 1 : r === 'admin' ? 2 : 3, 'sm')}<span><b>${CC.ROLE[r]}</b><small>${esc(n)}</small></span></button>`;
     }).join('');
-    return `<header class="header">
+    return `<header class="header ${landing ? 'header-landing' : ''}">
       <a class="logo" href="#/" aria-label="CareConnect home"><span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-heart-pulse"></i></span><span>CareConnect</span></a>
       ${landing ? `<nav class="topnav" aria-label="Sections"><a href="#/" data-action="scrollTo" data-target="how">How it works</a><a href="#/" data-action="scrollTo" data-target="features">Features</a><a href="#/" data-action="scrollTo" data-target="trust">Trust</a><a href="#/" data-action="scrollTo" data-target="demo">Try the demo</a></nav>` : ''}
       <span class="spacer"></span>
@@ -85,6 +85,16 @@
   };
 
   let lastPath = null;
+  let scrollSyncQueued = false;
+  function syncHeaderScroll() {
+    if (scrollSyncQueued) return;
+    scrollSyncQueued = true;
+    window.requestAnimationFrame(() => {
+      document.querySelector('.header')?.classList.toggle('is-scrolled', window.scrollY > 28);
+      scrollSyncQueued = false;
+    });
+  }
+  window.addEventListener('scroll', syncHeaderScroll, { passive: true });
   CC.render = () => {
     const { path, q } = CC.parse();
     CC.destroyCharts();
@@ -97,6 +107,7 @@
     const app = document.getElementById('app');
     app.innerHTML = `${landing ? `<div class="demo-banner">${CC.t('Competition prototype for Social Care and Well-being. Caregivers, families and data shown here are fictional.')}</div>` : ''}${header(def)}
       <div class="layout ${landing ? 'noside' : ''}">${landing ? '' : sidebar(def, path)}<main id="main" tabindex="-1">${body}</main></div>${landing ? landingBottom() : bottomNav(def, path)}${CC.compareBar && !landing ? CC.compareBar(path) : ''}`;
+    syncHeaderScroll();
     document.title = (def.title ? CC.t(def.title) + ' · ' : '') + 'CareConnect';
     const description = document.querySelector('meta[name="description"]');
     const ogTitle = document.querySelector('meta[property="og:title"]');
