@@ -27,7 +27,7 @@
       </div>
     </div></section>
 
-    <section class="care-gallery" aria-label="Moments of care">
+    <section class="care-gallery" aria-label="${CC.t('Moments of care')}">
       <div class="care-gallery-in">
         <div class="care-gallery-head"><div><span class="eyebrow">CARE, IN EVERYDAY MOMENTS</span><h2>Good care starts with being there.</h2></div><p>Small moments of support help people feel safer, more connected and more at home.</p></div>
         <div class="care-gallery-grid">
