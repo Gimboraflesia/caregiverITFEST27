@@ -149,5 +149,5 @@
     back.addEventListener('click', (e) => { if (e.target === back || e.target.closest('a') || e.target.closest('[data-close]')) back.remove(); });
   };
   CC.actions.printPage = () => window.print();
-  CC.actions.toggleLanguage = () => { CC.setLanguage(CC.language() === 'id' ? 'en' : 'id'); CC._exHash = null; document.querySelectorAll('#app *').forEach((el) => { delete el.__ccOriginal; }); CC.render(); };
+  CC.actions.toggleLanguage = () => { CC.setLanguage(CC.language() === 'id' ? 'en' : 'id'); CC._exHash = null; CC.render(); };
 })();
