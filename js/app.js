@@ -107,6 +107,9 @@
     CC.icons();
     if (def.after) { try { def.after(params, q); } catch (e) { console.error(e); } }
     CC.translate(document.body);
+    const lang = CC.language();
+    const toggle = document.querySelector('[data-action="toggleLanguage"]');
+    if (toggle) { toggle.innerHTML = `${lang === 'id' ? 'EN' : 'ID'}<span>${lang === 'id' ? 'English' : 'Bahasa'}</span>`; toggle.setAttribute('aria-label', CC.t(lang === 'id' ? 'Switch to English' : 'Switch to Indonesian')); }
     if (lastPath !== path) { window.scrollTo(0, 0); lastPath = path; if (CC._focusMain) document.getElementById('main').focus({ preventScroll: true }); }
     CC._focusMain = true;
   };
@@ -146,5 +149,5 @@
     back.addEventListener('click', (e) => { if (e.target === back || e.target.closest('a') || e.target.closest('[data-close]')) back.remove(); });
   };
   CC.actions.printPage = () => window.print();
-  CC.actions.toggleLanguage = () => { CC.setLanguage(CC.language() === 'id' ? 'en' : 'id'); CC._exHash = null; CC.render(); };
+  CC.actions.toggleLanguage = () => { CC.setLanguage(CC.language() === 'id' ? 'en' : 'id'); CC._exHash = null; document.querySelectorAll('#app *').forEach((el) => { delete el.__ccOriginal; }); CC.render(); };
 })();
