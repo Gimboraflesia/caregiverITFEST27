@@ -18,13 +18,13 @@
           <div class="stat"><b>1</b><span>shared record for the whole family</span></div>
         </div>
       </div>
-      <div class="hero-card" aria-label="Example compatibility score">
+      <div class="hero-visual"><img class="hero-photo" src="https://images.unsplash.com/photo-1765896387398-1e1ae8d2eb85?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt="${CC.language() === 'id' ? 'Pendamping berbagi momen hangat bersama lansia' : 'Caregiver sharing a warm moment with an older adult'}" fetchpriority="high" decoding="async"><span class="hero-photo-note">${I('heart-handshake', 'sm')} ${CC.language() === 'id' ? 'Kehadiran kecil, dampak besar' : 'Small moments, lasting care'}</span><div class="hero-card" aria-label="Example compatibility score">
         <div class="row top between"><div class="row">${CC.avatar(cg.name, cg.tone, 'lg')}<div><h3>${esc(cg.name)}</h3><p class="muted small">${esc(CC.category('elderly').name)} · ${esc(CC.areaLabel('tebet'))}</p>${CC.verifyBadge(cg)}</div></div></div>
-        <div class="row mt-16" style="gap:22px;align-items:center;flex-wrap:wrap">${CC.ring(m.factors, m.total, { size: 150, stroke: 14, big: true, label: 'compatibility' })}
+        <div class="row mt-16 hero-score" style="gap:18px;align-items:center;flex-wrap:wrap">${CC.ring(m.factors, m.total, { size: 122, stroke: 12, big: true, label: 'compatibility' })}
           <div class="col gap-8 grow" style="min-width:200px">${m.strengths.slice(0, 3).map((f) => `<div class="reason">${I('circle-check', 'sm')}<span>${esc(f.text)}</span></div>`).join('')}${m.gaps.slice(0, 1).map((f) => `<div class="reason gap">${I('circle-alert', 'sm')}<span>${esc(f.text)}</span></div>`).join('')}</div></div>
         <div class="passport-strip">${I('id-card', 'lg')}<div><b>Care Profile Passport</b><p class="small muted">Care style, routines, boundaries and checks in one place.</p></div></div>
         <p class="xs muted mt-8">Sample score for a family in Tebet looking for weekday morning care for a parent with memory loss, on a Rp 80.000 hourly budget.</p>
-      </div>
+      </div></div>
     </div></section>
 
     <section class="care-gallery" aria-label="${CC.t('Moments of care')}">
