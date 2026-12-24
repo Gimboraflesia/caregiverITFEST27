@@ -95,7 +95,7 @@
     let body;
     try { body = CC.guard(def.roles) || def.render(params, q); } catch (e) { console.error(e); body = CC.empty('triangle-alert', 'Something went wrong on this page', 'Reload the page. If it continues, use Reset demo data in the role menu.'); }
     const app = document.getElementById('app');
-    app.innerHTML = `${landing ? '<div class="demo-banner">Competition prototype for Social Care and Well-being. Caregivers, families and data shown here are fictional.</div>' : ''}${header(def)}
+    app.innerHTML = `${landing ? `<div class="demo-banner">${CC.t('Competition prototype for Social Care and Well-being. Caregivers, families and data shown here are fictional.')}</div>` : ''}${header(def)}
       <div class="layout ${landing ? 'noside' : ''}">${landing ? '' : sidebar(def, path)}<main id="main" tabindex="-1">${body}</main></div>${landing ? landingBottom() : bottomNav(def, path)}${CC.compareBar && !landing ? CC.compareBar(path) : ''}`;
     document.title = (def.title ? CC.t(def.title) + ' · ' : '') + 'CareConnect';
     const description = document.querySelector('meta[name="description"]');
