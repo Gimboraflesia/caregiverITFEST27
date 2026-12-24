@@ -98,6 +98,19 @@
     if (text === 'View passport') return 'Lihat paspor';
     if ((m = text.match(/^Speaks (.+)\.$/))) return `Berbahasa ${listId(m[1])}.`;
     if ((m = text.match(/^Available for every day and shift you need\.$/))) return 'Tersedia setiap hari dan pada shift yang Anda butuhkan.';
+    if ((m = text.match(/^Elderly care · (.+)$/))) return `Perawatan lansia · ${m[1]}`;
+    if ((m = text.match(/^Care Compatibility Score,?$/))) return 'Skor Kecocokan Perawatan';
+    if ((m = text.match(/^Example compatibility score$/))) return 'Contoh skor kecocokan';
+    if ((m = text.match(/^CARE, IN EVERYDAY MOMENTS$/))) return 'KEPEDULIAN DALAM KESEHARIAN';
+    if ((m = text.match(/^Sample score for a family in (.+) looking for weekday morning care for a parent with memory loss, on a (.+) hourly budget\.$/))) return `Contoh skor untuk keluarga di ${m[1]} yang mencari perawatan pagi di hari kerja bagi orang tua dengan gangguan ingatan, dengan anggaran ${m[2]} per jam.`;
+    if ((m = text.match(/^Works in (.+)\. Available for every day and shift you need\. Serves (.+)\. Covers (\d+) of (\d+) care needs\. Not listed: (.+)\.$/))) return `Melayani ${CC.t(m[1])}. Tersedia setiap hari dan pada waktu yang Anda butuhkan. Melayani area ${CC.t(m[2])}. Memenuhi ${m[3]} dari ${m[4]} kebutuhan perawatan. Belum mencakup: ${CC.t(m[5])}.`;
+    if ((m = text.match(/^Works in (.+)\. Available for every day and at the times you need\. Serves (.+)\. Covers (\d+) of (\d+) care needs\. Not listed: (.+)\.$/))) return `Melayani ${CC.t(m[1])}. Tersedia setiap hari dan pada waktu yang Anda butuhkan. Melayani area ${CC.t(m[2])}. Memenuhi ${m[3]} dari ${m[4]} kebutuhan perawatan. Belum mencakup: ${listId(m[5])}.`;
+    if ((m = text.match(/^This page is for the (.+) role$/))) return `Halaman ini khusus untuk peran ${CC.t(m[1])}`;
+    if ((m = text.match(/^You are viewing as (.+)\. Switch roles to continue\. No login is needed in this demo\.$/))) return `Anda sedang melihat sebagai ${CC.t(m[1])}. Ganti peran untuk melanjutkan. Demo ini tidak memerlukan login.`;
+    if ((m = text.match(/^Switch to (.+)$/))) return `Beralih ke ${CC.t(m[1])}`;
+    if ((m = text.match(/^Welcome back, (.+)!$/))) return `Selamat datang kembali, ${m[1]}!`;
+    if ((m = text.match(/^Good (morning|afternoon|evening), (.+)!$/))) return `${({ morning: 'Selamat pagi', afternoon: 'Selamat siang', evening: 'Selamat malam' }[m[1]])}, ${m[2]}!`;
+    if ((m = text.match(/^(.+) caregiver found$/))) return `${m[1]} pendamping ditemukan`;
     if ((m = text.match(/^Speaks (.+)\.$/))) return `Berbahasa ${m[1].split(/,\s*|\s+and\s+/).map((x) => ({ Indonesian: 'Indonesia', English: 'Inggris', Javanese: 'Jawa', Sundanese: 'Sunda', Mandarin: 'Mandarin', Arabic: 'Arab' }[x] || x)).join(', ')}.`;
     if ((m = text.match(/^Works in (.+)\.$/))) return `Melayani ${CC.t(m[1])}.`;
     if ((m = text.match(/^Available every day and at the times you need\.$/))) return 'Tersedia setiap hari dan pada waktu yang Anda butuhkan.';
@@ -230,6 +243,15 @@
     .replace(/^Berbahasa (.+)\.$/, 'Speaks $1.')
     .replace(/^Tersedia setiap hari dan pada waktu yang Anda butuhkan\.$/, 'Available every day and at the times you need.')
     .replace(/^Tersedia pada setiap hari dan shift yang Anda butuhkan\.$/, 'Available for every day and shift you need.')
+    .replace(/^Melayani (.+)\. Tersedia setiap hari dan pada waktu yang Anda butuhkan\. Melayani area (.+)\. Memenuhi (\d+) dari (\d+) kebutuhan perawatan\. Belum mencakup: (.+)\.$/, 'Works in $1. Available every day and at the times you need. Serves $2. Covers $3 of $4 care needs. Not listed: $5.')
+    .replace(/^Elderly care · Tebet$/, 'Elderly care · Tebet')
+    .replace(/^Halaman ini khusus untuk peran (.+)$/, 'This page is for the $1 role')
+    .replace(/^Anda sedang melihat sebagai (.+)\. Ganti peran untuk melanjutkan\. Demo ini tidak memerlukan login\.$/, 'You are viewing as $1. Switch roles to continue. No login is needed in this demo.')
+    .replace(/^Beralih ke (.+)$/, 'Switch to $1')
+    .replace(/^Selamat datang kembali, (.+)!$/, 'Welcome back, $1!')
+    .replace(/^Selamat pagi, (.+)!$/, 'Good morning, $1!')
+    .replace(/^Selamat siang, (.+)!$/, 'Good afternoon, $1!')
+    .replace(/^Selamat malam, (.+)!$/, 'Good evening, $1!')
     .replace(/^Tidak mencantumkan (.+)\. Melayani area (.+) dan (\d+) area lainnya\.$/, 'Does not list $1. Serves $2 and $3 more.')
     .replace(/^Tidak mencantumkan (.+)\. Melayani area (.+)\.$/, 'Does not list $1. Serves $2.')
     .replace(/^Tidak mencantumkan (.+)\. Melayani (.+) dan (\d+) area lainnya\.$/, 'Does not list $1. Serves $2 and $3 more.')
