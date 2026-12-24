@@ -73,6 +73,11 @@
     if (text === 'View passport') return 'Lihat paspor';
     if ((m = text.match(/^Speaks (.+)\.$/))) return `Berbahasa ${listId(m[1])}.`;
     if ((m = text.match(/^Available for every day and shift you need\.$/))) return 'Tersedia setiap hari dan pada shift yang Anda butuhkan.';
+    if ((m = text.match(/^Speaks (.+)\.$/))) return `Berbahasa ${m[1].split(/,\s*|\s+and\s+/).map((x) => ({ Indonesian: 'Indonesia', English: 'Inggris', Javanese: 'Jawa', Sundanese: 'Sunda', Mandarin: 'Mandarin', Arabic: 'Arab' }[x] || x)).join(', ')}.`;
+    if ((m = text.match(/^Works in (.+)\.$/))) return `Melayani ${CC.t(m[1])}.`;
+    if ((m = text.match(/^Available every day and at the times you need\.$/))) return 'Tersedia setiap hari dan pada waktu yang Anda butuhkan.';
+    if ((m = text.match(/^Not available on (.+)\.$/))) return `Tidak tersedia pada ${m[1].replace(/Mon/g, 'Sen').replace(/Tue/g, 'Sel').replace(/Wed/g, 'Rab').replace(/Thu/g, 'Kam').replace(/Fri/g, 'Jum').replace(/Sat/g, 'Sab').replace(/Sun/g, 'Min')}.`;
+    if ((m = text.match(/^Serves (.+)\.$/))) return `Melayani area ${CC.t(m[1])}.`;
     if ((m = text.match(/^Not available on (.+)\.$/))) return `Tidak tersedia pada ${m[1]}.`;
     if ((m = text.match(/^No specific care needs selected, so this factor is neutral\.$/))) return 'Belum ada kebutuhan khusus yang dipilih, jadi faktor ini netral.';
     if ((m = text.match(/^No schedule chosen, so this factor is neutral\.$/))) return 'Belum ada jadwal yang dipilih, jadi faktor ini netral.';
@@ -189,7 +194,22 @@
     ['Mengapa skor','Why'],['Lihat rincian lengkap','See the full breakdown'],['Melayani perawatan lansia.','Works in elderly care.'],['Sangat cocok','Strong match'],['Cukup cocok','Partial match'],['Terverifikasi penuh','Fully verified'],['Terverifikasi','Verified'],['Baru','New'],['pendamping ditemukan','caregivers found'],['dinilai untuk','scored for'],['dari 3 dipilih','of 3 selected'],['Tidak tersedia pada Sen, Sel, Kam.','Not available on Mon, Tue, Thu.'],['Melayani area Menteng.','Serves Menteng.'],['Melayani Menteng.','Serves Menteng.'],['Melayani Tebet, Pasar Minggu dan 1 area lainnya.','Serves Tebet, Pasar Minggu and 1 more.'],['Berbahasa Indonesia, Inggris.','Speaks Indonesian, English.'],['Tersedia setiap hari dan pada waktu yang Anda butuhkan.','Available every day and at the times you need.'],['Tersedia pada setiap hari dan shift yang Anda butuhkan.','Available for every day and shift you need.']
     ,['pendamping ditemukan','caregivers found'],['dinilai untuk','scored for'],['Rp 90.000/jam','Rp 90.000/hour'],['Rp 85.000/jam','Rp 85.000/hour'],['Rp 120.000/jam','Rp 120.000/hour'],['Rp 100.000/jam','Rp 100.000/hour'],['Rp 110.000/jam','Rp 110.000/hour'],['Rp 70.000/jam','Rp 70.000/hour'],['Rp 55.000/jam','Rp 55.000/hour'],['Rp 75.000/jam','Rp 75.000/hour'],['Rp 105.000/jam','Rp 105.000/hour'],['Rp 65.000/jam','Rp 65.000/hour']
   ]);
-  CC.en = (text) => englishForIndonesian[text] || englishApprox.get(text) || text;
+  CC.en = (text) => englishForIndonesian[text] || englishApprox.get(text) || text
+    .replace(/^(.+) pendamping ditemukan · dinilai untuk (.+)$/, '$1 caregivers found · scored for $2')
+    .replace(/^(.+) pendamping ditemukan$/, '$1 caregivers found')
+    .replace(/^([\d.]+)\/jam$/, '$1/hour').replace(/^([\d.]+) per jam$/, '$1/hour')
+    .replace(/^([\d.]+) tahun$/, '$1 years')
+    .replace(/^Tidak tersedia pada (.+)\.$/, 'Not available on $1.')
+    .replace(/^Melayani area (.+)\.$/, 'Serves $1.')
+    .replace(/^Melayani (.+)\.$/, 'Works in $1.')
+    .replace(/^Berbahasa (.+)\.$/, 'Speaks $1.')
+    .replace(/^Tersedia setiap hari dan pada waktu yang Anda butuhkan\.$/, 'Available every day and at the times you need.')
+    .replace(/^Tersedia pada setiap hari dan shift yang Anda butuhkan\.$/, 'Available for every day and shift you need.')
+    .replace(/^Tidak mencantumkan (.+)\. Melayani area (.+) dan (\d+) area lainnya\.$/, 'Does not list $1. Serves $2 and $3 more.')
+    .replace(/^Tidak mencantumkan (.+)\. Melayani area (.+)\.$/, 'Does not list $1. Serves $2.')
+    .replace(/^Tidak mencantumkan (.+)\. Melayani (.+) dan (\d+) area lainnya\.$/, 'Does not list $1. Serves $2 and $3 more.')
+    .replace(/^Tidak mencantumkan (.+)\. Melayani (.+)\.$/, 'Does not list $1. Serves $2.')
+    .replace(/^Tidak mencantumkan (.+)\.$/, 'Does not list $1.');
   CC.setLanguage = (lang) => { try { localStorage.setItem('cc-language', lang); } catch (_) {} document.documentElement.lang = lang; };
   CC.translate = (root) => {
     const id = CC.language() === 'id'; document.documentElement.lang = id ? 'id' : 'en';
@@ -224,6 +244,7 @@
   CC.dayLabel = (id) => { const v = (CC.data.days.find((d) => d[0] === id) || [0, id])[1]; return CC.language() === 'id' ? ({ Mon:'Sen', Tue:'Sel', Wed:'Rab', Thu:'Kam', Fri:'Jum', Sat:'Sab', Sun:'Min' }[v] || v) : v; };
   CC.shiftLabel = (id) => { const v = (CC.data.shifts.find((d) => d[0] === id) || [0, id])[1]; return CC.language() === 'id' ? ({ Morning:'Pagi', Afternoon:'Siang', Evening:'Sore', Overnight:'Malam' }[v] || v) : v; };
   CC.areaLabel = (id) => (CC.data.areas.find((d) => d[0] === id) || [0, id])[1];
+  CC.localizedLanguages = (langs) => (langs || []).map((name) => CC.t(name)).join(', ');
   CC.daysLabel = (arr) => (arr.length === 5 && ['mon', 'tue', 'wed', 'thu', 'fri'].every((d) => arr.includes(d)) ? (CC.language() === 'id' ? 'Sen–Jum' : 'Mon–Fri') : arr.length === 7 ? (CC.language() === 'id' ? 'Setiap hari' : 'Every day') : arr.map(CC.dayLabel).join(', '));
 
   CC.STATUS = {
