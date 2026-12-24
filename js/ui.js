@@ -45,6 +45,8 @@
     text = String(text == null ? '' : text);
     if (CC.language() !== 'id') return text;
     if (translations[text]) return translations[text];
+    let m;
+    const listId = (value) => value.split(/,\s*|\s+and\s+/).map((item) => CC.t(item)).join(', ');
     if (text === 'Care Compatibility Score') return 'Skor Kecocokan Perawatan';
     if (text === 'Fully verified') return 'Terverifikasi penuh';
     if (text === 'Verified') return 'Terverifikasi';
@@ -86,8 +88,6 @@
     if (text === 'Care category') return 'Kategori perawatan';
     if (text === 'Search and filter caregivers') return 'Cari dan saring pendamping';
     if (text === 'Name, skill, area… e.g. dementia, infant, Tebet') return 'Nama, keahlian, area… misalnya demensia, bayi, Tebet';
-    let m;
-    const listId = (value) => value.split(/,\s*|\s+and\s+/).map((item) => CC.t(item)).join(', ');
     if ((m = text.match(/^Covers (\d+) of (\d+) care needs\. Not listed: (.+)\.$/))) return `Memenuhi ${m[1]} dari ${m[2]} kebutuhan perawatan. Belum mencakup: ${listId(m[3])}.`;
     if ((m = text.match(/^Covers all (\d+) care needs you selected, including (.+)\.$/))) return `Memenuhi semua ${m[1]} kebutuhan perawatan yang dipilih, termasuk ${listId(m[2])}.`;
     if ((m = text.match(/^Does not list (.+)\. Serves (.+) and (\d+) more\.$/))) return `Tidak mencantumkan ${CC.t(m[1])}. Melayani ${CC.t(m[2])} dan ${m[3]} area lainnya.`;
@@ -112,10 +112,9 @@
     if ((m = text.match(/^(.+) years?$/))) return `${m[1]} tahun`;
     if ((m = text.match(/^(.+)\/hour$/))) return `${m[1]} per jam`;
     if ((m = text.match(/^English,? ?(.*)$/))) return `Inggris${m[1] ? ', ' + CC.t(m[1]) : ''}`;
-    if (text === 'Indonesian') return 'Indonesia';
-    if (text === 'English') return 'Inggris';
-    if (text === 'Javanese') return 'Jawa';
-    if (text === 'Sundanese') return 'Sunda';
+    const languageNames = { Indonesian: 'Indonesia', English: 'Inggris', Javanese: 'Jawa', Sundanese: 'Sunda', Arabic: 'Arab', Mandarin: 'Mandarin' };
+    if (languageNames[text]) return languageNames[text];
+    if (/^(Indonesian|English|Javanese|Sundanese|Mandarin|Arabic)(,\s*(Indonesian|English|Javanese|Sundanese|Mandarin|Arabic))*$/.test(text)) return text.split(/,\s*/).map((name) => languageNames[name]).join(', ');
     if ((m = text.match(/^(.+)and (\d+) more$/))) return `${CC.t(m[1])} dan ${m[2]} lainnya`;
     if ((m = text.match(/^Does not list (.+)\. Serves (.+) and (\d+) more\.$/))) return `Tidak mencantumkan ${CC.t(m[1])}. Melayani ${CC.t(m[2])} dan ${m[3]} area lainnya.`;
     if ((m = text.match(/^(.+) found · scored for (.+)$/))) return `${CC.t(m[1])} ditemukan · dinilai untuk ${m[2]}`;
@@ -202,6 +201,7 @@
     if (text === 'Javanese') return 'Jawa';
     if (text === 'Sundanese') return 'Sunda';
     if (text === 'Arabic') return 'Arab';
+    if (/^(Indonesian|English|Javanese|Sundanese|Mandarin|Arabic)(,\s*(Indonesian|English|Javanese|Sundanese|Mandarin|Arabic))*$/.test(text)) return text.split(/,\s*/).map((name) => ({ Indonesian: 'Indonesia', English: 'Inggris', Javanese: 'Jawa', Sundanese: 'Sunda', Mandarin: 'Mandarin', Arabic: 'Arab' }[name])).join(', ');
     if ((m = text.match(/^Works in elderly care\.$/))) return 'Melayani perawatan lansia.';
     if ((m = text.match(/^Serves elderly care\.$/))) return 'Melayani perawatan lansia.';
     if ((m = text.match(/^Speaks (.+)\.$/))) return `Berbahasa ${listId(m[1])}.`;
@@ -234,7 +234,8 @@
     .replace(/^Tidak mencantumkan (.+)\. Melayani area (.+)\.$/, 'Does not list $1. Serves $2.')
     .replace(/^Tidak mencantumkan (.+)\. Melayani (.+) dan (\d+) area lainnya\.$/, 'Does not list $1. Serves $2 and $3 more.')
     .replace(/^Tidak mencantumkan (.+)\. Melayani (.+)\.$/, 'Does not list $1. Serves $2.')
-    .replace(/^Tidak mencantumkan (.+)\.$/, 'Does not list $1.');
+    .replace(/^Tidak mencantumkan (.+)\.$/, 'Does not list $1.')
+    .replace(/^([\d.]+) per jam$/, '$1/hour');
   CC.setLanguage = (lang) => { try { localStorage.setItem('cc-language', lang); } catch (_) {} document.documentElement.lang = lang; };
   CC.translate = (root) => {
     const id = CC.language() === 'id'; document.documentElement.lang = id ? 'id' : 'en';
