@@ -9,6 +9,7 @@
     return `<div id="top"></div>
     <section class="hero"><div class="hero-in">
       <div>
+        <p class="hero-kicker">${CC.language() === 'id' ? 'PENDAMPINGAN YANG LEBIH PERSONAL' : 'CARE THAT FEELS PERSONAL'}</p>
         <h1>Care that fits the person, not just the shift.</h1>
         <p class="lead">CareConnect shows families exactly why a caregiver fits, then keeps everyone aligned with shared care plans, daily reports and handovers.</p>
         <div class="row wrap"><a class="btn primary lg" href="#/assessment" data-action="startSeeker">${I('search')} Find care for someone</a><a class="btn secondary lg" href="#/" data-action="scrollTo" data-target="demo">${I('play')} Try the demo</a></div>
@@ -18,13 +19,12 @@
           <div class="stat"><b>1</b><span>shared record for the whole family</span></div>
         </div>
       </div>
-      <div class="hero-visual"><img class="hero-photo" src="https://images.unsplash.com/photo-1765896387398-1e1ae8d2eb85?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt="${CC.language() === 'id' ? 'Pendamping berbagi momen hangat bersama lansia' : 'Caregiver sharing a warm moment with an older adult'}" fetchpriority="high" decoding="async"><span class="hero-photo-note">${I('heart-handshake', 'sm')} ${CC.language() === 'id' ? 'Kehadiran kecil, dampak besar' : 'Small moments, lasting care'}</span><div class="hero-card" aria-label="Example compatibility score">
-        <div class="row top between"><div class="row">${CC.avatar(cg.name, cg.tone, 'lg')}<div><h3>${esc(cg.name)}</h3><p class="muted small">${esc(CC.category('elderly').name)} · ${esc(CC.areaLabel('tebet'))}</p>${CC.verifyBadge(cg)}</div></div></div>
-        <div class="row mt-16 hero-score" style="gap:18px;align-items:center;flex-wrap:wrap">${CC.ring(m.factors, m.total, { size: 122, stroke: 12, big: true, label: 'compatibility' })}
-          <div class="col gap-8 grow" style="min-width:200px">${m.strengths.slice(0, 3).map((f) => `<div class="reason">${I('circle-check', 'sm')}<span>${esc(f.text)}</span></div>`).join('')}${m.gaps.slice(0, 1).map((f) => `<div class="reason gap">${I('circle-alert', 'sm')}<span>${esc(f.text)}</span></div>`).join('')}</div></div>
-        <div class="passport-strip">${I('id-card', 'lg')}<div><b>Care Profile Passport</b><p class="small muted">Care style, routines, boundaries and checks in one place.</p></div></div>
-        <p class="xs muted mt-8">Sample score for a family in Tebet looking for weekday morning care for a parent with memory loss, on a Rp 80.000 hourly budget.</p>
-      </div></div>
+      <div class="hero-visual"><img class="hero-photo" src="https://images.unsplash.com/photo-1765896387398-1e1ae8d2eb85?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt="${CC.language() === 'id' ? 'Pendamping berbagi momen hangat bersama lansia' : 'Caregiver sharing a warm moment with an older adult'}" fetchpriority="high" decoding="async">
+        <div class="hero-card" aria-label="${CC.language() === 'id' ? 'Contoh kecocokan pendamping' : 'Example caregiver match'}">
+          <div class="hero-card-profile"><div class="row">${CC.avatar(cg.name, cg.tone)}<div><h3>${esc(cg.name)}</h3><p class="muted small">${esc(CC.category('elderly').name)} · ${esc(CC.areaLabel('tebet'))}</p></div></div><span class="hero-match"><b>${m.total}</b><small>${CC.language() === 'id' ? 'kecocokan' : 'match'}</small></span></div>
+          <div class="hero-card-foot">${I('badge-check', 'sm')}<span>${CC.language() === 'id' ? 'Profil dan pemeriksaan dapat ditinjau' : 'Profile and checks you can review'}</span></div>
+        </div>
+      </div>
     </div></section>
 
     <section class="care-gallery" aria-label="${CC.t('Moments of care')}">
