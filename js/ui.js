@@ -305,7 +305,7 @@
     if (!root) return;
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
-    nodes.forEach((node) => { const raw = node.nodeValue; const trimmed = raw.trim(); let original = node.__ccOriginal || trimmed; if (!node.__ccOriginal) { original = id ? CC.en(trimmed) : trimmed; node.__ccOriginal = original; } const localized = id ? CC.t(original) : original; if (localized !== trimmed) node.nodeValue = raw.replace(trimmed, localized); });
+    nodes.forEach((node) => { const trimmed = node.nodeValue.trim(); if (!trimmed) return; const localized = id ? CC.t(trimmed) : CC.en(trimmed); if (localized !== trimmed) node.nodeValue = node.nodeValue.replace(trimmed, localized); });
     root.querySelectorAll('[aria-label],[title],[data-label],input[placeholder],textarea[placeholder]').forEach((el) => ['aria-label','title','data-label','placeholder'].forEach((attr) => { const v = el.getAttribute(attr); if (!v) return; const key = 'ccOriginal' + attr.replace(/[^a-z]/gi, ''); const original = el.dataset[key] || (id ? CC.en(v) : v); el.dataset[key] = original; const localized = id ? CC.t(original) : original; if (localized !== v) el.setAttribute(attr, localized); }));
   };
 
