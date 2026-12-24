@@ -81,7 +81,7 @@
         <li>Send feedback, then open the Administrator role to see it appear in moderation.</li></ol></div>
     </div></section>
 
-    <footer class="footer"><div class="footer-in"><div><div class="logo" style="color:#fff"><img class="brand-mark" src="assets/careconnect-mark.svg" alt="">CareConnect</div><p class="mt-16" style="max-width:46ch;color:#D7DDD9">A frontend prototype for the Social Care and Well-being theme. All people, caregivers and organisations shown are fictional, and data stays in your browser.</p></div>
+    <footer class="footer"><div class="footer-in"><div><div class="logo" style="color:#fff"><span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-heart-pulse"></i></span>CareConnect</div><p class="mt-16" style="max-width:46ch;color:#D7DDD9">A frontend prototype for the Social Care and Well-being theme. All people, caregivers and organisations shown are fictional, and data stays in your browser.</p></div>
       <div class="col gap-8"><b>Explore</b><a href="#/explore">Find caregivers</a><a href="#/assessment">Care assessment</a><a href="#/safety">Trust and safety</a></div>
       <div class="col gap-8"><b>Demo</b><a href="#/dashboard">Open the app</a><a href="#/" data-action="resetDemo">Reset demo data</a></div></div></footer>`;
   } });

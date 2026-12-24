@@ -48,7 +48,7 @@
       return `<button type="button" class="pop-item" role="menuitemradio" aria-checked="${S.role === r}" data-action="switchRole" data-role="${r}">${CC.avatar(n, r === 'seeker' ? 1 : r === 'admin' ? 2 : 3, 'sm')}<span><b>${CC.ROLE[r]}</b><small>${esc(n)}</small></span></button>`;
     }).join('');
     return `<header class="header">
-      <a class="logo" href="#/" aria-label="CareConnect home"><img class="brand-mark" src="assets/careconnect-mark.svg" alt=""><span>CareConnect</span></a>
+      <a class="logo" href="#/" aria-label="CareConnect home"><span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-heart-pulse"></i></span><span>CareConnect</span></a>
       ${landing ? `<nav class="topnav" aria-label="Sections"><a href="#/" data-action="scrollTo" data-target="how">How it works</a><a href="#/" data-action="scrollTo" data-target="features">Features</a><a href="#/" data-action="scrollTo" data-target="trust">Trust</a><a href="#/" data-action="scrollTo" data-target="demo">Try the demo</a></nav>` : ''}
       <span class="spacer"></span>
       ${landing ? `<a class="btn secondary sm hide-sm" href="#/dashboard">Open app</a><a class="btn primary sm" href="#/assessment" data-action="startSeeker">Find care</a>` : ''}
