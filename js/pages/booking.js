@@ -63,7 +63,7 @@
   let bf = 'all';
   const GROUPS = [['all', 'All'], ['pending', 'Pending'], ['confirmed', 'Confirmed'], ['active', 'In care'], ['completed', 'Completed'], ['closed', 'Declined or cancelled']];
   const inGroup = (b, g) => g === 'all' || (g === 'closed' ? ['declined', 'cancelled'].includes(b.status) : b.status === g);
-  const schedLine = (b) => `${CC.daysLabel(b.days)} · ${CC.shiftLabel(b.shift).toLowerCase()} from ${b.startTime} · ${b.hours} h`;
+  const schedLine = (b) => `${CC.daysLabel(b.days)} · ${CC.shiftLabel(b.shift).toLowerCase()} ${CC.t('from')} ${b.startTime} · ${b.hours} ${CC.t('h')}`;
   function bookingRows() {
     const S = CC.S(), all = CC.myBookings().sort((x, y) => y.createdAt - x.createdAt), list = all.filter((b) => inGroup(b, bf));
     if (S.role === 'admin') {
