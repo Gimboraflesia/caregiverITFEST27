@@ -102,7 +102,11 @@ main{flex:1;min-width:0;padding:clamp(18px,3vw,40px);max-width:1280px;margin:0 a
 .bottom{display:none;position:fixed;left:0;right:0;bottom:0;z-index:45;height:var(--bottom);background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));grid-auto-flow:column;grid-auto-columns:1fr;gap:2px}
 .bottom a,.bottom button{display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;border-radius:var(--r-md);color:var(--ink-2);text-decoration:none;font-size:.7rem;font-weight:600;padding:4px 2px}
 .bottom a>span,.bottom button>span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.1}
-.bottom [aria-current="page"]{color:var(--terra-dark);background:var(--peach)}
+.bottom a,.bottom button{transition:color .18s var(--ease),background-color .18s var(--ease),transform .18s var(--ease)}
+.bottom .fa-solid{font-size:17px;line-height:1;color:currentColor;transition:transform .18s var(--ease)}
+.bottom a:hover,.bottom button:hover,.bottom [aria-current]{color:var(--terra-dark);background:var(--peach)}
+.bottom a:hover .fa-solid,.bottom button:hover .fa-solid,.bottom [aria-current] .fa-solid{transform:scale(1.08)}
+@media(hover:none){.bottom a:hover,.bottom button:hover{background:transparent;color:var(--ink-2)}.bottom [aria-current]{color:var(--terra-dark);background:var(--peach)}}
 /* Desktop (1100px+): full sidebar and roomy content columns. */
 /* Tablet: replace the crowded desktop header with the same compact, labeled navigation used on touch screens. */
 @media (min-width:768px) and (max-width:1099px){

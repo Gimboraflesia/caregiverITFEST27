@@ -103,6 +103,7 @@ vendor/                    Bundled chart library, icon subset, fonts
 - Added top clearance to the scrolled capsule header, compacted the mobile account control, constrained score legend copy/score columns, increased mobile section spacing, and gave continuity cards clear Font Awesome icon tiles.
 - Shortened the landing bottom-navigation label and adjusted mobile header gaps, logo size, CTA padding, language control, and account button sizing for narrow screens.
 - At widths up to 600px, the landing header uses compact search and language controls, a fixed account button, and a bounded width while retaining accessible labels, to keep every control inside the viewport.
+- Replaced missing email icons with the supported mail-check icon on the landing support card and care-contact screens. Bottom navigation uses filled Font Awesome icons, highlights the current page or landing section, and gives the active or hovered item a clear accent background.
 
 ## 10. Next steps
 

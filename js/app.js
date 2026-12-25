@@ -19,7 +19,7 @@
   CC.go = (path, q) => { const h = CC.href(path, q); if (h === location.hash || (path === '/' && !location.hash)) CC.render(); else location.hash = h.slice(1); };
 
   const NAV = {
-    seeker: [['/dashboard', 'Home', 'house'], ['/explore', 'Find care', 'search'], ['/matches', 'My matches', 'sparkles'], ['/bookings', 'Bookings', 'calendar-check'], ['/care', 'Care', 'clipboard-list'], ['/circle', 'Care contacts', 'mail'], ['/feedback', 'Feedback', 'message-square-heart'], ['/safety', 'Trust and safety', 'shield-check']],
+    seeker: [['/dashboard', 'Home', 'house'], ['/explore', 'Find care', 'search'], ['/matches', 'My matches', 'sparkles'], ['/bookings', 'Bookings', 'calendar-check'], ['/care', 'Care', 'clipboard-list'], ['/circle', 'Care contacts', 'mail-check'], ['/feedback', 'Feedback', 'message-square-heart'], ['/safety', 'Trust and safety', 'shield-check']],
     caregiver: [['/dashboard', 'Home', 'house'], ['/bookings', 'Requests', 'inbox'], ['/schedule', 'Schedule', 'calendar-days'], ['/care', 'Care', 'clipboard-list'], ['/profile', 'My profile', 'id-card'], ['/safety', 'Trust and safety', 'shield-check']],
     admin: [['/dashboard', 'Dashboard', 'layout-dashboard'], ['/admin/users', 'Users', 'users'], ['/admin/caregivers', 'Caregivers', 'user-check'], ['/bookings', 'Bookings', 'calendar-check'], ['/admin/moderation', 'Complaints and feedback', 'flag'], ['/admin/categories', 'Categories', 'tags']]
   };
@@ -28,6 +28,8 @@
     caregiver: [['/dashboard', 'Home', 'house'], ['/bookings', 'Requests', 'inbox'], ['/schedule', 'Schedule', 'calendar-days'], ['/care', 'Care', 'clipboard-list'], ['/profile', 'Profile', 'id-card']],
     admin: [['/dashboard', 'Home', 'layout-dashboard'], ['/admin/users', 'Users', 'users'], ['/admin/caregivers', 'Caregivers', 'user-check'], ['/bookings', 'Bookings', 'calendar-check'], ['more', 'More', 'ellipsis']]
   };
+  const SOLID_ICON = { house:'fa-house', search:'fa-magnifying-glass', 'calendar-check':'fa-calendar-check', 'clipboard-list':'fa-clipboard-list', ellipsis:'fa-ellipsis', inbox:'fa-inbox', 'calendar-days':'fa-calendar-days', 'id-card':'fa-id-card', 'layout-dashboard':'fa-gauge-high', users:'fa-users', 'user-check':'fa-user-check', route:'fa-route', sparkles:'fa-wand-magic-sparkles', play:'fa-play' };
+  const bottomIcon = (name) => `<i class="fa-solid ${SOLID_ICON[name] || 'fa-circle'}" aria-hidden="true"></i>`;
   CC.NAV = NAV;
 
   CC.whoAmI = () => {
@@ -73,10 +75,10 @@
   }
   function bottomNav(def, path) {
     const S = CC.S();
-    return `<nav class="bottom" aria-label="Quick navigation">${BOTTOM[S.role].map(([h, l, ic]) => h === 'more' ? `<button type="button" data-action="more">${I(ic)}<span>${l}</span></button>` : `<a href="#${h}" ${navActive(h, path, def) ? 'aria-current="page"' : ''}>${I(ic)}<span>${l}</span></a>`).join('')}</nav>`;
+    return `<nav class="bottom" aria-label="Quick navigation">${BOTTOM[S.role].map(([h, l, ic]) => h === 'more' ? `<button type="button" data-action="more">${bottomIcon(ic)}<span>${CC.t(l)}</span></button>` : `<a href="#${h}" ${navActive(h, path, def) ? 'aria-current="page"' : ''}>${bottomIcon(ic)}<span>${CC.t(l)}</span></a>`).join('')}</nav>`;
   }
   function landingBottom() {
-    return `<nav class="bottom" aria-label="Quick navigation"><button type="button" data-action="scrollTo" data-target="top">${I('house')}<span>${CC.t('Top')}</span></button><button type="button" data-action="scrollTo" data-target="how">${I('route')}<span>${CC.t('How')}</span></button><button type="button" data-action="scrollTo" data-target="features">${I('sparkles')}<span>${CC.t('Features')}</span></button><button type="button" data-action="scrollTo" data-target="demo">${I('play')}<span>${CC.t('Demo')}</span></button><a href="#/assessment" data-action="startSeeker">${I('search')}<span>${CC.t('Find')}</span></a></nav>`;
+    return `<nav class="bottom landing-bottom" aria-label="Quick navigation"><button type="button" data-action="scrollTo" data-target="top" aria-current="location">${bottomIcon('house')}<span>${CC.t('Top')}</span></button><button type="button" data-action="scrollTo" data-target="how">${bottomIcon('route')}<span>${CC.t('How')}</span></button><button type="button" data-action="scrollTo" data-target="features">${bottomIcon('sparkles')}<span>${CC.t('Features')}</span></button><button type="button" data-action="scrollTo" data-target="demo">${bottomIcon('play')}<span>${CC.t('Demo')}</span></button><a href="#/assessment" data-action="startSeeker">${bottomIcon('search')}<span>${CC.t('Find')}</span></a></nav>`;
   }
 
   CC.guard = (roles) => {
@@ -87,11 +89,20 @@
 
   let lastPath = null;
   let scrollSyncQueued = false;
+  function syncLandingNav() {
+    const nav = document.querySelector('.landing-bottom'); if (!nav) return;
+    const items = [...nav.querySelectorAll('[data-target]')]; let active = 'top';
+    const threshold = Math.min(230, window.innerHeight * .34);
+    items.forEach((el) => { const target = el.dataset.target !== 'top' && document.getElementById(el.dataset.target); if (target && target.getBoundingClientRect().top <= threshold) active = el.dataset.target; });
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 32) active = 'demo';
+    items.forEach((el) => { if (el.dataset.target === active) el.setAttribute('aria-current', 'location'); else el.removeAttribute('aria-current'); });
+  }
   function syncHeaderScroll() {
     if (scrollSyncQueued) return;
     scrollSyncQueued = true;
     window.requestAnimationFrame(() => {
       document.querySelector('.header')?.classList.toggle('is-scrolled', window.scrollY > 28);
+      syncLandingNav();
       scrollSyncQueued = false;
     });
   }
