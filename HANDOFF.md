@@ -108,6 +108,7 @@ vendor/                    Bundled chart library, icon subset, fonts
 - Added concise bilingual descriptions to care category cards on the landing page and assessment, with tighter card spacing to keep the choices easy to scan.
 - Shortened the bilingual landing hero headline and summary, reduced the three proof-point labels, and tuned hero text width and spacing across tablet and mobile breakpoints.
 - Removed the touch tap highlight from bottom navigation while preserving a visible terracotta focus indicator for keyboard users.
+- Reworked the landing hero with descriptive in-home care and caregiver service terms in both languages, added matching page title and search/social descriptions, and widened the heading measure to keep it balanced on small screens.
 
 ## 10. Next steps
 

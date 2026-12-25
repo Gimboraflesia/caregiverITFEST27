@@ -124,9 +124,9 @@
     const description = document.querySelector('meta[name="description"]');
     const ogTitle = document.querySelector('meta[property="og:title"]');
     const ogDescription = document.querySelector('meta[property="og:description"]');
-    if (description) description.content = CC.t('CareConnect matches families with caregivers using a transparent Care Compatibility Score, a Care Profile Passport, and a continuity system for plans, daily reports, history and handovers. Competition prototype.');
-    if (ogTitle) ogTitle.content = CC.t('CareConnect — Care that fits the person');
-    if (ogDescription) ogDescription.content = CC.t('Transparent caregiver matching and continuity of care for families. A frontend prototype for the Social Care & Well-being theme.');
+    if (description) description.content = CC.t('Find caregivers for older adults, child care and post-hospital recovery. Compare care fit, schedules and rates, then manage care plans and daily updates.');
+    if (ogTitle) ogTitle.content = CC.t('CareConnect — Trusted in-home care for your family');
+    if (ogDescription) ogDescription.content = CC.t('Find caregivers for older adults, child care and post-hospital recovery. Compare care fit, schedules and rates, then manage care plans and daily updates.');
     CC.icons();
     if (def.after) { try { def.after(params, q); } catch (e) { console.error(e); } }
     CC.translate(document.body);

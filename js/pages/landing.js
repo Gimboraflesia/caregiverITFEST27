@@ -4,14 +4,14 @@
 
   CC.legend = (m) => `<div class="legend">${m.factors.map((f, i) => `<div class="item"><span class="sw" style="background:${CC.FACTOR_COLORS[i]}"></span><div><b>${esc(CC.t(f.label))}</b><div class="muted small">${esc(CC.t(f.text))}</div></div><b>${f.points}<span class="muted xs" style="font-weight:500">/${f.weight}</span></b></div>`).join('')}</div>`;
 
-  CC.route('/', { title: 'Care that fits the person', layout: 'landing', render() {
+  CC.route('/', { title: 'Find in-home care for your family', layout: 'landing', render() {
     const S = CC.S(), cg = CC.cg('cg-02'), m = CC.score(cg, SAMPLE);
     return `<div id="top"></div>
     <section class="hero"><div class="hero-in">
       <div>
         <p class="hero-kicker">${CC.language() === 'id' ? 'PENDAMPINGAN YANG LEBIH PERSONAL' : 'CARE THAT FEELS PERSONAL'}</p>
-        <h1>${CC.language() === 'id' ? 'Perawatan sesuai kebutuhan.' : 'Care that fits the person.'}</h1>
-        <p class="lead">${CC.language() === 'id' ? 'Temukan pendamping yang cocok. Kelola rencana, laporan harian, dan catatan pergantian dalam satu tempat.' : 'Find a caregiver who fits your family. Keep plans, daily updates, and handovers in one place.'}</p>
+        <h1>${CC.language() === 'id' ? 'Cari pendamping perawatan di rumah untuk keluarga.' : 'Find trusted in-home care for your family.'}</h1>
+        <p class="lead">${CC.language() === 'id' ? 'Temukan pendamping lansia, perawatan anak, pemulihan pasca rawat inap, dan kebutuhan khusus. Bandingkan kecocokan, jadwal, dan tarif sebelum mengajukan perawatan.' : 'Explore caregivers for older adults, child care, post-hospital recovery, and additional needs. Compare fit, schedules, and rates before requesting care.'}</p>
         <div class="row wrap"><a class="btn primary lg" href="#/assessment" data-action="startSeeker">${I('search')} Find care for someone</a><a class="btn secondary lg" href="#/" data-action="scrollTo" data-target="demo">${I('play')} Try the demo</a></div>
         <div class="hero-stats">
           <div class="stat"><b>5</b><span>${CC.language() === 'id' ? 'faktor penilaian' : 'factors per score'}</span></div>
