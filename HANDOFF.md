@@ -8,7 +8,7 @@ CareConnect is a bilingual static web prototype for a social care and well-being
 
 ## 2. Features implemented in the current code
 
-- Responsive landing page and application shell, English/Indonesian language switch, smooth scrolling, and a capsule-style header on scroll.
+- Responsive landing page and application shell with desktop, tablet, and mobile layouts; English/Indonesian language switch, smooth scrolling, and a capsule-style header on scroll.
 - Demo role dashboards for care seekers, caregivers, and administrators. Role switching is a demo convenience, not authentication.
 - Caregiver search, filters, sort, profiles, comparison of up to three caregivers, match explanations, verification labels, and remote profile images.
 - Multi-step assessment for category, person, support needs, schedule, optional requested start date, known service area, and budget. The language preference is not asked or scored. Recovery support has an “other” option with a required description.
@@ -99,6 +99,7 @@ vendor/                    Bundled chart library, icon subset, fonts
 - Scoped seeker care continuity lookup across eligible bookings for the same person.
 - Replaced family-circle posts/permissions with local email contacts and `mailto:` actions; exposed contacts in seeker navigation.
 - Updated landing copy, README, and this handoff to reflect these changes.
+- Reworked tablet navigation, removed the phone-sized photo gallery side-scroll, tightened small-screen wrapping, and constrained grid/table content to its container to prevent page-level horizontal overflow.
 
 ## 10. Next steps
 
