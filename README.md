@@ -24,16 +24,16 @@ Use the role menu in the header. Care Seeker (Dewi), Caregiver (choose which car
 
 | Area | Where |
 |---|---|
-| Care Compatibility Score (6 weighted factors, explanations, segmented score ring) | `js/matching.js`, `js/ui.js` |
+| Care Compatibility Score (5 weighted factors, explanations, segmented score ring) | `js/matching.js`, `js/ui.js` |
 | Care Profile Passport (view, print, edit by caregiver) | `js/pages/passport.js`, `caregiver.js` |
 | Care Continuity: Care Plan (versions, acknowledgement), Daily Care Report, Care History (filters, charts, export), Handover Notes (draft from history) | `js/pages/care.js` |
 | Search and filter, assessment wizard, ranked matches, comparison | `js/pages/find.js` |
 | Booking simulation with status workflow | `js/pages/booking.js` |
-| Family Care Circle (roles, permissions, invitations, notes) | `js/pages/circle.js` |
+| Email care contacts (browser-local contacts and `mailto:` links; no account required) | `js/pages/circle.js` |
 | Feedback loop and Trust and Safety (verification, checklist, report a concern) | `js/pages/trust.js` |
 | Dashboards: seeker, caregiver, administrator (users, caregivers, verification queue, bookings, complaints, feedback, categories) | `dashboards.js`, `caregiver.js`, `admin.js` |
 
-Score weights: care needs 30, category 20, schedule 15, location 15, language 10, budget 10.
+Score weights: care needs 35, category 20, schedule 15, location 20, budget 10. Language remains visible on caregiver profiles but is not an assessment preference or matching factor.
 
 ## Structure
 

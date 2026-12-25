@@ -19,7 +19,7 @@
   CC.go = (path, q) => { const h = CC.href(path, q); if (h === location.hash || (path === '/' && !location.hash)) CC.render(); else location.hash = h.slice(1); };
 
   const NAV = {
-    seeker: [['/dashboard', 'Home', 'house'], ['/explore', 'Find care', 'search'], ['/matches', 'My matches', 'sparkles'], ['/bookings', 'Bookings', 'calendar-check'], ['/care', 'Care', 'clipboard-list'], ['/circle', 'Family circle', 'users'], ['/feedback', 'Feedback', 'message-square-heart'], ['/safety', 'Trust and safety', 'shield-check']],
+    seeker: [['/dashboard', 'Home', 'house'], ['/explore', 'Find care', 'search'], ['/matches', 'My matches', 'sparkles'], ['/bookings', 'Bookings', 'calendar-check'], ['/care', 'Care', 'clipboard-list'], ['/circle', 'Care contacts', 'mail'], ['/feedback', 'Feedback', 'message-square-heart'], ['/safety', 'Trust and safety', 'shield-check']],
     caregiver: [['/dashboard', 'Home', 'house'], ['/bookings', 'Requests', 'inbox'], ['/schedule', 'Schedule', 'calendar-days'], ['/care', 'Care', 'clipboard-list'], ['/profile', 'My profile', 'id-card'], ['/safety', 'Trust and safety', 'shield-check']],
     admin: [['/dashboard', 'Dashboard', 'layout-dashboard'], ['/admin/users', 'Users', 'users'], ['/admin/caregivers', 'Caregivers', 'user-check'], ['/bookings', 'Bookings', 'calendar-check'], ['/admin/moderation', 'Complaints and feedback', 'flag'], ['/admin/categories', 'Categories', 'tags']]
   };
@@ -47,6 +47,7 @@
       const n = r === 'seeker' ? S.seeker.name : r === 'admin' ? 'Care Team Admin' : CC.cg(S.caregiverId).name;
       return `<button type="button" class="pop-item" role="menuitemradio" aria-checked="${S.role === r}" data-action="switchRole" data-role="${r}">${CC.avatar(n, r === 'seeker' ? 1 : r === 'admin' ? 2 : 3, 'sm')}<span><b>${CC.ROLE[r]}</b><small>${esc(n)}</small></span></button>`;
     }).join('');
+    const alerts = (S.notifications || []).filter((n) => !n.read && n.forRole === S.role && (S.role === 'caregiver' ? n.caregiverId === S.caregiverId : n.seekerId === S.seeker.id)).length;
     return `<header class="header ${landing ? 'header-landing' : ''}">
       <a class="logo" href="#/" aria-label="CareConnect home"><span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-heart-pulse"></i></span><span>CareConnect</span></a>
       ${landing ? `<nav class="topnav" aria-label="Sections"><a href="#/" data-action="scrollTo" data-target="how">How it works</a><a href="#/" data-action="scrollTo" data-target="features">Features</a><a href="#/" data-action="scrollTo" data-target="trust">Trust</a><a href="#/" data-action="scrollTo" data-target="demo">Try the demo</a></nav>` : ''}
@@ -54,9 +55,9 @@
       ${landing ? `<a class="btn secondary sm hide-sm" href="#/dashboard">Open app</a><a class="btn primary sm" href="#/assessment" data-action="startSeeker">Find care</a>` : ''}
       <button type="button" class="language-toggle" data-action="toggleLanguage" aria-label="Switch language">${CC.language() === 'id' ? 'EN' : 'ID'}<span>${CC.language() === 'id' ? 'English' : 'Bahasa'}</span></button>
       <div style="position:relative">
-        <button type="button" class="btn secondary sm" data-action="menu" aria-haspopup="true" aria-expanded="false" aria-label="Demo role menu" style="padding:4px 10px 4px 5px">${CC.avatar(me.name, me.tone, 'sm')}<span class="hide-sm" style="text-align:left;line-height:1.1"><span class="xs muted" style="display:block;font-weight:600">${CC.ROLE[S.role]}</span>${esc(S.role === 'admin' ? 'Admin' : me.name.split(' ')[0])}</span>${I('chevron-down', 'sm')}</button>
+        <button type="button" class="btn secondary sm" data-action="menu" aria-haspopup="true" aria-expanded="false" aria-label="Demo role menu" style="padding:4px 10px 4px 5px">${CC.avatar(me.name, me.tone, 'sm')}<span class="hide-sm" style="text-align:left;line-height:1.1"><span class="xs muted" style="display:block;font-weight:600">${CC.ROLE[S.role]}</span>${esc(S.role === 'admin' ? 'Admin' : me.name.split(' ')[0])}</span>${alerts ? `<span class="notification-count">${alerts}</span>` : ''}${I('chevron-down', 'sm')}</button>
         <div class="popover hide" id="menu" role="menu">
-          <p class="xs muted" style="padding:6px 10px 2px;font-weight:700">Demo role (no login needed)</p>${roleItems}
+          <p class="xs muted" style="padding:6px 10px 2px;font-weight:700">Demo role (no login needed)</p>${alerts ? `<div class="notification-list">${(S.notifications || []).filter((n) => !n.read && n.forRole === S.role && (S.role === 'caregiver' ? n.caregiverId === S.caregiverId : n.seekerId === S.seeker.id)).slice(0, 5).map((n) => `<div class="notice ${n.urgent ? 'urgent-notice' : 'warn'}" style="margin:6px 0">${I(n.urgent ? 'triangle-alert' : 'bell', 'sm')}<span>${esc(n.text)}<a class="small strong" style="display:block" href="#/bookings/${n.bookingId}">Open booking</a></span></div>`).join('')}<button class="btn ghost sm block" data-action="clearNotifications">Mark notifications read</button></div>` : ''}${roleItems}
           <div class="field" style="padding:6px 10px"><label class="xs muted" for="actas" style="font-weight:700">Caregiver identity for the demo</label><select class="select" id="actas" data-change="actAsSelect">${CC.options(CC.data.caregivers.map((c) => [c.id, c.name]), S.caregiverId)}</select></div>
           <div class="divider" style="margin:6px 0"></div>
           <button type="button" class="pop-item" data-action="resetDemo">${I('rotate-ccw')}<span><b>Reset demo data</b><small>Restore the starting dataset</small></span></button>
@@ -148,6 +149,7 @@
   CC.actions.switchRole = (el) => { CC.actAs(el.dataset.role, null, el.dataset.stay ? CC.parse().path + location.hash.slice(1).replace(/^[^?]*/, '') : '/dashboard'); };
   CC.changes.actAsSelect = (el) => { const S = CC.S(); S.caregiverId = el.value; CC.save(); if (S.role === 'caregiver') CC.go('/dashboard'); else { CC.toast('Caregiver identity set to ' + CC.cg(el.value).name); CC.refresh(); const m = document.getElementById('menu'); m && m.classList.remove('hide'); } };
   CC.actions.resetDemo = async () => { const ok = await CC.confirm('Reset demo data?', 'This restores the starting dataset and clears your assessment, bookings, plans and reports.', 'Reset data', true); if (!ok) return; CC.resetData(); CC.toast('Demo data restored'); CC.go('/'); };
+  CC.actions.clearNotifications = () => { const S = CC.S(); (S.notifications || []).filter((n) => n.forRole === S.role && (S.role === 'caregiver' ? n.caregiverId === S.caregiverId : n.seekerId === S.seeker.id)).forEach((n) => n.read = true); CC.save(); CC.refresh(); };
   CC.actions.scrollTo = (el, e) => { if (location.hash && location.hash !== '#/' && location.hash !== '') { return true; } const t = el.dataset.target === 'top' ? document.body : document.getElementById(el.dataset.target); t && t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return false; };
   CC.actions.startSeeker = () => { const S = CC.S(); if (S.role !== 'seeker') { S.role = 'seeker'; CC.save(); } return true; };
   CC.actions.more = () => {

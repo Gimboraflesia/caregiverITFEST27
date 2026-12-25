@@ -7,7 +7,7 @@
     const reasons = m ? `<div class="col gap-4">${m.strengths.slice(0, 2).map((f) => `<div class="reason">${I('circle-check', 'sm')}<span>${esc(CC.t(f.text))}</span></div>`).join('')}${m.gaps.slice(0, 1).map((f) => `<div class="reason gap">${I('circle-alert', 'sm')}<span>${esc(CC.t(f.text))}</span></div>`).join('')}</div>
       <details><summary class="small strong" style="cursor:pointer;color:var(--terra-dark)">${CC.t('Why')} ${m.total}? ${CC.t('See the full breakdown')}</summary><div class="row mt-16 wrap" style="gap:20px;align-items:flex-start">${CC.ring(m.factors, m.total, { size: 120, stroke: 13, big: true })}<div class="grow" style="min-width:240px">${CC.legend(m)}</div></div></details>` : '';
     return `<article class="card cg-card ${o.top ? 'top-match' : ''}" aria-label="${esc(c.name)}">
-      <div class="head">${CC.avatar(c.name, c.tone, 'lg')}<div class="grow" style="min-width:0"><h3><a href="#/caregiver/${c.id}" style="color:inherit;text-decoration:none">${esc(c.name)}</a></h3><p class="muted small">${esc(c.headline)}</p><div class="row wrap gap-8 mt-8">${CC.verifyBadge(c)}${CC.stars(c.rating, c.reviews)}${m ? `<span class="badge ${m.band.cls}">${m.band.label}</span>` : ''}${o.top ? '<span class="badge brand">Best match</span>' : ''}</div></div>
+      <div class="head">${c.photo ? `<img class="caregiver-photo" src="${esc(c.photo)}" alt="${esc(c.name)}" loading="lazy" onerror="this.hidden=true">` : CC.avatar(c.name, c.tone, 'lg')}<div class="grow" style="min-width:0"><h3><a href="#/caregiver/${c.id}" style="color:inherit;text-decoration:none">${esc(c.name)}</a></h3><p class="muted small">${esc(c.headline)}</p><div class="row wrap gap-8 mt-8">${CC.verifyBadge(c)}${CC.stars(c.rating, c.reviews)}${m ? `<span class="badge ${m.band.cls}">${m.band.label}</span>` : ''}${o.top ? '<span class="badge brand">Best match</span>' : ''}</div></div>
       ${m ? `<div class="score">${CC.ring(m.factors, m.total, { size: 88, stroke: 9, label: CC.t('match') })}</div>` : ''}</div>
       <div class="tag-list">${c.categories.map((x) => `<span class="tag">${esc(CC.category(x).name)}</span>`).join('')}</div>
       <div class="row wrap small muted" style="gap:6px 18px"><span class="row gap-4">${I('banknote', 'sm')}${CC.money(c.rate)}/${CC.t('hour')}</span><span class="row gap-4">${I('briefcase', 'sm')}${c.exp} ${CC.t('years')}</span><span class="row gap-4">${I('map-pin', 'sm')}${esc(c.areas.slice(0, 2).map(CC.areaLabel).join(', '))}</span><span class="row gap-4">${I('languages', 'sm')}${esc(CC.localizedLanguages(c.languages))}</span></div>
@@ -32,7 +32,7 @@
 
   /* ---------- Explore: search + filters ---------- */
   let ex = { sort: '' };
-  const FILTERS = ['q', 'cat', 'area', 'maxRate', 'lang', 'minRating', 'verified', 'day'];
+  const FILTERS = ['q', 'cat', 'area', 'maxRate', 'minRating', 'verified', 'day'];
   function exResults() {
     const S = CC.S(), a = S.assessment, f = ex;
     let list = CC.searchCaregivers(f).map((c) => ({ c, m: a ? CC.score(c, a) : null }));
@@ -53,13 +53,13 @@
         ${CC.field('Search', `<input class="input" id="ex-q" name="q" type="search" placeholder="Name, skill, area… e.g. dementia, infant, Tebet" value="${esc(ex.q || '')}" data-input="exFilter" autocomplete="off">`, '', 'ex-q')}
         ${sel('cat', 'Care category', S.categories.filter((c) => c.active).map((c) => [c.id, c.name]))}
         ${sel('area', 'Area', D.areas)}
+        </div><details class="filter-advanced mt-16" ${['day', 'maxRate', 'minRating', 'verified'].some((k) => !!ex[k]) || (ex.sort && ex.sort !== 'match') ? 'open' : ''}><summary>${I('sliders-horizontal', 'sm')} More filters</summary><div class="filterbar mt-16">
         ${sel('day', 'Available on', D.days.map((d) => [d[0], d[1]]))}
-        ${sel('lang', 'Language', D.languages)}
         ${sel('maxRate', 'Max hourly rate', [[60000, 'Up to Rp 60.000'], [80000, 'Up to Rp 80.000'], [100000, 'Up to Rp 100.000'], [120000, 'Up to Rp 120.000']])}
         ${sel('minRating', 'Minimum rating', [[4.5, '4.5 and up'], [4.7, '4.7 and up'], [4.9, '4.9 and up']])}
         ${CC.field('Sort by', `<select class="select" id="ex-sort" name="sort" data-change="exFilter">${CC.options([...(a ? [['match', 'Best match']] : []), ['rating', 'Highest rating'], ['rate', 'Lowest rate'], ['exp', 'Most experience']], sort)}</select>`, '', 'ex-sort')}
         <label class="row gap-8" style="min-height:46px"><span class="switch"><input type="checkbox" name="verified" data-change="exFilter" ${ex.verified ? 'checked' : ''}><i></i></span><span class="small strong">Verified only</span></label>
-        <div class="full"><button type="button" class="btn ghost sm" data-action="exClear">${I('x', 'sm')} Clear filters</button></div></div></form>
+        <div class="full"><button type="button" class="btn ghost sm" data-action="exClear">${I('x', 'sm')} Clear filters</button></div></div></details></form>
       <div class="mt-24" id="results">${exResults()}</div>`;
   } });
   const onFilter = (el) => { ex[el.name] = el.type === 'checkbox' ? (el.checked ? '1' : '') : el.value; const r = document.getElementById('results'); if (r) { r.innerHTML = exResults(); CC.icons(); CC.translate(r); } };
@@ -67,22 +67,24 @@
   CC.actions.exClear = () => { ex = { sort: '' }; CC.refresh(); };
 
   /* ---------- Assessment wizard ---------- */
-  const STEPS = ['Who needs care', 'Care needs', 'Schedule', 'Preferences', 'Review'];
-  const blank = (S) => ({ category: '', recipient: { name: '', age: '', relation: 'Parent' }, needs: [], days: ['mon', 'tue', 'wed', 'thu', 'fri'], shifts: ['morning'], hours: 4, languages: [], area: S.seeker.area, budgetMax: 100000, notes: '' });
+  const STEPS = ['Who needs care', 'Care needs', 'Schedule', 'Area and budget', 'Review'];
+  const blank = (S) => ({ category: '', recipient: { name: '', age: '', relation: 'Parent' }, needs: [], days: ['mon', 'tue', 'wed', 'thu', 'fri'], shifts: ['morning'], hours: 4, startDate: '', languages: [], area: S.seeker.area, budgetMax: 100000, notes: '', recoveryOther: '' });
   let wz = null;
   function capture() {
     const f = document.getElementById('wizform'); if (!f || !wz) return;
     const d = CC.formData(f), s = wz.step;
     if (s === 0) { if (d.category) wz.d.category = d.category; wz.d.recipient = { name: (d.rname || '').trim(), age: d.rage || '', relation: d.relation || 'Parent' }; }
-    if (s === 1) { wz.d.needs = CC.arr(d.needs); wz.d.notes = d.notes || ''; }
-    if (s === 2) { wz.d.days = CC.arr(d.days); wz.d.shifts = CC.arr(d.shifts); wz.d.hours = +d.hours || 4; }
-    if (s === 3) { wz.d.languages = CC.arr(d.languages); wz.d.area = d.area || ''; wz.d.budgetMax = +d.budgetMax || 0; }
+    if (s === 1) { wz.d.needs = CC.arr(d.needs); wz.d.notes = d.notes || ''; wz.d.recoveryOther = d.recoveryOther || ''; }
+    if (s === 2) { wz.d.days = CC.arr(d.days); wz.d.shifts = CC.arr(d.shifts); wz.d.hours = +d.hours || 4; wz.d.startDate = d.startDate || ''; }
+    if (s === 3) { wz.d.languages = []; wz.d.areaText = String(d.area || '').trim(); const a = D.areas.find((x) => x[1].toLowerCase() === wz.d.areaText.toLowerCase() || x[0] === wz.d.areaText); wz.d.area = a ? a[0] : ''; wz.d.budgetMax = +d.budgetMax || 0; }
   }
   function validate() {
     const d = wz.d, s = wz.step;
     if (s === 0) { if (!d.category) return ['category', 'Choose the kind of care you need.']; if (!d.recipient.name) return ['rname', 'Enter the name of the person who needs care.']; if (d.recipient.age !== '' && (+d.recipient.age < 0 || +d.recipient.age > 110)) return ['rage', 'Enter an age between 0 and 110.']; }
     if (s === 1 && !d.needs.length) return ['needs', 'Select at least one care need so we can score fairly.'];
+    if (s === 1 && d.category === 'recovery' && d.needs.includes('other') && !d.recoveryOther.trim()) return ['recoveryOther', 'Describe the extra support needed.'];
     if (s === 2) { if (!d.days.length) return ['days', 'Select at least one day.']; if (!d.shifts.length) return ['shifts', 'Select at least one time of day.']; }
+    if (s === 3 && d.areaText && !d.area) return ['area', 'Choose an area from the suggestions, or clear the field.'];
     return null;
   }
   function stepBody() {
@@ -91,21 +93,21 @@
       <fieldset class="fieldset"><legend class="sr">Care category</legend><div class="grid g2" id="f-category">${S.categories.filter((c) => c.active).map((c) => `<label class="choice-card"><input type="radio" name="category" value="${c.id}" ${d.category === c.id ? 'checked' : ''}><span class="box"><span class="ico-badge">${I(c.icon)}</span><span><b>${esc(c.name)}</b><span class="muted small" style="display:block">${esc(c.blurb)}</span></span></span></label>`).join('')}</div></fieldset>
       <div class="grid g3 mt-24">${CC.field('Name of the person', `<input class="input" id="rname" name="rname" value="${esc(d.recipient.name)}" placeholder="e.g. Pak Hartono" autocomplete="off">`, '', 'rname')}${CC.field('Age', `<input class="input" id="rage" name="rage" type="number" min="0" max="110" value="${esc(d.recipient.age)}" placeholder="e.g. 78">`, '', 'rage')}${CC.field('Your relationship', `<select class="select" id="relation" name="relation">${CC.options(['Parent', 'Grandparent', 'Spouse', 'Child', 'Sibling', 'Myself', 'Other'], d.recipient.relation)}</select>`, '', 'relation')}</div>`;
     if (wz.step === 1) return `<h2>What support is needed?</h2><p class="muted mt-8 mb-24">Showing needs for ${esc(cat.name.toLowerCase())}. Choose everything that applies. Caregivers who cover more of these score higher.</p>
-      <div id="f-needs">${CC.chips('needs', cat.needs.map((n) => [n, D.need(n), (D.needs.find((x) => x[0] === n) || [])[2]]), d.needs)}</div>
+      <div id="f-needs">${CC.chips('needs', cat.needs.map((n) => [n, n === 'other' && d.category === 'recovery' ? 'Something else' : D.need(n), (D.needs.find((x) => x[0] === n) || [])[2]]), d.needs)}${d.category === 'recovery' && d.needs.includes('other') ? CC.field('Describe other support', `<input class="input mt-16" id="recoveryOther" name="recoveryOther" value="${esc(d.recoveryOther || '')}" placeholder="e.g. Help getting settled after a clinic visit">`, '', 'recoveryOther') : ''}</div>
       <div class="mt-24">${CC.field('Anything else a caregiver should know? (optional)', `<textarea class="textarea" id="notes" name="notes" placeholder="Routines, fears, things that help">${esc(d.notes)}</textarea>`, 'Do not include phone numbers or full addresses.', 'notes')}</div>`;
     if (wz.step === 2) return `<h2>When is care needed?</h2><p class="muted mt-8 mb-24">Pick the days and the time of day. You can fine-tune the exact start time when you book.</p>
       <div class="field" id="f-days"><span class="lbl">Days</span>${CC.chips('days', D.days.map((x) => [x[0], x[1]]), d.days)}</div>
       <div class="field mt-24" id="f-shifts"><span class="lbl">Time of day</span>${CC.chips('shifts', D.shifts.map((x) => [x[0], x[1] + ' (' + x[2] + ')']), d.shifts)}</div>
+      ${CC.field('Start date (optional)', `<input class="input" id="startDate" type="date" name="startDate" min="${CC.today()}" value="${esc(d.startDate || '')}">`, 'Leave blank if the date has not been decided.', 'startDate')}
       <div class="mt-24" style="max-width:260px">${CC.field('Hours per visit', `<select class="select" id="hours" name="hours">${CC.options([2, 3, 4, 5, 6, 8, 10, 12].map((h) => [h, h + ' hours']), d.hours)}</select>`, '', 'hours')}</div>`;
-    if (wz.step === 3) return `<h2>Preferences</h2><p class="muted mt-8 mb-24">All optional, but they sharpen the score.</p>
-      <div class="field"><span class="lbl">Language the caregiver should speak</span>${CC.chips('languages', D.languages.map((l) => [l, l]), d.languages)}<span class="hint">Leave empty if you have no preference.</span></div>
-      <div class="grid g2 mt-24">${CC.field('Area where care is needed', `<select class="select" id="area" name="area"><option value="">Not sure</option>${CC.options(D.areas, d.area)}</select>`, '', 'area')}${CC.field('Maximum hourly budget', `<select class="select" id="budgetMax" name="budgetMax">${CC.options([[60000, 'Up to Rp 60.000'], [80000, 'Up to Rp 80.000'], [100000, 'Up to Rp 100.000'], [120000, 'Up to Rp 120.000'], [0, 'No limit']], d.budgetMax)}</select>`, 'Rates are per hour, set by each caregiver.', 'budgetMax')}</div>`;
+    if (wz.step === 3) return `<h2>Area and budget</h2><p class="muted mt-8 mb-24">Type an area or choose a suggestion. You can leave it open if you are still deciding.</p>
+      <div class="grid g2 mt-24">${CC.field('Area where care is needed', `<input class="input" id="area" name="area" list="area-options" value="${esc(d.area ? CC.areaLabel(d.area) : '')}" placeholder="Type an area, e.g. Tebet" autocomplete="off"><datalist id="area-options">${D.areas.map((a) => `<option value="${esc(a[1])}"></option>`).join('')}</datalist>`, '', 'area')}${CC.field('Maximum hourly budget', `<select class="select" id="budgetMax" name="budgetMax">${CC.options([[60000, 'Up to Rp 60.000'], [80000, 'Up to Rp 80.000'], [100000, 'Up to Rp 100.000'], [120000, 'Up to Rp 120.000'], [0, 'No limit']], d.budgetMax)}</select>`, 'Rates are per hour, set by each caregiver.', 'budgetMax')}</div>`;
     const row = (l, v, s) => `<div class="row between top"><div><b>${l}</b><div class="muted small">${v}</div></div><button type="button" class="btn ghost sm" data-action="wizGo" data-step="${s}">Edit</button></div>`;
     return `<h2>Review your answers</h2><p class="muted mt-8 mb-24">Check everything, then see your matches. You can edit the assessment any time.</p><div class="col gap-16">
       ${row('Person and category', `${esc(d.recipient.name)}${d.recipient.age !== '' ? ', ' + esc(d.recipient.age) : ''} · ${esc(d.recipient.relation)} · ${esc(cat.name)}`, 0)}<hr class="divider" style="margin:0">
-      ${row('Care needs', esc(d.needs.map(D.need).join(', ')) + (d.notes ? `<br>Note: ${esc(d.notes)}` : ''), 1)}<hr class="divider" style="margin:0">
-      ${row('Schedule', `${esc(CC.daysLabel(d.days))}, ${esc(d.shifts.map(CC.shiftLabel).join(' and ').toLowerCase())}, ${d.hours} hours per visit`, 2)}<hr class="divider" style="margin:0">
-      ${row('Preferences', `${d.languages.length ? esc(d.languages.join(', ')) : 'Any language'} · ${d.area ? esc(CC.areaLabel(d.area)) : 'Any area'} · ${d.budgetMax ? 'up to ' + CC.money(d.budgetMax) + '/hour' : 'no budget limit'}`, 3)}</div>`;
+      ${row('Care needs', esc(d.needs.map((n) => n === 'other' && d.recoveryOther ? d.recoveryOther : D.need(n)).join(', ')) + (d.notes ? `<br>Note: ${esc(d.notes)}` : ''), 1)}<hr class="divider" style="margin:0">
+      ${row('Schedule', `${esc(CC.daysLabel(d.days))}, ${esc(d.shifts.map(CC.shiftLabel).join(' and ').toLowerCase())}, ${d.hours} hours per visit${d.startDate ? ' · starts ' + esc(CC.fmtDate(d.startDate)) : ' · date to be decided'}`, 2)}<hr class="divider" style="margin:0">
+      ${row('Area and budget', `${d.area ? esc(CC.areaLabel(d.area)) : 'Any area'} · ${d.budgetMax ? 'up to ' + CC.money(d.budgetMax) + '/hour' : 'no budget limit'}`, 3)}</div>`;
   }
   CC.route('/assessment', { title: 'Care needs assessment', roles: ['seeker'], nav: '/explore', render(params, q) {
     const S = CC.S();

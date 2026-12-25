@@ -4,11 +4,10 @@
   const D = CC.data;
 
   CC.WEIGHTS = [
-    ['needs', 'Care needs coverage', 30],
+    ['needs', 'Care needs coverage', 35],
     ['category', 'Care category', 20],
     ['schedule', 'Schedule fit', 15],
-    ['location', 'Location', 15],
-    ['language', 'Language', 10],
+    ['location', 'Location', 20],
     ['budget', 'Budget fit', 10]
   ];
   const RELATED = { elderly: ['recovery', 'companion'], recovery: ['elderly'], companion: ['elderly'], child: ['special'], special: ['child'] };
@@ -41,9 +40,6 @@
     else if (cg.areas.includes(a.area)) F.location = { score: 1, ok: true, text: `Serves ${CC.areaLabel(a.area)}.` };
     else F.location = { score: 0.3, ok: false, text: `Does not list ${CC.areaLabel(a.area)}. Serves ${list(cg.areas.map(CC.areaLabel), 2)}.` };
     // 5. Language
-    const langs = a.languages || [];
-    if (!langs.length) F.language = { score: 1, ok: true, text: 'No language preference.' };
-    else { const hit = langs.filter((l) => cg.languages.includes(l)); F.language = hit.length ? { score: 1, ok: true, text: `Speaks ${list(hit)}.` } : { score: cg.languages.includes('Indonesian') ? 0.35 : 0, ok: false, text: `Does not list ${list(langs)}. Speaks ${list(cg.languages)}.` }; }
     // 6. Budget
     if (!a.budgetMax) F.budget = { score: 1, ok: true, text: 'No budget limit set.' };
     else if (cg.rate <= a.budgetMax) F.budget = { score: 1, ok: true, text: `${CC.money(cg.rate)}/hour is within your budget.` };

@@ -40,7 +40,7 @@
     { id:'elderly', name:'Elderly care', icon:'hand-heart', active:true, blurb:'Daily living support, safety and dignity for older adults at home.', needs:['mobility','medication','meals','hygiene','dementia','night','companion','transport'] },
     { id:'child', name:'Child care', icon:'baby', active:true, blurb:'Reliable routines, play and learning for infants and school-age children.', needs:['infant','childdev','meals','behav','housework','transport'] },
     { id:'special', name:'Special needs support', icon:'puzzle', active:true, blurb:'Patient, trained support for children and adults with additional needs.', needs:['special','behav','mobility','hygiene','meals','medication','childdev'] },
-    { id:'recovery', name:'Post-hospital recovery', icon:'stethoscope', active:true, blurb:'A steady hand after surgery or illness: rehab, wound care and follow-up visits.', needs:['nursing','rehab','medication','mobility','meals','hygiene','transport','night'] },
+    { id:'recovery', name:'Post-hospital recovery', icon:'stethoscope', active:true, blurb:'A steady hand after surgery or illness: rehab, wound care and follow-up visits.', needs:['transport','mobility','medication','nursing','rehab','meals','hygiene','companion','other'] },
     { id:'companion', name:'Companionship and daily help', icon:'coffee', active:true, blurb:'Company, conversation and light help for people who live alone.', needs:['companion','meals','housework','transport','medication','mobility'] }
   ];
 
@@ -49,7 +49,7 @@
   const V = (i, b, c, r) => ({ identity:i, background:b, certificate:c, references:r });
 
   D.caregivers = [
-    { id:'cg-01', name:'Siti Rahayu', tone:1, headline:'Dementia-trained caregiver with 11 years in elderly home care',
+    { id:'cg-01', name:'Siti Rahayu', tone:1, photo:'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=480&q=82', headline:'Dementia-trained caregiver with 11 years in elderly home care',
       bio:'I started as a nurse aide at a community clinic and moved into home care because I wanted to know my clients properly. I specialise in memory loss: calm routines, familiar objects and a lot of patience.',
       categories:['elderly'], skills:['dementia','medication','hygiene','meals','companion','night'], languages:['Indonesian','Javanese'], areas:['tebet','pasar-minggu','kebayoran'],
       rate:85000, exp:11, rating:4.9, reviews:41, accuracy:93,
@@ -63,7 +63,7 @@
         refs:[['Family of a client, Tebet','Mama became less anxious within two weeks. Siti remembered every small preference.']] },
       reviewsList:[['A. Hartanti',5,'Patient with my mother when she was confused. Reports were always clear.',20],['R. Lim',5,'Punctual and warm. We felt safe leaving Mom with her.',64]] },
 
-    { id:'cg-02', name:'Ratna Wulandari', tone:2, headline:'Mobility and medication support for older adults, 7 years of home care',
+    { id:'cg-02', name:'Ratna Wulandari', tone:2, photo:'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=480&q=82', headline:'Mobility and medication support for older adults, 7 years of home care',
       bio:'I work with older adults who want to stay at home safely. I am comfortable with transfers, walkers and wheelchairs, and I keep careful medication records.',
       categories:['elderly','recovery'], skills:['mobility','medication','meals','hygiene','dementia','companion','transport','rehab'], languages:['Indonesian','English','Sundanese'], areas:['tebet','menteng','kebayoran'],
       rate:90000, exp:7, rating:4.8, reviews:33, accuracy:90,
@@ -77,7 +77,7 @@
         refs:[['Family of a client, Menteng','Ratna noticed my father’s swelling early and told us the same day. That mattered.']] },
       reviewsList:[['D. Kusuma',5,'Very organised with medication and transfers.',12],['H. Tanoto',4,'Reliable. Wished for a bit more flexibility on Sundays.',45]] },
 
-    { id:'cg-03', name:'Budi Santoso', tone:3, headline:'Post-surgery recovery assistant, former hospital nurse aide',
+    { id:'cg-03', name:'Budi Santoso', tone:3, photo:'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=480&q=82', headline:'Post-surgery recovery assistant, former hospital nurse aide',
       bio:'Eight years on hospital wards before moving to home recovery care. I help families through the first weeks after discharge, when most worries appear.',
       categories:['recovery','elderly'], skills:['nursing','rehab','medication','mobility','hygiene','night','transport'], languages:['Indonesian','English'], areas:['kelapa-gading','menteng','bekasi'],
       rate:110000, exp:8, rating:4.7, reviews:27, accuracy:88,
@@ -91,7 +91,7 @@
         refs:[['Family of a client, Kelapa Gading','After my mother’s hip surgery, Budi gave us confidence. Calm and exact.']] },
       reviewsList:[['M. Salim',5,'Excellent after surgery care.',30],['T. Gunawan',4,'Very competent. Overnight shifts were smooth.',88]] },
 
-    { id:'cg-04', name:'Ayu Pramesti', tone:4, headline:'Infant and toddler caregiver, early childhood education graduate',
+    { id:'cg-04', name:'Ayu Pramesti', tone:4, photo:'https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=480&q=82', headline:'Infant and toddler caregiver, early childhood education graduate',
       bio:'I love the early years. I follow each family’s routines for sleep and feeding, and I keep play simple and developmentally useful.',
       categories:['child'], skills:['infant','childdev','meals','housework','behav'], languages:['Indonesian','English'], areas:['cilandak','kebayoran','bsd'],
       rate:75000, exp:5, rating:4.8, reviews:38, accuracy:91,
@@ -105,7 +105,7 @@
         refs:[['Parent, Cilandak','Our son loved her. She made the handover at 5pm effortless.']] },
       reviewsList:[['N. Pratama',5,'Our toddler adores her.',9],['S. Wijaya',5,'Thoughtful and so organised.',51]] },
 
-    { id:'cg-05', name:'Maya Kusuma', tone:5, headline:'Companion caregiver for older adults, 9 years’ experience',
+    { id:'cg-05', name:'Maya Kusuma', tone:5, photo:'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=480&q=82', headline:'Companion caregiver for older adults, 9 years’ experience',
       bio:'I believe good care starts with good company. I enjoy cooking, gardening and long conversations, and I help families who want their parent to feel less alone.',
       categories:['elderly','companion'], skills:['companion','meals','mobility','medication','housework','transport'], languages:['Indonesian','Javanese','English'], areas:['tebet','pasar-minggu','depok'],
       rate:70000, exp:9, rating:4.9, reviews:36, accuracy:92,
@@ -119,7 +119,7 @@
         refs:[['Family of a client, Depok','Mom actually looked forward to mornings. That says it all.']] },
       reviewsList:[['E. Santoso',5,'Beautiful with older people.',25],['I. Budiman',5,'A true companion.',70]] },
 
-    { id:'cg-06', name:'Rina Hartati', tone:1, headline:'Special needs support specialist for children and young adults',
+    { id:'cg-06', name:'Rina Hartati', tone:1, photo:'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=480&q=82', headline:'Special needs support specialist for children and young adults',
       bio:'Trained in applied behaviour support and sensory-friendly routines. I work closely with therapists and parents so that strategies are the same at home and at therapy.',
       categories:['special','child'], skills:['special','behav','childdev','meals','hygiene','medication'], languages:['Indonesian','English'], areas:['kebayoran','cilandak','bsd'],
       rate:105000, exp:6, rating:4.9, reviews:22, accuracy:94,
@@ -133,7 +133,7 @@
         refs:[['Parent, Kebayoran','She learned our son’s signals faster than anyone. We finally had calm afternoons.']] },
       reviewsList:[['L. Chandra',5,'Understands our daughter’s needs.',15]] },
 
-    { id:'cg-07', name:'Dimas Prakoso', tone:3, headline:'Rehab and mobility assistant, physiotherapy aide',
+    { id:'cg-07', name:'Dimas Prakoso', tone:3, photo:'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=480&q=82', headline:'Rehab and mobility assistant, physiotherapy aide',
       bio:'I support people in regaining movement after stroke or injury, working alongside their physiotherapist, and I escort them safely to appointments.',
       categories:['recovery','elderly'], skills:['rehab','mobility','transport','medication','hygiene','nursing'], languages:['Indonesian','English'], areas:['cengkareng','kelapa-gading','menteng'],
       rate:100000, exp:6, rating:4.5, reviews:19, accuracy:84,
@@ -147,7 +147,7 @@
         refs:[['Family of a client, Menteng','Dad is walking with a cane again. Dimas was patient and exact.']] },
       reviewsList:[['G. Handoko',5,'Great rehab support.',34],['P. Lie',3,'Good care but arrived late a few times.',58]] },
 
-    { id:'cg-08', name:'Lestari Putri', tone:2, headline:'After-school caregiver and learning support for children 6–12',
+    { id:'cg-08', name:'Lestari Putri', tone:2, photo:'https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=480&q=82', headline:'After-school caregiver and learning support for children 6–12',
       bio:'I help children with homework, reading and routines in the hours between school and dinner, and I keep a calm home.',
       categories:['child','special'], skills:['childdev','meals','behav','special','housework','transport'], languages:['Indonesian','English','Sundanese'], areas:['depok','pasar-minggu','cilandak'],
       rate:65000, exp:4, rating:4.6, reviews:17, accuracy:86,
@@ -161,7 +161,7 @@
         refs:[['Parent, Depok','Our daughter’s reading improved a lot in two months.']] },
       reviewsList:[['K. Surya',5,'Our kids look forward to her.',17]] },
 
-    { id:'cg-09', name:'Yohanes Wijaya', tone:4, headline:'Overnight caregiver for older adults and post-recovery clients',
+    { id:'cg-09', name:'Yohanes Wijaya', tone:4, photo:'https://images.unsplash.com/photo-1612531386530-97286d97c2d2?auto=format&fit=crop&w=480&q=82', headline:'Overnight caregiver for older adults and post-recovery clients',
       bio:'I stay awake so families can sleep. I am calm in the night, careful with falls, and used to light, regular check-ins.',
       categories:['elderly','recovery'], skills:['night','mobility','medication','hygiene','nursing','dementia'], languages:['Indonesian','English','Mandarin'], areas:['kelapa-gading','menteng','bekasi'],
       rate:120000, exp:10, rating:4.8, reviews:29, accuracy:89,

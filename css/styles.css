@@ -477,6 +477,13 @@ section[id],.care-gallery{scroll-margin-top:92px}
 .role-card:hover{box-shadow:0 14px 30px rgba(32,54,47,.12)}
 .footer{background:#1D332D}
 .footer-in{align-items:start}
+.report-photo{display:block;width:min(100%,560px);max-height:420px;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
+.urgent-notice{background:#FDE9E7!important;border-color:#D92D20!important;color:#8A1C13!important}
+.notification-count{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#D92D20;color:#fff;font-size:.7rem;font-weight:800}
+.caregiver-photo{width:68px;height:68px;object-fit:cover;border-radius:18px;background:#E8EEE9;flex:none}
+.filter-advanced{border-top:1px solid var(--line);padding-top:14px}.filter-advanced>summary{display:flex;align-items:center;gap:8px;width:max-content;cursor:pointer;color:var(--terra-dark);font-size:.86rem;font-weight:750;list-style:none}.filter-advanced>summary::-webkit-details-marker{display:none}.filter-advanced>summary:after{content:"+";font-size:1.05rem}.filter-advanced[open]>summary:after{content:"−"}
+.passport-photo{width:108px;height:108px;border-radius:24px}
+.assessment-cta{box-shadow:0 8px 24px rgba(168,71,43,.24);font-weight:800}
 @media (max-width:767px){
   .header.is-scrolled{width:calc(100% - 16px);height:54px;margin:6px auto -6px;padding:0 10px;gap:7px}
   .sect ol.grid.g4>.card{min-height:0}

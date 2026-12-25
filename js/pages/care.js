@@ -1,14 +1,14 @@
 (function () {
   const CC = window.CC, esc = CC.esc, I = CC.icon;
   const MOOD = ['', 'Struggling', 'Low', 'Okay', 'Good', 'Great'];
-  const MEAL = [['good', 'Ate well'], ['partial', 'Ate a little'], ['refused', 'Refused'], ['n/a', 'Not applicable']];
   const TYPES = [['hygiene', 'Hygiene'], ['meal', 'Meal'], ['medication', 'Medication'], ['activity', 'Activity'], ['mobility', 'Mobility'], ['other', 'Other']];
   const TYPE_ICON = { hygiene: 'bath', meal: 'utensils', medication: 'pill', activity: 'footprints', mobility: 'accessibility', other: 'circle-dot' };
   const ELIGIBLE = ['confirmed', 'active', 'completed'];
   let careB = null, planEdit = false, pd = null, repOpen = false, hoOpen = false, hf = { type: 'all', q: '' }, scope = 'all';
 
   const eligible = () => { const o = { active: 0, confirmed: 1, completed: 2 }; return CC.myBookings().filter((b) => ELIGIBLE.includes(b.status)).sort((a, b) => o[a.status] - o[b.status] || b.createdAt - a.createdAt); };
-  const scopeBookings = (b) => { const S = CC.S(); return S.role === 'seeker' && scope === 'all' ? S.bookings.filter((x) => x.seekerId === b.seekerId && x.recipientName === b.recipientName && ELIGIBLE.includes(x.status)) : [b]; };
+  const samePersonBookings = (b) => CC.S().bookings.filter((x) => x.seekerId === b.seekerId && x.recipientName.trim().toLowerCase() === b.recipientName.trim().toLowerCase() && ELIGIBLE.includes(x.status));
+  const scopeBookings = (b) => { const S = CC.S(); return S.role === 'seeker' && scope === 'all' ? samePersonBookings(b) : [b]; };
   const reportsOf = (ids) => CC.S().reports.filter((r) => ids.includes(r.bookingId)).sort((a, b) => a.date.localeCompare(b.date));
   const planOf = (b) => CC.S().plans[b.id];
   const lines = (t) => String(t || '').split('\n').map((x) => x.trim()).filter(Boolean);
@@ -33,61 +33,42 @@
   function planTab(b) {
     const S = CC.S(), plan = planOf(b), mine = S.role === 'seeker';
     if (planEdit) return planForm(b);
-    if (!plan) return mine ? CC.empty('clipboard-plus', 'No care plan yet', `Write down the routines, medication reminders and safety notes for ${b.recipientName}. ${CC.cg(b.caregiverId).name.split(' ')[0]} will see it before the first visit.`, '<button class="btn primary" data-action="planStart">Create care plan</button>') : CC.empty('clipboard-list', 'The family has not shared a care plan yet', 'You will be able to read and acknowledge it here once it is shared.');
+    if (!plan) return mine ? CC.empty('clipboard-plus', 'No care plan yet', `Write down who ${b.recipientName} is and what they would like to do. ${CC.cg(b.caregiverId).name.split(' ')[0]} will see it before the first visit.`, '<button class="btn primary" data-action="planStart">Create care plan</button>') : CC.empty('clipboard-list', 'The family has not shared a care plan yet', 'You will be able to read and acknowledge it here once it is shared.');
     const ack = plan.acknowledgedAt && (plan.ackVersion == null || plan.ackVersion === plan.version), r = plan.recipient;
     return `<div class="row wrap between mb-24"><div class="row wrap gap-8"><span class="badge brand">Version ${plan.version}</span><span class="muted small">Updated ${CC.fmtDate(plan.updatedAt)} by ${esc(plan.updatedBy)}</span>${ack ? `<span class="badge ok">${I('check')} Acknowledged by ${esc(plan.acknowledgedBy)}</span>` : '<span class="badge warn">Not acknowledged yet</span>'}</div>
       <div class="row wrap no-print">${mine ? `<button class="btn primary" data-action="planStart">${I('pencil')} Edit plan</button>` : (!ack && b.status !== 'completed' ? `<button class="btn primary" data-action="planAck">${I('check')} I have read this plan</button>` : '')}<button class="btn secondary" data-action="printPage">${I('printer')} Print</button></div></div>
       <div class="split"><div class="col" style="gap:20px">
-        <section class="card"><h3>About ${esc(r.name)}</h3><dl class="kv mt-16"><dt>Age</dt><dd>${esc(r.age || 'Not given')}</dd><dt>Conditions</dt><dd>${esc(r.conditions || 'None listed')}</dd><dt>Mobility</dt><dd>${esc(r.mobility || 'Not noted')}</dd><dt>Allergies</dt><dd>${esc(r.allergies || 'None listed')}</dd><dt>Diet</dt><dd>${esc(r.diet || 'No special diet')}</dd></dl></section>
+        <section class="card"><h3>About ${esc(r.name)}</h3><dl class="kv mt-16"><dt>Age</dt><dd>${esc(r.age || 'Not given')}</dd></dl></section>
         <section class="card"><h3>Goals</h3>${plan.goals.length ? `<ul class="list mt-16">${plan.goals.map((g) => `<li>${I('target', 'sm')}<span>${esc(g)}</span></li>`).join('')}</ul>` : '<p class="muted small mt-8">No goals set.</p>'}</section>
-        <section class="card"><h3>Daily routine</h3><ul class="list mt-16">${plan.routine.map((t) => `<li><span class="ico-badge" style="width:36px;height:36px">${I(TYPE_ICON[t.type] || 'circle-dot', 'sm')}</span><div class="grow"><b>${esc(t.task)}</b></div><span class="badge">${esc(t.time)}</span></li>`).join('')}</ul></section>
-        <section class="card"><h3>Safety notes</h3>${plan.safety.length ? `<ul class="list mt-16">${plan.safety.map((s) => `<li>${I('shield-alert', 'sm')}<span>${esc(s)}</span></li>`).join('')}</ul>` : '<p class="muted small mt-8">None listed.</p>'}</section></div>
-      <div class="col" style="gap:20px">
-        <section class="card"><h3>Medication reminders</h3><p class="xs muted mt-8">Reminders written by the family. Not medical advice.</p>${plan.meds.length ? `<ul class="list mt-16">${plan.meds.map((m) => `<li>${I('pill', 'sm')}<div class="grow"><b>${esc(m.name)}</b><div class="muted small">${esc(m.dose)}</div></div><span class="badge">${esc(m.time)}</span></li>`).join('')}</ul>` : '<p class="muted small mt-8">None listed.</p>'}</section>
-        <section class="card"><h3>Preferences</h3><dl class="kv mt-16" style="grid-template-columns:90px 1fr"><dt>Likes</dt><dd>${esc(plan.prefs.likes || '—')}</dd><dt>Avoid</dt><dd>${esc(plan.prefs.avoid || '—')}</dd></dl></section>
-        <section class="card"><h3>Emergency contacts</h3><ul class="list mt-16">${plan.contacts.map((c) => `<li>${I('phone', 'sm')}<div><b>${esc(c.name)}</b><div class="muted small">${esc(c.relation)} · ${esc(c.phone)}</div></div></li>`).join('')}</ul></section>
-        <section class="card"><h3>Change log</h3><ul class="list mt-16">${plan.changelog.slice().reverse().map((l) => `<li>${I('git-commit-horizontal', 'sm')}<div><b>v${l.v}</b> · ${esc(l.note)}<div class="muted xs">${CC.fmtDate(l.ts)} · ${esc(l.by)}</div></div></li>`).join('')}</ul></section></div></div>`;
+        </div>
+      <div class="col" style="gap:20px"><section class="card"><h3>Change log</h3><ul class="list mt-16">${plan.changelog.slice().reverse().map((l) => `<li>${I('git-commit-horizontal', 'sm')}<div><b>v${l.v}</b> · ${esc(l.note)}<div class="muted xs">${CC.fmtDate(l.ts)} · ${esc(l.by)}</div></div></li>`).join('')}</ul></section></div></div>`;
   }
   CC.actions.planStart = () => {
     const b = CC.bookingOf(bq()), S = CC.S(), ex = planOf(b), a = S.assessment;
-    pd = ex ? JSON.parse(JSON.stringify(ex)) : { version: 0, recipient: { name: b.recipientName, age: a ? a.recipient.age : '', conditions: '', mobility: '', allergies: '', diet: '' }, goals: [], routine: [{ time: '08:00', task: '', type: 'meal' }], meds: [], safety: [], contacts: [{ name: S.seeker.name, phone: S.seeker.phone, relation: 'Primary contact' }], prefs: { likes: '', avoid: '' }, changelog: [] };
+    pd = ex ? JSON.parse(JSON.stringify(ex)) : { version: 0, recipient: { name: b.recipientName, age: a ? a.recipient.age : '' }, goals: [], changelog: [] };
     planEdit = true; CC.refresh();
   };
   CC.actions.planAck = () => { const b = CC.bookingOf(bq()), p = planOf(b), me = CC.whoAmI(); p.acknowledgedBy = me.name; p.acknowledgedAt = Date.now(); p.ackVersion = p.version; CC.save(); CC.toast('Plan acknowledged. The family can see it.'); CC.refresh(); };
   const grab = (d) => {
-    const A = (k) => CC.arr(d[k]);
-    pd.recipient = { name: (d.rname || '').trim(), age: d.rage || '', conditions: d.conditions || '', mobility: d.mobility || '', allergies: d.allergies || '', diet: d.diet || '' };
-    pd.goals = lines(d.goals); pd.safety = lines(d.safety); pd.prefs = { likes: d.likes || '', avoid: d.avoid || '' };
-    pd.routine = A('r_time').map((t, i) => ({ time: t, task: (A('r_task')[i] || '').trim(), type: A('r_type')[i] || 'other' }));
-    pd.meds = A('m_name').map((n, i) => ({ name: n.trim(), dose: (A('m_dose')[i] || '').trim(), time: A('m_time')[i] || '' }));
-    pd.contacts = A('c_name').map((n, i) => ({ name: n.trim(), phone: (A('c_phone')[i] || '').trim(), relation: (A('c_rel')[i] || '').trim() }));
+    pd.recipient = { name: (d.rname || '').trim(), age: d.rage || '' };
+    pd.goals = lines(d.goals);
   };
-  const capturePlan = () => { const f = document.getElementById('planform'); if (f && pd) grab(CC.formData(f)); };
   function planForm(b) {
     const r = pd.recipient, inp = (n, v, ph = '', cls = '') => `<input class="input ${cls}" name="${n}" value="${esc(v)}" placeholder="${esc(ph)}" aria-label="${esc(ph || n)}">`;
     return `<form id="planform" class="col" style="gap:20px" data-form="planSave" novalidate>
-      <section class="card"><h3>About the person</h3><div class="grid g2 mt-16">${CC.field('Name', `<input class="input" id="pf-name" name="rname" value="${esc(r.name)}">`, '', 'pf-name')}${CC.field('Age', `<input class="input" id="pf-age" name="rage" type="number" min="0" max="110" value="${esc(r.age)}">`, '', 'pf-age')}${CC.field('Conditions', `<input class="input" id="pf-cond" name="conditions" value="${esc(r.conditions)}" placeholder="e.g. High blood pressure, knee arthritis">`, '', 'pf-cond')}${CC.field('Mobility', `<input class="input" id="pf-mob" name="mobility" value="${esc(r.mobility)}" placeholder="e.g. Walks with a cane">`, '', 'pf-mob')}${CC.field('Allergies', `<input class="input" id="pf-all" name="allergies" value="${esc(r.allergies)}">`, '', 'pf-all')}${CC.field('Diet', `<input class="input" id="pf-diet" name="diet" value="${esc(r.diet)}" placeholder="e.g. Low salt">`, '', 'pf-diet')}</div></section>
+      <section class="card"><h3>About the person</h3><div class="grid g2 mt-16">${CC.field('Name', `<input class="input" id="pf-name" name="rname" value="${esc(r.name)}">`, '', 'pf-name')}${CC.field('Age', `<input class="input" id="pf-age" name="rage" type="number" min="0" max="110" value="${esc(r.age)}">`, '', 'pf-age')}</div></section>
       <section class="card"><h3>Goals</h3>${CC.field('', `<textarea class="textarea" name="goals" aria-label="Goals, one per line" placeholder="One goal per line">${esc(pd.goals.join('\n'))}</textarea>`, 'One goal per line.')}</section>
-      <section class="card"><div class="panel-title"><h3>Daily routine</h3><button type="button" class="btn secondary sm" data-action="planAdd" data-k="routine">${I('plus', 'sm')} Add task</button></div><div class="col gap-8">${pd.routine.map((t, i) => `<div class="grid" style="grid-template-columns:110px 1fr 140px 44px;gap:8px;align-items:center"><input class="input" type="time" name="r_time" value="${esc(t.time)}" aria-label="Time">${inp('r_task', t.task, 'Task, e.g. Breakfast and fluids')}<select class="select" name="r_type" aria-label="Type">${CC.options(TYPES, t.type)}</select><button type="button" class="icon-btn" data-action="planDel" data-k="routine" data-i="${i}" aria-label="Remove task">${I('trash-2', 'sm')}</button></div>`).join('')}</div></section>
-      <section class="card"><div class="panel-title"><h3>Medication reminders</h3><button type="button" class="btn secondary sm" data-action="planAdd" data-k="meds">${I('plus', 'sm')} Add</button></div><p class="hint mb-16">Reminders only. Follow the doctor’s instructions.</p>${pd.meds.length ? `<div class="col gap-8">${pd.meds.map((m, i) => `<div class="grid" style="grid-template-columns:1fr 1fr 110px 44px;gap:8px;align-items:center">${inp('m_name', m.name, 'Medicine name')}${inp('m_dose', m.dose, 'Dose, e.g. 1 tablet')}<input class="input" type="time" name="m_time" value="${esc(m.time)}" aria-label="Time"><button type="button" class="icon-btn" data-action="planDel" data-k="meds" data-i="${i}" aria-label="Remove">${I('trash-2', 'sm')}</button></div>`).join('')}</div>` : '<p class="muted small">No reminders added.</p>'}</section>
-      <section class="card"><h3>Safety notes</h3>${CC.field('', `<textarea class="textarea" name="safety" aria-label="Safety notes, one per line" placeholder="e.g. Fall risk in the bathroom">${esc(pd.safety.join('\n'))}</textarea>`, 'One note per line.')}</section>
-      <section class="card"><h3>Preferences</h3><div class="grid g2 mt-16">${CC.field('Likes', `<textarea class="textarea" id="pf-likes" name="likes" style="min-height:70px">${esc(pd.prefs.likes)}</textarea>`, '', 'pf-likes')}${CC.field('Please avoid', `<textarea class="textarea" id="pf-avoid" name="avoid" style="min-height:70px">${esc(pd.prefs.avoid)}</textarea>`, '', 'pf-avoid')}</div></section>
-      <section class="card"><div class="panel-title"><h3>Emergency contacts</h3><button type="button" class="btn secondary sm" data-action="planAdd" data-k="contacts">${I('plus', 'sm')} Add</button></div><div class="col gap-8">${pd.contacts.map((c, i) => `<div class="grid" style="grid-template-columns:1fr 1fr 1fr 44px;gap:8px;align-items:center">${inp('c_name', c.name, 'Name')}${inp('c_phone', c.phone, 'Phone')}${inp('c_rel', c.relation, 'Relationship')}<button type="button" class="icon-btn" data-action="planDel" data-k="contacts" data-i="${i}" aria-label="Remove contact">${I('trash-2', 'sm')}</button></div>`).join('')}</div></section>
+      <section class="card"><p class="muted small">Keep this simple: who the person is and what they would like to do. Visit details can be shared in the booking and chat.</p></section>
       <section class="card">${CC.field('What changed? (optional)', `<input class="input" id="pf-note" name="changeNote" placeholder="${pd.version ? 'e.g. Moved medication to 09:00' : 'Plan created'}">`, 'Shown in the change log and care history.', 'pf-note')}<p class="err mt-16 hide" id="planerr" role="alert"></p><div class="row end mt-16"><button type="button" class="btn secondary" data-action="planCancel">Cancel</button><button class="btn primary" type="submit">${I('save')} Save plan${pd.version ? ' (v' + (pd.version + 1) + ')' : ''}</button></div></section></form>
       <style>@media(max-width:720px){#planform .grid[style*="grid-template-columns:"]{grid-template-columns:1fr 1fr!important}}</style>`;
   }
-  const blankRow = { routine: { time: '12:00', task: '', type: 'other' }, meds: { name: '', dose: '', time: '08:00' }, contacts: { name: '', phone: '', relation: '' } };
-  CC.actions.planAdd = (el) => { capturePlan(); pd[el.dataset.k].push(Object.assign({}, blankRow[el.dataset.k])); CC.refresh(); };
-  CC.actions.planDel = (el) => { capturePlan(); pd[el.dataset.k].splice(+el.dataset.i, 1); CC.refresh(); };
   CC.actions.planCancel = () => { planEdit = false; pd = null; CC.refresh(); };
   CC.forms.planSave = (f, d) => {
     grab(d); const err = document.getElementById('planerr'); const bad = (m, id) => { err.textContent = m; err.classList.remove('hide'); const e = document.getElementById(id); e && e.focus(); };
     if (!pd.recipient.name) return bad('Enter the name of the person receiving care.', 'pf-name');
-    pd.routine = pd.routine.filter((t) => t.task); if (!pd.routine.length) return bad('Add at least one task to the daily routine.', 'pf-name');
-    pd.meds = pd.meds.filter((m) => m.name); pd.contacts = pd.contacts.filter((c) => c.name);
+    if (!pd.goals.length) return bad('Add at least one goal for the person.', 'pf-name');
     const S = CC.S(), b = CC.bookingOf(bq()), prev = planOf(b), v = (prev ? prev.version : 0) + 1;
-    pd.routine.forEach((t, i) => (t.id = 'r' + (i + 1))); pd.meds.forEach((m, i) => (m.id = 'm' + (i + 1)));
-    const plan = Object.assign({}, pd, { version: v, updatedAt: Date.now(), updatedBy: S.seeker.name, acknowledgedAt: null, acknowledgedBy: '', changelog: (prev ? prev.changelog : []).concat([{ v, ts: Date.now(), by: S.seeker.name, note: (d.changeNote || '').trim() || (prev ? 'Plan updated' : 'Plan created') }]) });
+    const plan = { version: v, recipient: pd.recipient, goals: pd.goals, updatedAt: Date.now(), updatedBy: S.seeker.name, acknowledgedAt: null, acknowledgedBy: '', changelog: (prev ? prev.changelog : []).concat([{ v, ts: Date.now(), by: S.seeker.name, note: (d.changeNote || '').trim() || (prev ? 'Plan updated' : 'Plan created') }]) };
     S.plans[b.id] = plan; CC.save(); planEdit = false; pd = null; CC.toast('Care plan saved (version ' + v + ')'); CC.refresh();
   };
 
@@ -95,9 +76,8 @@
   const moodBadge = (m) => `<span class="badge ${m >= 4 ? 'ok' : m === 3 ? 'info' : 'warn'}">${m}/5 ${CC.t(MOOD[m])}</span>`;
   function reportCard(r) {
     const done = r.tasks.filter((t) => t.status === 'done').length, cg = CC.cg(r.caregiverId);
-    return `<article class="card sm"><details ${r.incident.has && r.incident.severity === 'serious' ? 'open' : ''}><summary style="cursor:pointer;list-style:none"><div class="row wrap between"><div class="row"><span class="ico-badge">${I('notebook-pen')}</span><div><b>${CC.fmtDay(r.date)}</b><div class="muted xs">by ${esc(cg.name)}</div></div></div><div class="row wrap gap-8">${moodBadge(r.mood)}${r.tasks.length ? `<span class="badge">${done}/${r.tasks.length} tasks</span>` : ''}${r.incident.has ? `<span class="badge ${r.incident.severity === 'serious' ? 'bad' : 'warn'}">${I('triangle-alert')} ${r.incident.severity === 'serious' ? 'Serious incident' : 'Minor incident'}</span>` : ''}</div></div>${r.note ? `<p class="small mt-16">${esc(r.note)}</p>` : ''}</summary>
-      <hr class="divider"><div class="grid g2"><div><b class="small">Meals and fluids</b><p class="small muted mt-8">Breakfast: ${esc((MEAL.find((m) => m[0] === r.meals.breakfast) || [0, '—'])[1])}<br>Lunch: ${esc((MEAL.find((m) => m[0] === r.meals.lunch) || [0, '—'])[1])}<br>Dinner: ${esc((MEAL.find((m) => m[0] === r.meals.dinner) || [0, '—'])[1])}<br>Water: ${r.water} glasses</p>${r.meds.length ? `<b class="small">Medication reminders</b><p class="small muted mt-8">${r.meds.map((m) => `${m.given ? '✓' : '✗'} ${esc(m.name)}`).join('<br>')}</p>` : ''}</div>
-        <div>${r.tasks.length ? `<b class="small">Routine</b><ul class="list mt-8">${r.tasks.map((t) => `<li style="padding:6px 0">${I(t.status === 'done' ? 'circle-check' : t.status === 'partial' ? 'circle-dot' : 'circle-x', 'sm')}<span class="small">${esc(t.task)}${t.reason ? `<span class="muted"> — ${esc(t.reason)}</span>` : ''}</span></li>`).join('')}</ul>` : ''}${r.activities ? `<b class="small">Activities</b><p class="small muted mt-8">${esc(r.activities)}</p>` : ''}${r.incident.has ? `<div class="notice warn mt-16">${I('triangle-alert')}<span>${esc(r.incident.text)}</span></div>` : ''}</div></div></details></article>`;
+    return `<article class="card sm"><details ${r.incident.has && r.incident.severity === 'serious' ? 'open' : ''}><summary style="cursor:pointer;list-style:none"><div class="row wrap between"><div class="row"><span class="ico-badge">${I('notebook-pen')}</span><div><b>${CC.fmtDay(r.date)}</b><div class="muted xs">by ${esc(cg.name)} · ${esc(r.visitType || 'Care visit')}</div></div></div><div class="row wrap gap-8">${moodBadge(r.mood)}${r.tasks.length ? `<span class="badge">${done}/${r.tasks.length} tasks</span>` : ''}${r.incident.has ? `<span class="badge ${r.incident.severity === 'serious' ? 'bad' : 'warn'}">${I('triangle-alert')} ${r.incident.severity === 'serious' ? 'Serious incident' : 'Minor incident'}</span>` : ''}</div></div>${r.note ? `<p class="small mt-16">${esc(r.note)}</p>` : ''}</summary>
+      <hr class="divider"><div>${r.activities ? `<b class="small">Support provided</b><p class="small muted mt-8">${esc(r.activities)}</p>` : ''}${r.note ? `<b class="small d-block mt-16">Note</b><p class="small muted mt-8">${esc(r.note)}</p>` : ''}${r.photo ? `<img class="report-photo mt-16" src="${r.photo}" alt="Photo attached to the care report">` : ''}${r.incident.has ? `<div class="notice ${r.incident.severity === 'serious' ? 'urgent-notice' : 'warn'} mt-16">${I('triangle-alert')}<span>${esc(r.incident.text)}</span></div>` : ''}</div></details></article>`;
   }
   function reportsTab(b) {
     const S = CC.S(), caregiver = S.role === 'caregiver', ids = scopeBookings(b).map((x) => x.id), rs = reportsOf(ids).reverse();
@@ -111,30 +91,29 @@
   CC.actions.repOpen = () => { repOpen = true; CC.refresh(); window.scrollTo(0, 0); };
   CC.actions.repCancel = () => { repOpen = false; CC.refresh(); };
   function repForm(b) {
-    const plan = planOf(b), today = CC.today(), ex = CC.S().reports.find((r) => r.bookingId === b.id && r.date === today);
-    const sel = (n, v) => `<select class="select" name="${n}" aria-label="${n}">${CC.options(MEAL, v || 'good')}</select>`;
+    const today = CC.today(), ex = CC.S().reports.find((r) => r.bookingId === b.id && r.date === today);
     return `<form class="card" id="repform" data-form="repSave" novalidate>${ex ? `<div class="notice mb-16">${I('info')}<span>You already filled a report for today. Saving will replace it.</span></div>` : ''}
-      <div class="grid g2">${CC.field('Date', `<input class="input" id="rp-date" type="date" name="date" max="${today}" value="${today}">`, '', 'rp-date')}${CC.field('Water (glasses)', `<input class="input" id="rp-water" type="number" min="0" max="20" name="water" value="${ex ? ex.water : 6}">`, '', 'rp-water')}</div>
+      <div class="grid g2">${CC.field('Date', `<input class="input" id="rp-date" type="date" name="date" max="${today}" value="${today}">`, '', 'rp-date')}${CC.field('Visit type', `<select class="select" name="visitType"><option value="care">Care visit</option><option value="appointment">Clinic or follow-up appointment</option><option value="other">Other support</option></select>`, '', 'rp-type')}</div>
       <fieldset class="fieldset mt-24"><legend class="lbl" style="font-weight:700;font-size:.9rem;margin-bottom:8px">Mood today</legend><div class="scale">${[1, 2, 3, 4, 5].map((m) => `<label><input type="radio" name="mood" value="${m}" ${(ex ? ex.mood : 4) === m ? 'checked' : ''}><span><b>${m}</b>${MOOD[m]}</span></label>`).join('')}</div></fieldset>
-      <div class="grid g3 mt-24">${CC.field('Breakfast', sel('breakfast', ex && ex.meals.breakfast))}${CC.field('Lunch', sel('lunch', ex && ex.meals.lunch))}${CC.field('Dinner', sel('dinner', ex && ex.meals.dinner || 'n/a'))}</div>
-      ${plan && plan.routine.length ? `<div class="mt-24"><h4>Routine from the care plan</h4><div class="col gap-8 mt-8">${plan.routine.map((t) => `<div class="grid" style="grid-template-columns:minmax(0,1fr) 130px;gap:8px;align-items:center"><span class="small"><b>${esc(t.time)}</b> ${esc(t.task)}</span><select class="select" name="t_${t.id}" aria-label="${esc(t.task)}">${CC.options([['done', 'Done'], ['partial', 'Partly done'], ['skipped', 'Skipped']], 'done')}</select><input class="input" name="tr_${t.id}" placeholder="Reason if not fully done" style="grid-column:1/-1" aria-label="Reason for ${esc(t.task)}"></div>`).join('')}</div></div>` : '<div class="notice mt-24">' + I('info') + '<span>No care plan yet, so routine tasks are skipped. The family can add one.</span></div>'}
-      ${plan && plan.meds.length ? `<div class="mt-24"><h4>Medication reminders given</h4><div class="chips mt-8">${plan.meds.map((m) => `<label class="chip-opt"><input type="checkbox" name="med" value="${m.id}" checked><span>${esc(m.name)} (${esc(m.time)})</span></label>`).join('')}</div></div>` : ''}
-      <div class="mt-24">${CC.field('Activities', '<textarea class="textarea" id="rp-act" name="activities" style="min-height:70px" placeholder="What did you do together?"></textarea>', '', 'rp-act')}</div>
+      <div class="mt-24">${CC.field('What support was provided?', '<textarea class="textarea" id="rp-act" name="activities" style="min-height:70px" placeholder="e.g. Accompanied to a follow-up appointment and helped with transport"></textarea>', '', 'rp-act')}</div>
+      <div class="mt-24">${CC.field('Add photo (optional)', '<input class="input" id="rp-photo" name="photo" type="file" accept="image/*" capture="environment">', 'Choose a visit photo. It is stored only in this browser prototype.', 'rp-photo')}</div>
       <div class="grid g2 mt-24">${CC.field('Any incident or concern?', `<select class="select" id="rp-inc" name="incident"><option value="none">No incident</option><option value="minor">Minor, no injury</option><option value="serious">Serious, family should be told now</option></select>`, '', 'rp-inc')}${CC.field('What happened?', '<textarea class="textarea" id="rp-inct" name="incidentText" style="min-height:70px" placeholder="Only if there was an incident"></textarea>', '', 'rp-inct')}</div>
       <div class="mt-24">${CC.field('Note for the family', '<textarea class="textarea" id="rp-note" name="note" placeholder="A short summary of the visit"></textarea>', '', 'rp-note')}</div>
       <p class="err mt-16 hide" id="reperr" role="alert"></p><div class="row end mt-24"><button type="button" class="btn secondary" data-action="repCancel">Cancel</button><button class="btn primary" type="submit">${I('send')} Submit report</button></div></form>`;
   }
-  CC.forms.repSave = (f, d) => {
+  CC.forms.repSave = async (f, d) => {
     const err = document.getElementById('reperr'), bad = (m, id) => { err.textContent = m; err.classList.remove('hide'); const e = document.getElementById(id); e && e.focus(); };
     if (!d.date || d.date > CC.today()) return bad('Choose today or an earlier date.', 'rp-date');
     if (d.incident !== 'none' && !d.incidentText.trim()) return bad('Describe what happened so the family understands.', 'rp-inct');
     if (!d.note.trim() && !d.activities.trim()) return bad('Add a short note or activities so the family knows how the visit went.', 'rp-note');
-    const S = CC.S(), b = CC.bookingOf(bq()), plan = planOf(b), meds = CC.arr(d.med);
-    const rep = { id: CC.uid('rp'), bookingId: b.id, caregiverId: S.caregiverId, date: d.date, mood: +d.mood, meals: { breakfast: d.breakfast, lunch: d.lunch, dinner: d.dinner }, water: +d.water || 0,
-      tasks: plan ? plan.routine.map((t) => ({ id: t.id, task: t.task, status: d['t_' + t.id] || 'done', reason: (d['tr_' + t.id] || '').trim() })) : [], meds: plan ? plan.meds.map((m) => ({ id: m.id, name: m.name, given: meds.includes(m.id) })) : [],
-      activities: d.activities.trim(), incident: { has: d.incident !== 'none', severity: d.incident === 'none' ? '' : d.incident, text: d.incidentText.trim() }, note: d.note.trim(), createdAt: Date.now() };
+    const S = CC.S(), b = CC.bookingOf(bq()), file = f.elements.photo.files[0];
+    let photo = '';
+    if (file) { if (!file.type.startsWith('image/')) return bad('Choose an image file.', 'rp-photo'); if (file.size > 700000) return bad('Photo must be smaller than 700 KB in this browser demo.', 'rp-photo'); photo = await new Promise((resolve) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.readAsDataURL(file); }); }
+    const rep = { id: CC.uid('rp'), bookingId: b.id, caregiverId: S.caregiverId, date: d.date, mood: +d.mood || 3, meals: {}, water: 0, tasks: [], meds: [],
+      activities: d.activities.trim(), visitType: d.visitType || 'care', photo, incident: { has: d.incident !== 'none', severity: d.incident === 'none' ? '' : d.incident, text: d.incidentText.trim() }, note: d.note.trim(), createdAt: Date.now() };
     S.reports = S.reports.filter((r) => !(r.bookingId === b.id && r.date === d.date)); S.reports.push(rep);
     if (b.status === 'confirmed') CC.setBookingStatus(b, 'active', CC.whoAmI().name, 'First report filed');
+    if (rep.incident.has && rep.incident.severity === 'serious') { S.notifications = S.notifications || []; S.notifications.unshift({ id: CC.uid('n'), forRole: 'seeker', seekerId: b.seekerId, bookingId: b.id, text: 'URGENT: ' + CC.cg(b.caregiverId).name + ' reported an incident for ' + b.recipientName + '.', urgent: true, ts: Date.now(), read: false }); }
     CC.save(); repOpen = false; CC.toast('Report submitted. The family can see it now.'); CC.refresh();
   };
 
@@ -170,7 +149,7 @@
   CC.actions.histExport = () => {
     const b = CC.bookingOf(bq()), rs = reportsOf(scopeBookings(b).map((x) => x.id)), plan = planOf(b), ev = histEvents(b);
     let t = `CARE SUMMARY for ${b.recipientName}\nGenerated ${CC.fmtDT(Date.now())} (CareConnect prototype, demo data)\n\n`;
-    if (plan) t += `CARE PLAN v${plan.version}\nConditions: ${plan.recipient.conditions || '-'}\nMobility: ${plan.recipient.mobility || '-'}\nAllergies: ${plan.recipient.allergies || '-'}\nRoutine:\n${plan.routine.map((r) => `  ${r.time} ${r.task}`).join('\n')}\nSafety:\n${plan.safety.map((s) => '  - ' + s).join('\n')}\n\n`;
+    if (plan) t += `CARE PLAN v${plan.version}\nPerson: ${plan.recipient.name || b.recipientName}${plan.recipient.age ? ', age ' + plan.recipient.age : ''}\nGoals:\n${(plan.goals || []).map((g) => '  - ' + g).join('\n')}\n\n`;
     t += `RECENT REPORTS (${rs.length} total)\n${rs.slice(-10).map((r) => `${r.date}  mood ${r.mood}/5  ${r.incident.has ? '[INCIDENT: ' + r.incident.text + '] ' : ''}${r.note}`).join('\n')}\n\nTIMELINE\n${ev.slice(0, 25).map((e) => `${CC.fmtDate(e.ts)}  ${e.title}`).join('\n')}\n`;
     CC.download('care-summary-' + b.recipientName.replace(/\W+/g, '-').toLowerCase() + '.txt', t); CC.toast('Summary downloaded');
   };
@@ -178,8 +157,8 @@
   /* ---------- Handover ---------- */
   const SECTIONS = [['rhythm', 'Daily rhythm', 'Wake time, meals, best and hardest times of day'], ['works', 'What works well', 'Things that calm, motivate or help'], ['avoid', 'What to avoid', 'Triggers, habits and phrases that upset'], ['health', 'Health and safety watch-outs', 'Falls, allergies, symptoms to watch'], ['family', 'Family communication', 'Who to call, how often, preferred format'], ['open', 'Open items', 'Decisions or tasks still pending']];
   function handoverTab(b) {
-    const S = CC.S(), ids = scopeBookings(b).map((x) => x.id), recipientIds = S.bookings.filter((x) => x.seekerId === b.seekerId && x.recipientName === b.recipientName).map((x) => x.id);
-    const list = S.handovers.filter((h) => (S.role === 'seeker' ? recipientIds : ids).includes(h.bookingId) || (S.role === 'caregiver' && h.toId === S.caregiverId && recipientIds.includes(h.bookingId))).sort((a, c) => c.createdAt - a.createdAt);
+    const S = CC.S(), recipientIds = samePersonBookings(b).map((x) => x.id);
+    const list = S.handovers.filter((h) => recipientIds.includes(h.bookingId) && (S.role !== 'caregiver' || !h.toId || h.toId === S.caregiverId)).sort((a, c) => c.createdAt - a.createdAt);
     return `<div class="row wrap between mb-24"><p class="muted" style="max-width:60ch">When the caregiver changes, handover notes carry over what works, what to avoid and what is still open, so the person does not have to start again.</p>${hoOpen ? '' : `<button class="btn primary" data-action="hoOpen">${I('plus')} Create handover note</button>`}</div>
       ${hoOpen ? hoForm(b) : ''}${!hoOpen ? (list.length ? `<div class="col" style="gap:16px">${list.map((h) => hoCard(h)).join('')}</div>` : CC.empty('arrow-left-right', 'No handover notes yet', 'Create a note when a caregiver finishes or changes. You can draft it from the care history in one click.')) : ''}`;
   }
@@ -203,10 +182,10 @@
     if (!plan && !rs.length) { CC.toast('There is no plan or report to draft from yet.', 'err'); return; }
     const recent = rs.slice(-10), avg = recent.length ? (recent.reduce((a, r) => a + r.mood, 0) / recent.length).toFixed(1) : null, inc = recent.filter((r) => r.incident.has), skipped = {};
     recent.forEach((r) => r.tasks.filter((t) => t.status !== 'done').forEach((t) => (skipped[t.task] = (skipped[t.task] || 0) + 1)));
-    set('rhythm', (plan ? 'Routine: ' + plan.routine.map((t) => `${t.time} ${t.task}`).join('; ') + '. ' : '') + (avg ? `Average mood over the last ${recent.length} reports: ${avg}/5.` : ''));
-    set('works', plan ? plan.prefs.likes : ''); set('avoid', plan ? plan.prefs.avoid : '');
-    set('health', [plan && plan.recipient.allergies ? 'Allergies: ' + plan.recipient.allergies + '.' : '', plan ? plan.safety.join('. ') + '.' : '', inc.length ? 'Recent incidents: ' + inc.map((r) => `${r.date} ${r.incident.text}`).join(' | ') : ''].filter(Boolean).join(' '));
-    set('family', plan ? plan.contacts.slice(0, 2).map((c) => `${c.name} (${c.relation}): ${c.phone}`).join('. ') : '');
+    set('rhythm', (plan ? 'Goals: ' + (plan.goals || []).join('; ') + '. ' : '') + (avg ? `Average mood over the last ${recent.length} reports: ${avg}/5.` : ''));
+    set('works', ''); set('avoid', '');
+    set('health', inc.length ? 'Recent incidents: ' + inc.map((r) => `${r.date} ${r.incident.text}`).join(' | ') : '');
+    set('family', '');
     set('open', Object.keys(skipped).length ? 'Tasks often skipped or partial: ' + Object.entries(skipped).map(([k, v]) => `${k} (${v}x)`).join(', ') + '.' : '');
     CC.toast('Draft added. Edit anything before saving.');
   };

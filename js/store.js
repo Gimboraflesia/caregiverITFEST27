@@ -16,7 +16,7 @@
       v: 1, role: 'seeker', caregiverId: 'cg-02', nextId: 2000,
       seeker: { id: 'u-seeker-1', name: 'Dewi Anggraini', phone: '+62 812 5550 0142', area: 'tebet' },
       assessment: null, compare: [], bookings: [], plans: {}, reports: [], handovers: [], feedback: [], complaints: [],
-      circle: { members: [], posts: [] }, suspended: {}, cgOverrides: {}, hiddenFeedback: {}, categories: clone(D.categories), seen: {}
+      circle: { members: [] }, suspended: {}, cgOverrides: {}, hiddenFeedback: {}, categories: clone(D.categories), seen: {}
     };
     const wk = ['mon', 'tue', 'wed', 'thu', 'fri'];
     const mkBooking = (o) => {
@@ -100,14 +100,9 @@
     }];
 
     st.circle.members = [
-      { id: 'cm-1', name: 'Dewi Anggraini', relation: 'Daughter', role: 'coordinator', status: 'active', email: 'dewi.anggraini@example.com', perms: { reports: true, plan: true, editPlan: true, alerts: true } },
-      { id: 'cm-2', name: 'Arif Anggraini', relation: 'Son', role: 'family', status: 'active', email: 'arif.a@example.com', perms: { reports: true, plan: true, editPlan: false, alerts: true } },
-      { id: 'cm-3', name: 'Bu Sari', relation: 'Aunt', role: 'viewer', status: 'active', email: 'sari.w@example.com', perms: { reports: true, plan: false, editPlan: false, alerts: false } },
-      { id: 'cm-4', name: 'Dr. Lim Clinic Tebet', relation: 'Family doctor', role: 'viewer', status: 'invited', email: 'clinic@example.com', perms: { reports: false, plan: true, editPlan: false, alerts: false } }
-    ];
-    st.circle.posts = [
-      { id: 'cp-1', by: 'Arif Anggraini', text: 'I will take Dad to the clinic on Saturday. Can someone note his latest blood pressure readings?', ts: isoTs(-5, 19) },
-      { id: 'cp-2', by: 'Dewi Anggraini', text: 'Thanks Arif. Ratna logs the readings in the daily report, I will export the history for the visit.', ts: isoTs(-5, 20) }
+      { id: 'cm-1', name: 'Dewi Anggraini', email: 'dewi.anggraini@example.com', status: 'saved' },
+      { id: 'cm-2', name: 'Arif Anggraini', email: 'arif.a@example.com', status: 'saved' },
+      { id: 'cm-3', name: 'Bu Sari', email: 'sari.w@example.com', status: 'saved' }
     ];
 
     st.feedback = [{ id: 'f-1', bookingId: 'b-1002', caregiverId: 'cg-05', by: 'Dewi Anggraini', ratings: { punctuality: 5, communication: 5, care: 5, compatibility: 5 }, accuracy: 'close', comment: 'Maya was wonderful with my father. The score predicted it well.', ts: isoTs(-18), status: 'published' },
