@@ -100,6 +100,7 @@ vendor/                    Bundled chart library, icon subset, fonts
 - Replaced family-circle posts/permissions with local email contacts and `mailto:` actions; exposed contacts in seeker navigation.
 - Updated landing copy, README, and this handoff to reflect these changes.
 - Reworked tablet navigation, removed the phone-sized photo gallery side-scroll, tightened small-screen wrapping, and constrained grid/table content to its container to prevent page-level horizontal overflow.
+- Added top clearance to the scrolled capsule header, compacted the mobile account control, constrained score legend copy/score columns, increased mobile section spacing, and gave continuity cards clear Font Awesome icon tiles.
 
 ## 10. Next steps
 
