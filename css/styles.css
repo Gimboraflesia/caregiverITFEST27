@@ -520,11 +520,13 @@ section[id],.care-gallery{scroll-margin-top:92px}
   .legend .item>div{max-width:34ch}
 }
 @media (max-width:480px){
-  .header{gap:6px;padding-inline:10px}
+  .header{gap:10px;padding-inline:14px}
   .header .logo{gap:6px;font-size:.92rem}
   .header .brand-mark{width:32px;height:32px;border-radius:10px}
-  .header .header-cta{width:auto;height:40px;min-height:40px;gap:6px;padding:8px 12px!important;font-size:.75rem;white-space:nowrap}
+  .header .header-cta{width:40px;min-width:40px;height:40px;min-height:40px;flex:0 0 40px;justify-content:center;gap:0;padding:0!important}
+  .header .header-cta>span{display:none}
   .header .header-cta>.fa-solid{font-size:14px}
-  .language-toggle{min-height:40px;padding-inline:6px}
+  .language-toggle{width:42px;min-width:42px;min-height:40px;justify-content:center;padding-inline:4px}
+  .language-toggle:before{display:none}
 }
 @media (prefers-reduced-motion:reduce){.header,.topnav a,.sect ol.grid.g4>.card,.cat-card,.role-card,.feature .card{transition:none!important}}
