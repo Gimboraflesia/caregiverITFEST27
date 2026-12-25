@@ -352,9 +352,9 @@ button.slot{cursor:pointer;width:100%}
 .sect.alt{background:#E9F0EB}.sect.beige{background:#203E35;color:#F8FBF8}.sect.beige .sect-head p,.sect.beige .feature p,.sect.beige .feature li{color:#E0EAE4}.sect.beige .feature li .ic{color:#F2A581}.sect.beige .feature .card{color:var(--ink)}.sect.beige .feature .card p,.sect.beige .feature .card li{color:var(--ink-2)}
 .sect-in{max-width:1200px;margin:0 auto}
 .sect-head{max-width:640px;margin-bottom:36px}.sect-head p{color:var(--ink-2);margin-top:10px;font-size:1.05rem}
-.cat-card{display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:var(--r-lg);background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .2s var(--ease),border-color .2s,box-shadow .2s}
+.cat-card{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:var(--r-lg);background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .2s var(--ease),border-color .2s,box-shadow .2s}
 .cat-card:hover{transform:translateY(-3px);border-color:var(--terra-light);box-shadow:var(--sh-2)}
-.cat-card p{color:#52645C;font-size:.92rem}.cat-card .ico-badge{background:#E8EEE9;color:#285B49}.cat-card:hover .ico-badge{background:#D9E8DF;color:#1C4A38}
+.cat-card p{max-width:30ch;color:#52645C;font-size:.9rem;line-height:1.5}.cat-card .ico-badge{background:#E8EEE9;color:#285B49}.cat-card:hover .ico-badge{background:#D9E8DF;color:#1C4A38}
 .feature{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center;margin-bottom:clamp(40px,6vw,72px)}
 .feature:last-child{margin-bottom:0}.feature.flip>:first-child{order:2}
 .feature h3{font-size:1.6rem;margin-bottom:12px;letter-spacing:-.02em}.feature p{color:#52645C}
@@ -499,7 +499,7 @@ section[id],.care-gallery{scroll-margin-top:92px}
 .care-gallery-head>p{line-height:1.65}
 .care-photo{border-radius:22px}
 .photo-credit{max-width:100%;color:#52645C}
-.cat-card{min-height:204px}
+.cat-card{min-height:184px}
 .cat-card p,.role-card p{line-height:1.55}
 .role-card{border-color:#DEE6E0;box-shadow:0 6px 20px rgba(32,54,47,.05)}
 .role-card:hover{box-shadow:0 14px 30px rgba(32,54,47,.12)}

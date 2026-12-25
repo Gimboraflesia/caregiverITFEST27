@@ -41,7 +41,7 @@
 
     <section class="sect alt" id="categories"><div class="sect-in">
       <div class="sect-head"><h2>What kind of care do you need?</h2><p>Choose a category and answer a few questions. It takes about two minutes.</p></div>
-      <div class="grid auto" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">${S.categories.filter((c) => c.active).map((c) => `<a class="cat-card" href="#/assessment?cat=${c.id}" data-action="startSeeker"><span class="ico-badge">${I(c.icon)}</span><h3>${esc(c.name)}</h3><p>${esc(c.blurb)}</p></a>`).join('')}</div>
+      <div class="grid auto" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">${S.categories.filter((c) => c.active).map((c) => `<a class="cat-card" href="#/assessment?cat=${c.id}" data-action="startSeeker"><span class="ico-badge">${I(c.icon)}</span><h3>${esc(c.name)}</h3><p>${esc(c.cardBlurb ? c.cardBlurb[CC.language() === 'id' ? 1 : 0] : c.blurb)}</p></a>`).join('')}</div>
     </div></section>
 
     <section class="sect" id="how"><div class="sect-in">

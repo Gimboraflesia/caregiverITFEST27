@@ -37,11 +37,11 @@
   D.need = (id) => (D.needs.find((n) => n[0] === id) || [id, id])[1];
 
   D.categories = [
-    { id:'elderly', name:'Elderly care', icon:'hand-heart', active:true, blurb:'Daily living support, safety and dignity for older adults at home.', needs:['mobility','medication','meals','hygiene','dementia','night','companion','transport'] },
-    { id:'child', name:'Child care', icon:'baby', active:true, blurb:'Reliable routines, play and learning for infants and school-age children.', needs:['infant','childdev','meals','behav','housework','transport'] },
-    { id:'special', name:'Special needs support', icon:'puzzle', active:true, blurb:'Patient, trained support for children and adults with additional needs.', needs:['special','behav','mobility','hygiene','meals','medication','childdev'] },
-    { id:'recovery', name:'Post-hospital recovery', icon:'stethoscope', active:true, blurb:'A steady hand after surgery or illness: rehab, wound care and follow-up visits.', needs:['transport','mobility','medication','nursing','rehab','meals','hygiene','companion','other'] },
-    { id:'companion', name:'Companionship and daily help', icon:'coffee', active:true, blurb:'Company, conversation and light help for people who live alone.', needs:['companion','meals','housework','transport','medication','mobility'] }
+    { id:'elderly', name:'Elderly care', icon:'hand-heart', active:true, blurb:'Daily living support, safety and dignity for older adults at home.', cardBlurb:['Daily support, safety, and companionship.','Teman dan bantuan aman untuk lansia.'], needs:['mobility','medication','meals','hygiene','dementia','night','companion','transport'] },
+    { id:'child', name:'Child care', icon:'baby', active:true, blurb:'Reliable routines, play and learning for infants and school-age children.', cardBlurb:['Care and routines for growing kids.','Pengasuhan dan rutinitas anak.'], needs:['infant','childdev','meals','behav','housework','transport'] },
+    { id:'special', name:'Special needs support', icon:'puzzle', active:true, blurb:'Patient, trained support for children and adults with additional needs.', cardBlurb:['Patient support for additional needs.','Pendampingan sabar sesuai kebutuhan.'], needs:['special','behav','mobility','hygiene','meals','medication','childdev'] },
+    { id:'recovery', name:'Post-hospital recovery', icon:'stethoscope', active:true, blurb:'A steady hand after surgery or illness: rehab, wound care and follow-up visits.', cardBlurb:['Help after a hospital stay.','Bantuan setelah rawat inap.'], needs:['transport','mobility','medication','nursing','rehab','meals','hygiene','companion','other'] },
+    { id:'companion', name:'Companionship and daily help', icon:'coffee', active:true, blurb:'Company, conversation and light help for people who live alone.', cardBlurb:['Good company and help with daily tasks.','Teman dan bantuan ringan sehari-hari.'], needs:['companion','meals','housework','transport','medication','mobility'] }
   ];
 
   const A = (days, shifts) => { const o = {}; days.split(',').forEach((d) => (o[d] = shifts.split(','))); return o; };
