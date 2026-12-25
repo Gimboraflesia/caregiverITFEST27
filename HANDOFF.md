@@ -107,6 +107,7 @@ vendor/                    Bundled chart library, icon subset, fonts
 - Simplified the scrolled tablet and desktop capsule by hiding the expanded section links and secondary app link, shortening language/account controls, and keeping the account avatar inside a fixed control.
 - Added concise bilingual descriptions to care category cards on the landing page and assessment, with tighter card spacing to keep the choices easy to scan.
 - Shortened the bilingual landing hero headline and summary, reduced the three proof-point labels, and tuned hero text width and spacing across tablet and mobile breakpoints.
+- Removed the touch tap highlight from bottom navigation while preserving a visible terracotta focus indicator for keyboard users.
 
 ## 10. Next steps
 
