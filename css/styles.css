@@ -126,6 +126,13 @@ main{flex:1;min-width:0;padding:clamp(18px,3vw,40px);max-width:1280px;margin:0 a
   .page-head{gap:18px}
   .card{padding:20px}
 }
+@media (min-width:768px) and (max-width:1099px){
+  .hero{padding:clamp(40px,6vw,64px) clamp(24px,5vw,52px)}
+  .hero-in{gap:32px}
+  .hero h1{max-width:16ch;font-size:clamp(2.6rem,5.4vw,3.5rem);line-height:1.06}
+  .hero .lead{max-width:48ch;font-size:1.02rem;line-height:1.6;margin:16px 0 22px}
+  .hero-stats{gap:12px;margin-top:26px}
+}
 /* Mobile: one-column content, full-width actions and no page-level horizontal tracks. */
 @media (max-width:767px){
   .side{display:none}.bottom{display:grid}
@@ -412,8 +419,8 @@ details>summary::-webkit-details-marker{display:none}
   .hero-photo{height:clamp(310px,78vw,410px);border-radius:22px 22px 22px 72px}
   .hero-visual .hero-card{left:0;bottom:0;width:min(360px,calc(100% - 12px));padding:15px 16px 12px;border-radius:16px}
   .hero-match{min-width:54px;height:54px}
-  .hero h1{font-size:clamp(2.25rem,10vw,3.2rem);max-width:12ch;line-height:1.04;letter-spacing:-.045em}
-  .hero .lead{font-size:1rem;line-height:1.65;margin:16px 0 22px}
+  .hero h1{font-size:clamp(2.2rem,9vw,2.9rem);max-width:15ch;line-height:1.06;letter-spacing:-.045em}
+  .hero .lead{max-width:42ch;font-size:1rem;line-height:1.6;margin:16px 0 22px}
   .hero .row.wrap{display:grid;grid-template-columns:1fr 1fr;gap:9px}
   .hero .row.wrap .btn{min-height:48px;padding:10px 11px;font-size:.84rem}
   .hero-in>div:first-child{padding:0}

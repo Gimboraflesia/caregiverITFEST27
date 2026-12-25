@@ -10,13 +10,13 @@
     <section class="hero"><div class="hero-in">
       <div>
         <p class="hero-kicker">${CC.language() === 'id' ? 'PENDAMPINGAN YANG LEBIH PERSONAL' : 'CARE THAT FEELS PERSONAL'}</p>
-        <h1>Care that fits the person, not just the shift.</h1>
-        <p class="lead">CareConnect shows families exactly why a caregiver fits, then keeps everyone aligned with shared care plans, daily reports and handovers.</p>
+        <h1>${CC.language() === 'id' ? 'Perawatan sesuai kebutuhan.' : 'Care that fits the person.'}</h1>
+        <p class="lead">${CC.language() === 'id' ? 'Temukan pendamping yang cocok. Kelola rencana, laporan harian, dan catatan pergantian dalam satu tempat.' : 'Find a caregiver who fits your family. Keep plans, daily updates, and handovers in one place.'}</p>
         <div class="row wrap"><a class="btn primary lg" href="#/assessment" data-action="startSeeker">${I('search')} Find care for someone</a><a class="btn secondary lg" href="#/" data-action="scrollTo" data-target="demo">${I('play')} Try the demo</a></div>
         <div class="hero-stats">
-          <div class="stat"><b>5</b><span>weighted factors in every score</span></div>
-          <div class="stat"><b>4</b><span>verification checks per caregiver</span></div>
-          <div class="stat"><b>1</b><span>shared record for the whole family</span></div>
+          <div class="stat"><b>5</b><span>${CC.language() === 'id' ? 'faktor penilaian' : 'factors per score'}</span></div>
+          <div class="stat"><b>4</b><span>${CC.language() === 'id' ? 'cek tiap pendamping' : 'checks per caregiver'}</span></div>
+          <div class="stat"><b>1</b><span>${CC.language() === 'id' ? 'catatan bersama' : 'shared care record'}</span></div>
         </div>
       </div>
       <div class="hero-visual"><img class="hero-photo" src="https://images.unsplash.com/photo-1765896387398-1e1ae8d2eb85?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt="${CC.language() === 'id' ? 'Pendamping berbagi momen hangat bersama lansia' : 'Caregiver sharing a warm moment with an older adult'}" fetchpriority="high" decoding="async">
