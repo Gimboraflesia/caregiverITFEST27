@@ -104,6 +104,7 @@ vendor/                    Bundled chart library, icon subset, fonts
 - Shortened the landing bottom-navigation label and adjusted mobile header gaps, logo size, CTA padding, language control, and account button sizing for narrow screens.
 - At widths up to 600px, the landing header uses compact search and language controls, a fixed account button, and a bounded width while retaining accessible labels, to keep every control inside the viewport.
 - Replaced missing email icons with the supported mail-check icon on the landing support card and care-contact screens. Bottom navigation uses filled Font Awesome icons, highlights the current page or landing section, and gives the active or hovered item a clear accent background.
+- Simplified the scrolled tablet and desktop capsule by hiding the expanded section links and secondary app link, shortening language/account controls, and keeping the account avatar inside a fixed control.
 
 ## 10. Next steps
 

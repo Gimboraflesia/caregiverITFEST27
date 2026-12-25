@@ -107,6 +107,13 @@ main{flex:1;min-width:0;padding:clamp(18px,3vw,40px);max-width:1280px;margin:0 a
 .bottom a:hover,.bottom button:hover,.bottom [aria-current]{color:var(--terra-dark);background:var(--peach)}
 .bottom a:hover .fa-solid,.bottom button:hover .fa-solid,.bottom [aria-current] .fa-solid{transform:scale(1.08)}
 @media(hover:none){.bottom a:hover,.bottom button:hover{background:transparent;color:var(--ink-2)}.bottom [aria-current]{color:var(--terra-dark);background:var(--peach)}}
+@media (min-width:768px){
+  .header.is-scrolled{gap:12px}
+  .header.is-scrolled .topnav,.header.is-scrolled>.hide-sm{display:none}
+  .header.is-scrolled .language-toggle span{display:none}
+  .header.is-scrolled .account-menu>.btn{width:42px;height:42px;min-width:42px;min-height:42px;justify-content:center;padding:4px!important}
+  .header.is-scrolled .account-menu>.btn>span:not(.avatar):not(.notification-count),.header.is-scrolled .account-menu>.btn>.ic{display:none}
+}
 /* Desktop (1100px+): full sidebar and roomy content columns. */
 /* Tablet: replace the crowded desktop header with the same compact, labeled navigation used on touch screens. */
 @media (min-width:768px) and (max-width:1099px){
