@@ -101,6 +101,7 @@ vendor/                    Bundled chart library, icon subset, fonts
 - Updated landing copy, README, and this handoff to reflect these changes.
 - Reworked tablet navigation, removed the phone-sized photo gallery side-scroll, tightened small-screen wrapping, and constrained grid/table content to its container to prevent page-level horizontal overflow.
 - Added top clearance to the scrolled capsule header, compacted the mobile account control, constrained score legend copy/score columns, increased mobile section spacing, and gave continuity cards clear Font Awesome icon tiles.
+- Shortened the landing bottom-navigation label and adjusted mobile header gaps, logo size, CTA padding, language control, and account button sizing for narrow screens.
 
 ## 10. Next steps
 

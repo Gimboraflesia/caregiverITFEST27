@@ -76,7 +76,7 @@
     return `<nav class="bottom" aria-label="Quick navigation">${BOTTOM[S.role].map(([h, l, ic]) => h === 'more' ? `<button type="button" data-action="more">${I(ic)}<span>${l}</span></button>` : `<a href="#${h}" ${navActive(h, path, def) ? 'aria-current="page"' : ''}>${I(ic)}<span>${l}</span></a>`).join('')}</nav>`;
   }
   function landingBottom() {
-    return `<nav class="bottom" aria-label="Quick navigation"><button type="button" data-action="scrollTo" data-target="top">${I('house')}<span>Top</span></button><button type="button" data-action="scrollTo" data-target="how">${I('route')}<span>How</span></button><button type="button" data-action="scrollTo" data-target="features">${I('sparkles')}<span>Features</span></button><button type="button" data-action="scrollTo" data-target="demo">${I('play')}<span>Demo</span></button><a href="#/assessment" data-action="startSeeker">${I('search')}<span>Find care</span></a></nav>`;
+    return `<nav class="bottom" aria-label="Quick navigation"><button type="button" data-action="scrollTo" data-target="top">${I('house')}<span>${CC.t('Top')}</span></button><button type="button" data-action="scrollTo" data-target="how">${I('route')}<span>${CC.t('How')}</span></button><button type="button" data-action="scrollTo" data-target="features">${I('sparkles')}<span>${CC.t('Features')}</span></button><button type="button" data-action="scrollTo" data-target="demo">${I('play')}<span>${CC.t('Demo')}</span></button><a href="#/assessment" data-action="startSeeker">${I('search')}<span>${CC.t('Find')}</span></a></nav>`;
   }
 
   CC.guard = (roles) => {
