@@ -24,7 +24,7 @@ export function Closing({ start }: { start: RouteDefinition<'get'> }) {
         >
             <div className="grid grid-cols-1 overflow-hidden rounded-[2rem] bg-brand text-white shadow-lift lg:grid-cols-[17rem_1fr]">
                 <img
-                    src="/images/home/walking.jpg"
+                    src="/images/home/walking.webp"
                     alt=""
                     loading="lazy"
                     className="h-52 w-full object-cover object-[70%_40%] lg:h-full lg:rounded-r-[5rem]"

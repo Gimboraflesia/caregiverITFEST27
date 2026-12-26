@@ -9,12 +9,12 @@ export function Moments() {
     const { ref, inView } = useInView<HTMLElement>();
     const small = [
         {
-            src: '/images/home/listening.jpg',
+            src: '/images/home/listening.webp',
             title: t('home.moments.listen'),
             text: t('home.moments.listenText'),
         },
         {
-            src: '/images/home/together.jpg',
+            src: '/images/home/together.webp',
             title: t('home.moments.connect'),
             text: t('home.moments.connectText'),
         },
@@ -28,7 +28,7 @@ export function Moments() {
         >
             <figure className="relative animate-rise overflow-hidden rounded-[2rem] shadow-lift">
                 <img
-                    src="/images/home/walking.jpg"
+                    src="/images/home/walking.webp"
                     alt={t('home.moments.movePhoto')}
                     loading="lazy"
                     className="aspect-[4/5] w-full object-cover object-[65%_50%] sm:aspect-[4/3] lg:aspect-[4/4.4]"

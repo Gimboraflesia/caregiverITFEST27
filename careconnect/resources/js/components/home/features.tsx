@@ -105,7 +105,7 @@ export function Features({ start }: { start: RouteDefinition<'get'> }) {
                     <Card className="sm:p-8">
                         <div className="flex flex-wrap items-center gap-4">
                             <img
-                                src="/images/home/ratna.jpg"
+                                src="/images/home/ratna.webp"
                                 alt=""
                                 loading="lazy"
                                 className="size-16 rounded-full object-cover"

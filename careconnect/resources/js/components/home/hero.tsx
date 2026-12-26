@@ -116,7 +116,7 @@ export function Hero({ start }: { start: RouteDefinition<'get'> }) {
             />
             <div className="relative lg:absolute lg:inset-y-0 lg:right-0 lg:-z-10 lg:w-[52%]">
                 <img
-                    src="/images/home/listening.jpg"
+                    src="/images/home/listening.webp"
                     alt={t('home.hero.photo')}
                     fetchPriority="high"
                     className="h-80 w-full rounded-tl-[7rem] object-cover object-[60%_30%] sm:h-[28rem] lg:h-full lg:rounded-none lg:[clip-path:url(#hero-curve)]"

@@ -47,7 +47,7 @@ export function Trust() {
                         </ul>
                     </div>
                     <img
-                        src="/images/home/together.jpg"
+                        src="/images/home/together.webp"
                         alt={t('home.moments.connectPhoto')}
                         loading="lazy"
                         className="aspect-[4/3] w-full animate-rise rounded-[2rem] object-cover shadow-lift lg:aspect-square"
