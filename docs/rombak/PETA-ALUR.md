@@ -1,21 +1,15 @@
 # Peta rombakan CareConnect
 
-Arah: **React + Supabase, tetap di GitHub Pages, tanpa Laravel**. Alur dipertahankan, UI/UX dirombak.
+Arah: **Laravel + React (Inertia) + Supabase di Railway**, kodenya di `careconnect/`. Alur dipertahankan, UI/UX dirombak.
 Basis kode yang dipetakan: `origin/main` di `dfddec9` ("Improve mobile caregiver comparison and responsive UI").
 
 Isi folder ini:
-- `skema-supabase.sql`: draf tabel, hak akses, dan fungsi. Belum dijalankan ke Supabase mana pun.
+- `skema-supabase.sql`: draf lama, sebelum pakai Laravel. Aturannya sudah dipindah ke `careconnect/app` (Policies, Actions, Enums) dan tabelnya ke `careconnect/database/migrations`. Jangan dijalankan.
 - `teks-id-en.json`: teks antarmuka yang ada, lengkap dengan status terjemahannya.
 
-## Hosting sekarang
+## Hosting
 
-GitHub Pages di `https://gimboraflesia.github.io/caregiverITFEST27/`, isinya sudah sama dengan commit terbaru `main`. Tidak ada workflow di repo, jadi file di `main` disajikan apa adanya.
-
-Akibatnya untuk React:
-- React perlu di-build dulu. Nanti butuh workflow GitHub Actions, dan sumber Pages di pengaturan repo diganti ke "GitHub Actions".
-- Alamat situs ada di subfolder `/caregiverITFEST27/`, jadi `base` Vite harus mengikuti itu.
-- Rute tetap memakai `#/...`. Tautan lama tetap jalan dan refresh halaman tidak kena 404.
-- Browser hanya boleh memegang *publishable key* Supabase. Kunci `secret`/`service_role` tidak boleh masuk repo atau kode web. Yang menjaga data adalah RLS.
+Versi lama tetap jalan di GitHub Pages (`https://gimboraflesia.github.io/caregiverITFEST27/`) dari file di `main`. Versi baru butuh PHP, jadi tidak bisa di GitHub Pages; rencananya Railway. Langkahnya ada di `careconnect/README.md`.
 
 ## Peran dan halaman
 
@@ -66,8 +60,8 @@ pending ──pendamping──> confirmed ──pendamping / laporan pertama─�
 
 | Data lama (`careconnect.v1`) | Tabel baru |
 |---|---|
-| `auth`, `role`, `seeker` | `auth.users` + `profiles` |
-| `registeredCaregivers`, `cgOverrides`, `data.caregivers` | `caregivers` dan `caregiver_categories/skills/areas/passports/checks` |
+| `auth`, `role`, `seeker` | `users` |
+| `registeredCaregivers`, `cgOverrides`, `data.caregivers` | `caregivers`, `caregiver_category`, `caregiver_need`, `area_caregiver`, `caregiver_checks` |
 | `assessment` | `assessments` (satu per keluarga) |
 | `bookings`, `.history`, `.payment`, `.messages` | `bookings`, `booking_events`, `payments`, `messages` |
 | `plans`, `.changelog` | `care_plans`, `care_plan_versions` |
@@ -81,7 +75,7 @@ pending ──pendamping──> confirmed ──pendamping / laporan pertama─�
 
 ## Yang berubah karena datanya jadi sungguhan
 
-- **Ganti peran demo** tidak bisa lagi sekadar tombol, karena peran melekat ke akun. Gantinya: tiga akun demo untuk juri. Akun admin dibuat manual di Supabase, tidak bisa lewat form daftar.
+- **Ganti peran demo** tidak bisa lagi sekadar tombol, karena peran melekat ke akun. Gantinya: tiga akun demo untuk juri. Akun admin tidak bisa dibuat lewat form daftar.
 - **Notifikasi** disimpan sebagai jenis + parameter. Versi lama menyimpan kalimat jadi, sehingga bahasanya tidak ikut berganti.
 - **Admin tidak bisa membaca** chat, rencana, dan laporan. Versi sekarang juga tidak menampilkannya ke admin.
 - **Project Supabase gratis bisa dijeda** kalau lama tidak dipakai. Cek lagi sebelum penjurian.

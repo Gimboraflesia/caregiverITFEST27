@@ -1,0 +1,230 @@
+{
+    "areas": [
+        {
+            "id": "tebet",
+            "name": "Tebet"
+        },
+        {
+            "id": "kebayoran",
+            "name": "Kebayoran Baru"
+        },
+        {
+            "id": "menteng",
+            "name": "Menteng"
+        },
+        {
+            "id": "kelapa-gading",
+            "name": "Kelapa Gading"
+        },
+        {
+            "id": "cilandak",
+            "name": "Cilandak"
+        },
+        {
+            "id": "pasar-minggu",
+            "name": "Pasar Minggu"
+        },
+        {
+            "id": "cengkareng",
+            "name": "Cengkareng"
+        },
+        {
+            "id": "depok",
+            "name": "Depok"
+        },
+        {
+            "id": "bsd",
+            "name": "BSD, South Tangerang"
+        },
+        {
+            "id": "bekasi",
+            "name": "Bekasi"
+        }
+    ],
+    "needs": [
+        {
+            "id": "mobility",
+            "name_en": "Mobility and transfers",
+            "name_id": "Mobilitas dan bantuan berpindah",
+            "icon": "accessibility"
+        },
+        {
+            "id": "medication",
+            "name_en": "Medication reminders",
+            "name_id": "Pengingat obat",
+            "icon": "pill"
+        },
+        {
+            "id": "meals",
+            "name_en": "Meal preparation and feeding",
+            "name_id": "Menyiapkan makanan dan membantu makan",
+            "icon": "utensils"
+        },
+        {
+            "id": "hygiene",
+            "name_en": "Personal hygiene support",
+            "name_id": "Bantuan kebersihan diri",
+            "icon": "bath"
+        },
+        {
+            "id": "dementia",
+            "name_en": "Dementia and memory care",
+            "name_id": "Perawatan demensia dan daya ingat",
+            "icon": "brain"
+        },
+        {
+            "id": "nursing",
+            "name_en": "Basic nursing (wounds, vitals)",
+            "name_id": "Perawatan dasar (luka dan tanda vital)",
+            "icon": "stethoscope"
+        },
+        {
+            "id": "companion",
+            "name_en": "Companionship and conversation",
+            "name_id": "Teman dan percakapan",
+            "icon": "messages-square"
+        },
+        {
+            "id": "night",
+            "name_en": "Overnight care",
+            "name_id": "Perawatan malam",
+            "icon": "moon"
+        },
+        {
+            "id": "childdev",
+            "name_en": "Child routines and homework",
+            "name_id": "Rutinitas anak dan pekerjaan rumah",
+            "icon": "book-open"
+        },
+        {
+            "id": "infant",
+            "name_en": "Infant care",
+            "name_id": "Perawatan bayi",
+            "icon": "baby"
+        },
+        {
+            "id": "special",
+            "name_en": "Special needs support",
+            "name_id": "Dukungan kebutuhan khusus",
+            "icon": "puzzle"
+        },
+        {
+            "id": "behav",
+            "name_en": "Behavioural and emotional support",
+            "name_id": "Dukungan perilaku dan emosi",
+            "icon": "heart-pulse"
+        },
+        {
+            "id": "rehab",
+            "name_en": "Exercise and rehab assistance",
+            "name_id": "Bantuan olahraga dan rehabilitasi",
+            "icon": "dumbbell"
+        },
+        {
+            "id": "housework",
+            "name_en": "Light housekeeping",
+            "name_id": "Pekerjaan rumah ringan",
+            "icon": "house"
+        },
+        {
+            "id": "transport",
+            "name_en": "Escort to appointments",
+            "name_id": "Antar ke janji temu",
+            "icon": "car"
+        },
+        {
+            "id": "other",
+            "name_en": "Other recovery support",
+            "name_id": "Dukungan pemulihan lainnya",
+            "icon": "heart"
+        }
+    ],
+    "categories": [
+        {
+            "id": "elderly",
+            "name_en": "Elderly care",
+            "name_id": "Perawatan lansia",
+            "blurb_en": "Daily living support, safety and dignity for older adults at home.",
+            "blurb_id": "Bantuan aktivitas harian, keamanan, dan martabat bagi lansia di rumah.",
+            "icon": "hand-heart",
+            "needs": [
+                "mobility",
+                "medication",
+                "meals",
+                "hygiene",
+                "dementia",
+                "night",
+                "companion",
+                "transport"
+            ]
+        },
+        {
+            "id": "child",
+            "name_en": "Child care",
+            "name_id": "Pengasuhan anak",
+            "blurb_en": "Reliable routines, play and learning for infants and school-age children.",
+            "blurb_id": "Rutinitas yang konsisten, bermain, dan belajar bagi bayi serta anak usia sekolah.",
+            "icon": "baby",
+            "needs": [
+                "infant",
+                "childdev",
+                "meals",
+                "behav",
+                "housework",
+                "transport"
+            ]
+        },
+        {
+            "id": "special",
+            "name_en": "Special needs support",
+            "name_id": "Dukungan kebutuhan khusus",
+            "blurb_en": "Patient, trained support for children and adults with additional needs.",
+            "blurb_id": "Pendampingan sabar dan terlatih untuk anak-anak maupun orang dewasa dengan kebutuhan tambahan.",
+            "icon": "puzzle",
+            "needs": [
+                "special",
+                "behav",
+                "mobility",
+                "hygiene",
+                "meals",
+                "medication",
+                "childdev"
+            ]
+        },
+        {
+            "id": "recovery",
+            "name_en": "Post-hospital recovery",
+            "name_id": "Pemulihan pasca rawat inap",
+            "blurb_en": "A steady hand after surgery or illness: rehab, wound care and follow-up visits.",
+            "blurb_id": "Pendampingan setelah operasi atau sakit: rehabilitasi, perawatan luka, dan kunjungan lanjutan.",
+            "icon": "stethoscope",
+            "needs": [
+                "transport",
+                "mobility",
+                "medication",
+                "nursing",
+                "rehab",
+                "meals",
+                "hygiene",
+                "companion",
+                "other"
+            ]
+        },
+        {
+            "id": "companion",
+            "name_en": "Companionship and daily help",
+            "name_id": "Teman dan bantuan harian",
+            "blurb_en": "Company, conversation and light help for people who live alone.",
+            "blurb_id": "Teman berbincang dan bantuan ringan bagi orang yang tinggal sendiri.",
+            "icon": "coffee",
+            "needs": [
+                "companion",
+                "meals",
+                "housework",
+                "transport",
+                "medication",
+                "mobility"
+            ]
+        }
+    ]
+}

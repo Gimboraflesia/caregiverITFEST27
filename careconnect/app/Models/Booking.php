@@ -1,0 +1,137 @@
+<?php
+
+namespace App\Models;
+
+use App\Enums\BookingStatus;
+use App\Enums\Role;
+use Database\Factories\BookingFactory;
+use Illuminate\Database\Eloquent\Attributes\Guarded;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+
+/**
+ * Hanya diisi dari app/Actions, tidak pernah langsung dari request.
+ *
+ * @property int $id
+ * @property int $seeker_id
+ * @property int $caregiver_id
+ * @property string $seeker_name
+ * @property string $recipient_name
+ * @property BookingStatus $status
+ * @property list<string> $days
+ * @property-read string $code
+ * @property-read User $seeker
+ * @property-read Caregiver $caregiver
+ * @property-read Payment $payment
+ * @property-read CarePlan|null $carePlan
+ */
+#[Guarded(['id'])]
+class Booking extends Model
+{
+    /** @use HasFactory<BookingFactory> */
+    use HasFactory;
+
+    protected $appends = ['code'];
+
+    /** @return array<string, string> */
+    protected function casts(): array
+    {
+        return ['status' => BookingStatus::class, 'days' => 'array', 'start_date' => 'date:Y-m-d'];
+    }
+
+    public function getCodeAttribute(): string
+    {
+        return 'b-'.(1000 + $this->id);
+    }
+
+    /** @param  Builder<self>  $query */
+    #[Scope]
+    protected function visibleTo(Builder $query, User $user): void
+    {
+        match ($user->role) {
+            Role::Admin => null,
+            Role::Seeker => $query->where('seeker_id', $user->id),
+            Role::Caregiver => $query->where('caregiver_id', $user->caregiver?->id),
+        };
+    }
+
+    /** Posisi pengguna di booking ini. Admin tidak termasuk salah satu pihak. */
+    public function sideOf(User $user): ?Role
+    {
+        return match (true) {
+            $this->seeker_id === $user->id => Role::Seeker,
+            $user->caregiver !== null && $user->caregiver->id === $this->caregiver_id && $user->caregiver->suspended_at === null => Role::Caregiver,
+            default => null,
+        };
+    }
+
+    public function log(BookingStatus $status, string $actor, string $note = ''): void
+    {
+        $this->events()->create(['status' => $status, 'actor_name' => $actor, 'note' => $note]);
+    }
+
+    /** @return BelongsTo<User, $this> */
+    public function seeker(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'seeker_id');
+    }
+
+    /** @return BelongsTo<Caregiver, $this> */
+    public function caregiver(): BelongsTo
+    {
+        return $this->belongsTo(Caregiver::class);
+    }
+
+    /** @return HasMany<BookingEvent, $this> */
+    public function events(): HasMany
+    {
+        return $this->hasMany(BookingEvent::class);
+    }
+
+    /** @return HasOne<Payment, $this> */
+    public function payment(): HasOne
+    {
+        return $this->hasOne(Payment::class);
+    }
+
+    /** @return HasMany<Message, $this> */
+    public function messages(): HasMany
+    {
+        return $this->hasMany(Message::class);
+    }
+
+    /** @return HasOne<CarePlan, $this> */
+    public function carePlan(): HasOne
+    {
+        return $this->hasOne(CarePlan::class);
+    }
+
+    /** @return HasMany<DailyReport, $this> */
+    public function reports(): HasMany
+    {
+        return $this->hasMany(DailyReport::class);
+    }
+
+    /** @return HasMany<Handover, $this> */
+    public function handovers(): HasMany
+    {
+        return $this->hasMany(Handover::class);
+    }
+
+    /** @return HasOne<Feedback, $this> */
+    public function feedback(): HasOne
+    {
+        return $this->hasOne(Feedback::class);
+    }
+
+    /** @return HasMany<Complaint, $this> */
+    public function complaints(): HasMany
+    {
+        return $this->hasMany(Complaint::class);
+    }
+}
