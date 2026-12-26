@@ -5,7 +5,7 @@
     "description": "CareConnect: pencarian pendamping perawatan.",
     "license": "proprietary",
     "require": {
-        "php": "^8.3",
+        "php": "^8.4",
         "ext-pdo_pgsql": "*",
         "inertiajs/inertia-laravel": "^3.0",
         "laravel/fortify": "^1.45.0",
