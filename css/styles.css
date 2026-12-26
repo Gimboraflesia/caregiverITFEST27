@@ -543,6 +543,13 @@ section[id],.care-gallery{scroll-margin-top:92px}
 .filter-advanced{border-top:1px solid var(--line);padding-top:14px}.filter-advanced>summary{display:flex;align-items:center;gap:8px;width:max-content;cursor:pointer;color:var(--terra-dark);font-size:.86rem;font-weight:750;list-style:none}.filter-advanced>summary::-webkit-details-marker{display:none}.filter-advanced>summary:after{content:"+";font-size:1.05rem}.filter-advanced[open]>summary:after{content:"−"}
 .passport-photo{width:108px;height:108px;border-radius:24px}
 .assessment-cta{box-shadow:0 8px 24px rgba(168,71,43,.24);font-weight:800}
+/* Calm entrance motion for newly rendered page content and interactive surfaces. */
+@keyframes cc-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+#main>*,#main .page-head,#main .card,#main .notice,#main .tabs,#main .empty,#main .stat,#main .auth-wrap,#main .auth-card,#main .auth-progress,#main .auth-form .field,#main .auth-form-actions,#main .sect-head,#main .feature,#main .care-photo{animation:cc-enter .42s var(--ease) both}
+#main> :nth-child(2),#main .card:nth-child(2),#main .feature:nth-child(2){animation-delay:.045s}
+#main> :nth-child(3),#main .card:nth-child(3),#main .feature:nth-child(3){animation-delay:.085s}
+#main> :nth-child(4),#main .card:nth-child(4),#main .feature:nth-child(4){animation-delay:.12s}
+#main .btn,#main .input,#main .select,#main .textarea,#main .chip-opt{transition:transform .2s var(--ease),box-shadow .2s var(--ease),border-color .2s var(--ease),background-color .2s var(--ease),color .2s var(--ease)}
 @media (max-width:767px){
   .header.is-scrolled{top:10px;width:calc(100% - 24px);height:54px;margin:10px auto -10px;padding:0 12px;gap:8px}
   .header .header-cta{flex:0 0 auto;min-width:44px;justify-content:center}
@@ -572,4 +579,4 @@ section[id],.care-gallery{scroll-margin-top:92px}
   .language-toggle{width:42px;min-width:42px;min-height:40px;justify-content:center;padding-inline:4px}
   .language-toggle:before{display:none}
 }
-@media (prefers-reduced-motion:reduce){.header,.topnav a,.sect ol.grid.g4>.card,.cat-card,.role-card,.feature .card{transition:none!important}}
+@media (prefers-reduced-motion:reduce){#main>*,#main .page-head,#main .card,#main .notice,#main .tabs,#main .empty,#main .stat,#main .auth-wrap,#main .auth-card,#main .auth-progress,#main .auth-form .field,#main .auth-form-actions,#main .sect-head,#main .feature,#main .care-photo{animation:none!important}.header,.topnav a,.sect ol.grid.g4>.card,.cat-card,.role-card,.feature .card{transition:none!important}}

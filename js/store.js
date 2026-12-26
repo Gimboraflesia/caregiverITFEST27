@@ -16,7 +16,7 @@
       v: 1, role: 'seeker', caregiverId: 'cg-02', nextId: 2000, auth: { signedIn: false, name: '', email: '' },
       seeker: { id: 'u-seeker-1', name: 'Dewi Anggraini', phone: '+62 812 5550 0142', area: 'tebet' },
       assessment: null, compare: [], bookings: [], plans: {}, reports: [], handovers: [], feedback: [], complaints: [],
-      circle: { members: [] }, suspended: {}, cgOverrides: {}, hiddenFeedback: {}, categories: clone(D.categories), seen: {}
+      circle: { members: [] }, suspended: {}, cgOverrides: {}, registeredCaregivers: [], hiddenFeedback: {}, categories: clone(D.categories), seen: {}
     };
     const wk = ['mon', 'tue', 'wed', 'thu', 'fri'];
     const mkBooking = (o) => {
@@ -117,7 +117,7 @@
   function load() {
     try {
       const raw = localStorage.getItem(KEY);
-      if (raw) { const s = JSON.parse(raw); if (s && s.v === 1) { if (!s.auth) s.auth = { signedIn: false, name: '', email: '' }; return s; } }
+      if (raw) { const s = JSON.parse(raw); if (s && s.v === 1) { if (!s.auth) s.auth = { signedIn: false, name: '', email: '' }; if (!Array.isArray(s.registeredCaregivers)) s.registeredCaregivers = []; return s; } }
     } catch (e) { /* storage unavailable: fall back to memory */ }
     return seed();
   }
@@ -129,7 +129,7 @@
   /* ---- Derived views ---- */
   CC.cg = (id) => {
     const S = CC.S();
-    const base = CC.data.caregivers.find((c) => c.id === id);
+    const base = CC.data.caregivers.find((c) => c.id === id) || (S.registeredCaregivers || []).find((c) => c.id === id);
     if (!base) return null;
     const ov = S.cgOverrides[id] || {};
     const c = Object.assign({}, base, ov, {
@@ -148,7 +148,7 @@
     }
     return c;
   };
-  CC.caregivers = () => CC.data.caregivers.map((c) => CC.cg(c.id));
+  CC.caregivers = () => CC.data.caregivers.concat(CC.S().registeredCaregivers || []).map((c) => CC.cg(c.id));
   CC.vlevel = (c) => {
     const v = c.verification, n = Object.values(v).filter((x) => x === 'verified').length;
     if (n === 4) return { id: 'full', label: 'Fully verified', cls: 'ok', icon: 'badge-check' };
@@ -170,6 +170,7 @@
     const S = CC.S();
     const u = CC.data.seedUsers.map((x) => ({ id: x[0], name: x[1], role: x[2], email: x[3] }));
     CC.data.caregivers.forEach((c) => u.push({ id: c.id, name: c.name, role: 'caregiver', email: c.name.toLowerCase().replace(/[^a-z]+/g, '.') + '@example.com' }));
+    (S.registeredCaregivers || []).forEach((c) => u.push({ id: c.id, name: c.name, role: 'caregiver', email: c.email || '', applicationStatus: c.applicationStatus }));
     return u.map((x) => Object.assign(x, { suspended: !!S.suspended[x.id] }));
   };
 })();

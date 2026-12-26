@@ -113,11 +113,14 @@ vendor/                    Bundled chart library, icon subset, fonts
 - Added public landing-page sign-in/sign-up actions, a shared local demo account flow with family and caregiver role selection at both sign-up and sign-in, protected app routes, and a sign-out action. The flow stores no passwords and does not verify credentials.
 - Split family account setup into account and contact stages, and caregiver setup into account, profile, care-service, and review stages. The role can be selected at sign-in or sign-up using the same email flow.
 - Refined all native select controls with consistent spacing, a clear custom caret, focus/hover states, and touch-sized styling across forms, filters, and role selectors.
+- Caregiver signup now creates a browser-local caregiver profile from the submitted name, email, service, skills, area, rate, experience, availability, introduction, and certificate. New profiles start pending and stay out of search until an administrator approves them.
+- Added an administrator caregiver-application queue with applicant details, approve and request-changes actions, caregiver status notifications, a caregiver review-status screen, and profile editing before resubmission after changes are requested. Returning sign-in to a registered caregiver email reconnects that local caregiver profile.
+- Added short entrance motion to rendered page content and interactive controls, with reduced-motion support.
 
 ## 10. Next steps
 
-1. Review the final diff and run JavaScript syntax checks.
+1. Walk through caregiver signup → admin application review → approval or requested changes → caregiver profile/dashboard, and confirm the profile fields carry through.
 2. Manually walk through assessment → matches/compare → booking → caregiver accept → chat → plan → report/photo → handover, plus role-specific notifications.
-3. Check the responsive layout and image loading on a phone-sized viewport and confirm both language modes on the changed screens.
+3. Check responsive layout, image loading, reduced-motion behavior, and both language modes on changed screens.
 4. If production behavior is required, select and configure backend services for authentication, database/storage, chat, notifications/email, and payment; keep credentials server-side.
 5. Commit and push the reviewed prototype revisions, then confirm the GitHub Pages deployment.
