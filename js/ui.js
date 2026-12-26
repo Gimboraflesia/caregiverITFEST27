@@ -386,12 +386,13 @@
     if (wide) box.style.width = 'min(760px,100%)';
     box.innerHTML = `<h3>${esc(title)}</h3><div class="modal-body">${html}</div><div class="actions">${actions.map((a, i) => `<button type="button" class="btn ${a.cls || 'secondary'}" data-i="${i}">${esc(a.label)}</button>`).join('')}</div>`;
     back.appendChild(box); root.appendChild(back); CC.icons(); CC.translate(box); CC.enhanceSelects(box);
-    const close = (val) => { back.remove(); document.removeEventListener('keydown', key, true); prev && prev.focus && prev.focus(); resolve(val); };
+    const close = (val) => { CC.closeSelects(); back.remove(); document.removeEventListener('keydown', key, true); prev && prev.focus && prev.focus(); resolve(val); };
     const collect = () => { const o = {}; box.querySelectorAll('[name]').forEach((el) => { if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) return; o[el.name] = el.value; }); return o; };
     const key = (e) => {
+      if (document.querySelector('.select-portal')) return;
       if (e.key === 'Escape') { e.stopPropagation(); close(null); }
       if (e.key === 'Tab') {
-        const f = [...box.querySelectorAll('button,input,select,textarea,a[href]')].filter((x) => !x.disabled); if (!f.length) return;
+        const f = [...box.querySelectorAll('button,input,select,textarea,a[href]')].filter((x) => !x.disabled && x.tabIndex >= 0 && x.getClientRects().length && !x.classList.contains('select-native')); if (!f.length) return;
         const first = f[0], last = f[f.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
@@ -404,7 +405,7 @@
       if (a.validate && !a.validate(collect(), box)) return;
       close(a.value !== undefined ? (a.collect ? Object.assign({ _v: a.value }, collect()) : a.value) : true);
     });
-    const focusEl = box.querySelector('input,select,textarea') || box.querySelector('.btn.primary,.btn.danger') || box.querySelector('button');
+    const focusEl = box.querySelector('input:not([type="hidden"]),textarea,.select-trigger') || box.querySelector('.btn.primary,.btn.danger') || box.querySelector('button');
     setTimeout(() => focusEl && focusEl.focus(), 30);
   });
   CC.confirm = (title, text, okLabel = 'Confirm', danger = false) => CC.modal({ title, html: `<p class="muted">${esc(text)}</p>`, actions: [{ label: 'Cancel', cls: 'secondary', value: false }, { label: okLabel, cls: danger ? 'danger' : 'primary', value: true }] });
@@ -427,86 +428,6 @@
   CC.field = (label, control, hint = '', id = '') => `<div class="field"><label${id ? ` for="${id}"` : ''}>${label}</label>${control}${hint ? `<span class="hint">${hint}</span>` : ''}</div>`;
   CC.chips = (name, options, selected = [], type = 'checkbox') => `<div class="chips" role="${type === 'radio' ? 'radiogroup' : 'group'}">${options.map((o) => `<label class="chip-opt"><input type="${type}" name="${name}" value="${esc(o[0])}" ${(Array.isArray(selected) ? selected : [selected]).includes(o[0]) ? 'checked' : ''}><span>${o[2] ? CC.icon(o[2], 'sm') : ''}${esc(CC.t(o[1]))}</span></label>`).join('')}</div>`;
   CC.options = (list, sel) => list.map((o) => { const v = Array.isArray(o) ? o[0] : o, l = Array.isArray(o) ? o[1] : o; return `<option value="${esc(v)}" ${String(v) === String(sel) ? 'selected' : ''}>${esc(CC.t(l))}</option>`; }).join('');
-  CC.refreshSelect = (select) => {
-    if (!select) return;
-    const wrap = select.closest('.select-wrap'), button = wrap && wrap.querySelector('.select-trigger');
-    if (!button) return;
-    const selected = select.options[select.selectedIndex];
-    button.querySelector('.select-value').textContent = selected ? selected.textContent : '';
-    button.disabled = select.disabled;
-    if (select.value) { wrap.classList.remove('has-error'); button.removeAttribute('aria-invalid'); wrap.querySelector('.select-error')?.remove(); }
-    wrap.querySelectorAll('[role="option"]').forEach((item) => {
-      const active = item.dataset.value === select.value;
-      item.setAttribute('aria-selected', String(active));
-      item.querySelector('.select-option-check').textContent = active ? '✓' : '';
-    });
-  };
-  CC.closeSelects = (except) => document.querySelectorAll('.select-wrap.is-open').forEach((wrap) => {
-    if (wrap === except) return;
-    wrap.classList.remove('is-open', 'opens-up', 'opens-left');
-    const button = wrap.querySelector('.select-trigger');
-    if (button) button.setAttribute('aria-expanded', 'false');
-  });
-  CC.enhanceSelects = (root = document) => {
-    root.querySelectorAll('select.select:not([data-select-enhanced])').forEach((select) => {
-      select.dataset.selectEnhanced = 'true';
-      const wrap = document.createElement('div'); wrap.className = 'select-wrap';
-      if (/width\s*:\s*auto/i.test(select.getAttribute('style') || '')) wrap.classList.add('is-auto');
-      select.parentNode.insertBefore(wrap, select); wrap.appendChild(select); select.classList.add('select-native');
-      if (select.required) { select.dataset.customRequired = 'true'; select.required = false; }
-      const label = select.labels?.[0] || select.closest('.field')?.querySelector('label');
-      const trigger = document.createElement('button'); trigger.type = 'button'; trigger.className = 'select-trigger'; trigger.id = (select.id || 'cc-select-' + Math.random().toString(36).slice(2)) + '-trigger';
-      trigger.setAttribute('role', 'combobox'); trigger.setAttribute('aria-haspopup', 'listbox'); trigger.setAttribute('aria-expanded', 'false'); trigger.setAttribute('aria-controls', trigger.id + '-list');
-      if (select.dataset.customRequired === 'true') trigger.setAttribute('aria-required', 'true');
-      trigger.setAttribute('aria-label', label?.textContent.trim() || select.getAttribute('aria-label') || 'Choose an option');
-      trigger.innerHTML = '<span class="select-value"></span><span class="select-trigger-icon" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>';
-      const menu = document.createElement('div'); menu.className = 'select-menu'; menu.id = trigger.id + '-popup'; menu.setAttribute('role', 'group'); menu.setAttribute('aria-label', trigger.getAttribute('aria-label'));
-      const options = [...select.options];
-      if (options.length > 8) { const search = document.createElement('input'); search.className = 'select-search'; search.type = 'search'; search.placeholder = CC.t('Search options'); search.setAttribute('aria-label', CC.t('Search options')); menu.appendChild(search); search.addEventListener('input', () => menu.querySelectorAll('.select-option').forEach((item) => { item.hidden = !item.textContent.toLowerCase().includes(search.value.trim().toLowerCase()); })); search.addEventListener('keydown', (e) => { const available = [...list.querySelectorAll('.select-option:not(:disabled):not([hidden])')]; if (e.key === 'ArrowDown') { e.preventDefault(); available[0]?.focus(); } else if (e.key === 'Escape') { e.preventDefault(); wrap.classList.remove('is-open', 'opens-up', 'opens-left'); trigger.setAttribute('aria-expanded', 'false'); trigger.focus(); } }); }
-      const list = document.createElement('div'); list.className = 'select-options'; list.id = trigger.id + '-list'; list.setAttribute('role', 'listbox'); list.setAttribute('aria-label', trigger.getAttribute('aria-label'));
-      options.forEach((option, index) => {
-        const item = document.createElement('button'); item.type = 'button'; item.className = 'select-option'; item.setAttribute('role', 'option'); item.dataset.value = option.value; item.dataset.index = String(index); item.disabled = option.disabled; item.setAttribute('aria-selected', String(option.selected));
-        item.innerHTML = `<span class="select-option-label">${esc(option.textContent)}</span><span class="select-option-check" aria-hidden="true">${option.selected ? '✓' : ''}</span>`;
-        item.addEventListener('click', () => { if (item.disabled) return; select.value = option.value; CC.refreshSelect(select); wrap.classList.remove('is-open', 'opens-up', 'opens-left'); trigger.setAttribute('aria-expanded', 'false'); select.dispatchEvent(new Event('change', { bubbles: true })); trigger.focus({ preventScroll: true }); });
-        item.addEventListener('keydown', (e) => {
-          const available = [...list.querySelectorAll('.select-option:not(:disabled):not([hidden])')], at = available.indexOf(item);
-          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); available[(at + (e.key === 'ArrowDown' ? 1 : -1) + available.length) % available.length]?.focus(); }
-          else if (e.key === 'Home') { e.preventDefault(); available[0]?.focus(); }
-          else if (e.key === 'End') { e.preventDefault(); available[available.length - 1]?.focus(); }
-          else if (e.key === 'Escape') { e.preventDefault(); wrap.classList.remove('is-open', 'opens-up', 'opens-left'); trigger.setAttribute('aria-expanded', 'false'); trigger.focus(); }
-          else if (e.key === 'Tab') { wrap.classList.remove('is-open', 'opens-up', 'opens-left'); trigger.setAttribute('aria-expanded', 'false'); }
-        });
-        list.appendChild(item);
-      });
-      menu.appendChild(list); wrap.append(trigger, menu);
-      if (label) label.htmlFor = trigger.id;
-      trigger.addEventListener('click', () => {
-        if (trigger.disabled) return;
-        const open = !wrap.classList.contains('is-open'); CC.closeSelects(wrap);
-        if (!open) { wrap.classList.remove('is-open', 'opens-up', 'opens-left'); trigger.setAttribute('aria-expanded', 'false'); return; }
-        wrap.classList.add('is-open');
-        const rect = trigger.getBoundingClientRect(), menuRect = menu.getBoundingClientRect();
-        const viewHeight = window.visualViewport?.height || window.innerHeight;
-        const roomBelow = viewHeight - rect.bottom, roomAbove = rect.top;
-        wrap.classList.toggle('opens-up', menuRect.height > roomBelow && roomAbove > roomBelow);
-        wrap.classList.toggle('opens-left', rect.left + Math.max(rect.width, menuRect.width) > window.innerWidth - 12);
-        trigger.setAttribute('aria-expanded', 'true');
-        const current = menu.querySelector('[aria-selected="true"]:not(:disabled)') || menu.querySelector('.select-option:not(:disabled)'); current?.focus({ preventScroll: true }); current?.scrollIntoView({ block: 'nearest' });
-      });
-      trigger.addEventListener('keydown', (e) => {
-        if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) { e.preventDefault(); if (!wrap.classList.contains('is-open')) trigger.click(); else (menu.querySelector('[aria-selected="true"]:not(:disabled)') || menu.querySelector('.select-option:not(:disabled)'))?.focus(); }
-        else if (e.key === 'Escape' && wrap.classList.contains('is-open')) { e.preventDefault(); wrap.classList.remove('is-open', 'opens-up', 'opens-left'); trigger.setAttribute('aria-expanded', 'false'); }
-      });
-      select.addEventListener('change', () => CC.refreshSelect(select));
-      CC.refreshSelect(select);
-    });
-  };
-  if (!CC._selectDismissBound) {
-    CC._selectDismissBound = true;
-    document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.select-wrap')) CC.closeSelects(); });
-    window.addEventListener('scroll', () => CC.closeSelects(), { passive: true });
-    window.addEventListener('resize', () => CC.closeSelects(), { passive: true });
-  }
   CC.formData = (form) => {
     const o = {};
     new FormData(form).forEach((v, k) => { if (k in o) { if (!Array.isArray(o[k])) o[k] = [o[k]]; o[k].push(v); } else o[k] = v; });

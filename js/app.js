@@ -109,6 +109,7 @@
   }
   window.addEventListener('scroll', syncHeaderScroll, { passive: true });
   CC.render = () => {
+    CC.closeSelects();
     const { path, q } = CC.parse();
     CC.destroyCharts();
     let def = null, params = {};
@@ -145,6 +146,11 @@
 
   /* ---- Event delegation ---- */
   document.addEventListener('click', (e) => {
+    if (e.target.closest('.skip')) {
+      const main = document.getElementById('main');
+      if (main) { e.preventDefault(); main.focus(); main.scrollIntoView({ block: 'start' }); }
+      return;
+    }
     const menu = document.getElementById('menu');
     if (menu && !menu.classList.contains('hide') && !e.target.closest('#menu') && !e.target.closest('[data-action="menu"]')) { menu.classList.add('hide'); const b = document.querySelector('[data-action="menu"]'); b && b.setAttribute('aria-expanded', 'false'); }
     const el = e.target.closest('[data-action]'); if (!el) return;
@@ -177,9 +183,25 @@
     const extra = S.role === 'seeker' ? [['/assessment', 'Care needs assessment', 'clipboard-check']] : [];
     const root = document.getElementById('modal-root');
     const back = document.createElement('div'); back.className = 'modal-back';
+    const previous = document.activeElement;
     back.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-label="More"><h3>More</h3><div class="col gap-8">${rest.concat(extra).map(([h, l, ic]) => `<a class="btn secondary block" style="justify-content:flex-start" href="#${h}">${I(ic)} ${esc(l)}</a>`).join('')}<button type="button" class="btn ghost block" data-close>Close</button></div></div>`;
     root.appendChild(back); CC.icons(); CC.translate(back);
-    back.addEventListener('click', (e) => { if (e.target === back || e.target.closest('a') || e.target.closest('[data-close]')) back.remove(); });
+    const close = () => {
+      back.remove();
+      document.removeEventListener('keydown', onKey);
+      if (previous?.isConnected) previous.focus();
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); close(); }
+      if (e.key === 'Tab') {
+        const items = [...back.querySelectorAll('a,button')];
+        if (e.shiftKey && document.activeElement === items[0]) { e.preventDefault(); items.at(-1).focus(); }
+        else if (!e.shiftKey && document.activeElement === items.at(-1)) { e.preventDefault(); items[0].focus(); }
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    back.querySelector('a,button')?.focus();
+    back.addEventListener('click', (e) => { if (e.target === back || e.target.closest('a') || e.target.closest('[data-close]')) close(); });
   };
   CC.actions.printPage = () => window.print();
   CC.actions.toggleLanguage = () => { CC.setLanguage(CC.language() === 'id' ? 'en' : 'id'); CC._exHash = null; CC.render(); };

@@ -26,7 +26,7 @@
   CC.actions.clearCompare = () => { CC.S().compare = []; CC.save(); CC.refresh(); };
   CC.compareBar = (path) => {
     const S = CC.S(); if (S.role !== 'seeker' || !S.compare.length || !(path === '/explore' || path === '/matches' || path.startsWith('/caregiver/'))) return '';
-    return `<style>main{padding-bottom:104px!important}</style><div class="compare-bar no-print" role="region" aria-label="Comparison"><span><b>${S.compare.length}</b> ${CC.t('of 3 selected')}<span class="muted xs" style="color:#D7DDD9;display:block">${esc(S.compare.map((id) => CC.cg(id).name.split(' ')[0]).join(', '))}</span></span>
+    return `<div class="compare-bar no-print" role="region" aria-label="Comparison"><span><b>${S.compare.length}</b> ${CC.t('of 3 selected')}<span class="muted xs" style="color:#D7DDD9;display:block">${esc(S.compare.map((id) => CC.cg(id).name.split(' ')[0]).join(', '))}</span></span>
       <a class="btn primary sm ${S.compare.length < 2 ? 'hide' : ''}" href="#/compare">Compare now</a><button class="btn sm" style="background:transparent;color:#fff;border-color:#ffffff55" data-action="clearCompare">Clear</button></div>`;
   };
 
@@ -150,10 +150,13 @@
     if (list.length < 2) return CC.pageHead('Compare caregivers') + CC.empty('git-compare', 'Choose at least two caregivers', 'Use the Compare button on a caregiver card. You can compare up to three side by side.', '<a class="btn primary" href="#/' + (a ? 'matches' : 'explore') + '">Choose caregivers</a>');
     const ms = list.map((c) => (a ? CC.score(c, a) : null)), hrs = a ? a.hours : 4, dpw = a ? a.days.length : 5;
     const best = (vals, dir) => { const t = dir === 'min' ? Math.min(...vals) : Math.max(...vals); return vals.map((v) => v === t && vals.filter((x) => x === t).length < vals.length); };
-    const rowv = (label, cells, bestArr) => `<tr><th scope="row">${label}</th>${cells.map((c, i) => `<td class="${bestArr && bestArr[i] ? 'best' : ''}">${c}</td>`).join('')}</tr>`;
+    const rows = [];
+    const rowv = (label, cells, bestArr) => {
+      rows.push({ label, cells, bestArr });
+      return `<tr><th scope="row">${label}</th>${cells.map((c, i) => `<td class="${bestArr && bestArr[i] ? 'best' : ''}">${c}</td>`).join('')}</tr>`;
+    };
     const need = (c) => a ? `<div class="col gap-4">${a.needs.map((n) => `<span class="row gap-4 small">${c.skills.includes(n) ? I('check', 'sm') : I('x', 'sm')}<span style="${c.skills.includes(n) ? '' : 'color:var(--ink-2)'}">${esc(D.need(n))}</span></span>`).join('')}</div>` : `<div class="tag-list">${c.skills.map((n) => `<span class="tag">${esc(D.need(n))}</span>`).join('')}</div>`;
-    return CC.pageHead('Compare caregivers', 'The best value in each row is highlighted. Scores use your assessment' + (a ? ` for ${esc(a.recipient.name)}.` : '. Take the assessment to add scores.'), `<a class="btn secondary" href="#/${a ? 'matches' : 'explore'}">${I('plus')} Add another</a>`) +
-      `<div class="compare-wrap"><table class="compare"><thead><tr><th></th>${list.map((c) => `<th scope="col"><div class="row">${CC.avatar(c.name, c.tone)}<div><b>${esc(c.name)}</b><div class="muted xs">${esc(CC.category(c.categories[0]).name)}</div></div></div><div class="row mt-8"><a class="btn primary sm" href="#/book/${c.id}">Book</a><button class="btn ghost sm" data-action="toggleCompare" data-id="${c.id}">Remove</button></div></th>`).join('')}</tr></thead><tbody>
+    const table = `<div class="compare-wrap"><table class="compare"><thead><tr><th></th>${list.map((c) => `<th scope="col"><div class="row">${CC.avatar(c.name, c.tone)}<div><b>${esc(c.name)}</b><div class="muted xs">${esc(CC.category(c.categories[0]).name)}</div></div></div><div class="row mt-8"><a class="btn primary sm" href="#/book/${c.id}">Book</a><button class="btn ghost sm" data-action="toggleCompare" data-id="${c.id}">Remove</button></div></th>`).join('')}</tr></thead><tbody>
         ${a ? rowv('Compatibility score', ms.map((m) => `<div class="row">${CC.ring(m.factors, m.total, { size: 72, stroke: 8, label: '' })}<span class="badge ${m.band.cls}">${m.band.label}</span></div>`), best(ms.map((m) => m.total), 'max')) : ''}
         ${a ? rowv('Why it fits', ms.map((m) => `<div class="col gap-4">${m.strengths.slice(0, 3).map((f) => `<span class="reason">${I('circle-check', 'sm')}<span>${esc(f.label)}</span></span>`).join('')}${m.gaps.slice(0, 2).map((f) => `<span class="reason gap">${I('circle-alert', 'sm')}<span>${esc(f.label)}</span></span>`).join('')}</div>`)) : ''}
         ${rowv('Verification', list.map((c) => CC.verifyBadge(c)))}
@@ -169,6 +172,43 @@
         ${rowv('Boundaries', list.map((c) => `<ul style="margin:0;padding-left:16px">${c.passport.boundaries.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>`))}
         ${rowv('Certificates', list.map((c) => c.passport.certs.length ? c.passport.certs.map((x) => esc(x[0])).join('<br>') : '<span class="muted">None listed yet</span>'))}
         ${rowv('Passport', list.map((c) => `<a href="#/caregiver/${c.id}">Open passport</a>`))}
-      </tbody></table></div>${a ? `<p class="xs muted mt-16">Weekly cost estimate: hourly rate × ${hrs} hours × ${dpw} days from your assessment.</p>` : ''}`;
+      </tbody></table></div>`;
+    const summaryLabels = ['Compatibility score', 'Why it fits', 'Verification', 'Rating', 'Rate per hour', 'Est. weekly cost', 'Experience'];
+    const mobile = `<div class="compare-cards">${list.map((c, i) => {
+      const metric = (r) => `<div class="compare-metric ${r.bestArr?.[i] ? 'is-best' : ''}"><dt>${esc(r.label)} ${r.bestArr?.[i] ? `<span class="compare-best-label">${CC.language() === 'id' ? 'Terbaik' : 'Best value'}</span>` : ''}</dt><dd>${r.cells[i]}</dd></div>`;
+      const summary = rows.filter((r) => summaryLabels.includes(r.label));
+      const details = rows.filter((r) => !summaryLabels.includes(r.label));
+      return `<article class="compare-card" id="compare-card-${c.id}" role="tabpanel" aria-labelledby="compare-tab-${c.id}" tabindex="0" ${i ? 'hidden' : ''}>
+        <div class="compare-card-head">${CC.avatar(c.name, c.tone)}<div><h3>${esc(c.name)}</h3><p class="muted small">${esc(CC.category(c.categories[0]).name)}</p></div></div>
+        <dl class="compare-metrics">${summary.map(metric).join('')}</dl>
+        <details class="compare-details"><summary>More details</summary><dl class="compare-metrics">${details.map(metric).join('')}</dl></details>
+        <div class="compare-card-actions"><a class="btn primary" href="#/book/${c.id}">Book</a><button type="button" class="btn secondary" data-action="toggleCompare" data-id="${c.id}">Remove</button></div>
+      </article>`;
+    }).join('')}</div>`;
+    const jumps = `<div class="compare-jumps" role="tablist" aria-label="${CC.language() === 'id' ? 'Pilih pendamping' : 'Select caregiver'}">${list.map((c, i) => `<button type="button" role="tab" id="compare-tab-${c.id}" aria-controls="compare-card-${c.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-action="selectCompare" data-id="${c.id}">${esc(c.name.split(' ')[0])}</button>`).join('')}</div>`;
+    return CC.pageHead('Compare caregivers', 'The best value in each row is highlighted. Scores use your assessment' + (a ? ` for ${esc(a.recipient.name)}.` : '. Take the assessment to add scores.'), `<a class="btn secondary" href="#/${a ? 'matches' : 'explore'}">${I('plus')} Add another</a>`) +
+      table + jumps + mobile + (a ? `<p class="xs muted mt-16">Weekly cost estimate: hourly rate × ${hrs} hours × ${dpw} days from your assessment.</p>` : '');
   } });
+  CC.actions.selectCompare = (el) => {
+    const tabs = el.closest('.compare-jumps');
+    if (!tabs) return;
+    tabs.querySelectorAll('[role="tab"]').forEach((tab) => {
+      const selected = tab === el;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      const panel = document.getElementById(tab.getAttribute('aria-controls'));
+      if (panel) panel.hidden = !selected;
+    });
+  };
+  document.addEventListener('keydown', (e) => {
+    const tab = e.target.closest('.compare-jumps [role="tab"]');
+    if (!tab || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+    e.preventDefault();
+    const tabs = [...tab.parentElement.querySelectorAll('[role="tab"]')];
+    const i = tabs.indexOf(tab);
+    const next = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 :
+      (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+    CC.actions.selectCompare(tabs[next]);
+    tabs[next].focus({ preventScroll: true });
+  });
 })();

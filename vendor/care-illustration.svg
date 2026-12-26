@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 780" role="img" aria-label="Illustration of a caregiver and an older adult">
+  <defs>
+    <linearGradient id="wall" x2="1" y2="1"><stop stop-color="#f5dfca"/><stop offset="1" stop-color="#c9dbce"/></linearGradient>
+  </defs>
+  <path fill="url(#wall)" d="M0 0h900v780H0z"/>
+  <rect x="80" y="65" width="330" height="340" rx="155" fill="#fff1dd"/>
+  <path d="M94 295c75-80 128-15 191-83s95-42 111-24v198H94z" fill="#b3cbb9"/>
+  <path d="M245 77v310M96 227h300" stroke="#d8bb9e" stroke-width="12"/>
+  <path d="M0 565h900v215H0z" fill="#c6a88d"/>
+  <rect x="130" y="400" width="640" height="280" rx="68" fill="#829e8c"/>
+  <rect x="105" y="540" width="690" height="170" rx="45" fill="#6e8d7c"/>
+  <path d="M201 581c-5-98 25-174 117-191 89 5 132 95 127 207l-52 65H222z" fill="#bd684c"/>
+  <path d="M459 589c0-115 29-176 115-193 103 10 145 92 153 201l-54 59H481z" fill="#e7c496"/>
+  <path d="M295 356v51q28 38 62 0v-52M548 356v54q27 35 61 0v-54" fill="#ba805f"/>
+  <ellipse cx="325" cy="305" rx="69" ry="87" fill="#c58c69"/>
+  <path d="M256 311c-21-95 34-122 79-117 61 5 76 53 56 112l-14-43c-32 10-59-6-77-17-10 30-23 46-44 65z" fill="#3d4035"/>
+  <ellipse cx="579" cy="308" rx="69" ry="87" fill="#cf9a77"/>
+  <path d="M510 296c-8-67 21-99 69-102 60-4 91 46 68 113l-15-54c-36 16-68 10-98-1z" fill="#e4ded0"/>
+  <g fill="none" stroke="#6c5142" stroke-width="5" stroke-linecap="round">
+    <path d="M306 327q15 13 31 0M563 333q16 11 31-1"/>
+    <path d="M527 296h42m21 0h40m-61 0h21" stroke="#756b58"/>
+  </g>
+  <path d="M360 493q40 69 111 87l54 10" fill="none" stroke="#c58c69" stroke-width="29" stroke-linecap="round"/>
+  <path d="M535 494q-24 57-74 87l-40 12" fill="none" stroke="#cf9a77" stroke-width="28" stroke-linecap="round"/>
+  <path d="M764 468q-15-92 37-146m-33 112q-46-23-48-66m56 45q46-29 67-68" fill="none" stroke="#668b70" stroke-width="13" stroke-linecap="round"/>
+  <path d="M738 464h68l-10 82h-48z" fill="#a9674d"/>
+</svg>
