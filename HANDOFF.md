@@ -116,11 +116,14 @@ vendor/                    Bundled chart library, icon subset, fonts
 - Caregiver signup now creates a browser-local caregiver profile from the submitted name, email, service, skills, area, rate, experience, availability, introduction, and certificate. New profiles start pending and stay out of search until an administrator approves them.
 - Added an administrator caregiver-application queue with applicant details, approve and request-changes actions, caregiver status notifications, a caregiver review-status screen, and profile editing before resubmission after changes are requested. Returning sign-in to a registered caregiver email reconnects that local caregiver profile.
 - Added short entrance motion to rendered page content and interactive controls, with reduced-motion support.
+- Expanded Indonesian strings for assessment, booking, caregiver profile, care plan and daily-report forms so labels and placeholders follow the selected language.
+- Added a demo payment record for accepted bookings. The family can choose a simulated method; the booking records paid/unpaid status without collecting payment details or charging money.
+- Reworked booking chat into left/right message bubbles with distinct sender and recipient colors, and stores each message’s role for consistent alignment when the other demo role opens the thread.
 
 ## 10. Next steps
 
 1. Walk through caregiver signup → admin application review → approval or requested changes → caregiver profile/dashboard, and confirm the profile fields carry through.
-2. Manually walk through assessment → matches/compare → booking → caregiver accept → chat → plan → report/photo → handover, plus role-specific notifications.
-3. Check responsive layout, image loading, reduced-motion behavior, and both language modes on changed screens.
+2. Walk through assessment → booking → caregiver acceptance → demo payment → chat from both roles → plan → report/photo → handover.
+3. Check responsive layout, image loading, reduced-motion behavior, and both language modes on every changed form.
 4. If production behavior is required, select and configure backend services for authentication, database/storage, chat, notifications/email, and payment; keep credentials server-side.
 5. Commit and push the reviewed prototype revisions, then confirm the GitHub Pages deployment.

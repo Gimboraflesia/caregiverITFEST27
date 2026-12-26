@@ -543,6 +543,11 @@ section[id],.care-gallery{scroll-margin-top:92px}
 .filter-advanced{border-top:1px solid var(--line);padding-top:14px}.filter-advanced>summary{display:flex;align-items:center;gap:8px;width:max-content;cursor:pointer;color:var(--terra-dark);font-size:.86rem;font-weight:750;list-style:none}.filter-advanced>summary::-webkit-details-marker{display:none}.filter-advanced>summary:after{content:"+";font-size:1.05rem}.filter-advanced[open]>summary:after{content:"−"}
 .passport-photo{width:108px;height:108px;border-radius:24px}
 .assessment-cta{box-shadow:0 8px 24px rgba(168,71,43,.24);font-weight:800}
+.chat-thread{display:flex;flex-direction:column;gap:12px;min-height:190px;max-height:min(60vh,620px);overflow-y:auto;padding:4px 2px 12px;scrollbar-gutter:stable}
+.chat-message{display:flex;flex-direction:column;gap:5px;align-self:flex-start;width:fit-content;max-width:min(78%,560px);padding:12px 15px;border:1px solid #DCE6DF;border-radius:18px 18px 18px 5px;background:#F0F4F0;color:var(--ink);box-shadow:0 2px 8px rgba(32,54,47,.045);overflow-wrap:anywhere;animation:cc-enter .28s var(--ease) both}
+.chat-message.mine{align-self:flex-end;border-color:#B9D8C7;border-radius:18px 18px 5px 18px;background:#DFF0E5}
+.chat-message p{margin:0;white-space:pre-wrap;line-height:1.5}.chat-sender{font-size:.75rem;font-weight:800;color:var(--terra-dark)}.chat-message.mine .chat-sender{text-align:right;color:#27664A}.chat-message time{font-size:.67rem;color:var(--ink-2);text-align:right}
+.payment-card{border-color:#E7D7BD;background:linear-gradient(135deg,#FFFDF9,#F7F3EA)}.payment-total{display:block;margin-top:3px;font-size:clamp(1.35rem,3vw,1.8rem);letter-spacing:-.035em;color:var(--ink)}
 /* Calm entrance motion for newly rendered page content and interactive surfaces. */
 @keyframes cc-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 #main>*,#main .page-head,#main .card,#main .notice,#main .tabs,#main .empty,#main .stat,#main .auth-wrap,#main .auth-card,#main .auth-progress,#main .auth-form .field,#main .auth-form-actions,#main .sect-head,#main .feature,#main .care-photo{animation:cc-enter .42s var(--ease) both}
@@ -578,5 +583,6 @@ section[id],.care-gallery{scroll-margin-top:92px}
   .header .header-cta>.fa-solid{font-size:14px}
   .language-toggle{width:42px;min-width:42px;min-height:40px;justify-content:center;padding-inline:4px}
   .language-toggle:before{display:none}
+  .chat-message{max-width:88%;padding:11px 13px}
 }
 @media (prefers-reduced-motion:reduce){#main>*,#main .page-head,#main .card,#main .notice,#main .tabs,#main .empty,#main .stat,#main .auth-wrap,#main .auth-card,#main .auth-progress,#main .auth-form .field,#main .auth-form-actions,#main .sect-head,#main .feature,#main .care-photo{animation:none!important}.header,.topnav a,.sect ol.grid.g4>.card,.cat-card,.role-card,.feature .card{transition:none!important}}
