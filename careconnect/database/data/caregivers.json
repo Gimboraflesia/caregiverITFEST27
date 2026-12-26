@@ -171,7 +171,11 @@
             "Saya menghubungi keluarga dan klinik bila tanda vital di luar batas"
         ],
         "certs": [
-            ["Sertifikat Asisten Perawat", "Unit Pelatihan RS Cipta Husada", 2018],
+            [
+                "Sertifikat Asisten Perawat",
+                "Unit Pelatihan RS Cipta Husada",
+                2018
+            ],
             ["Bantuan Hidup Dasar", "Perhimpunan Jantung Indonesia", 2025]
         ],
         "refs": [
@@ -532,12 +536,7 @@
             ["Spesialis Perawatan Malam", "Jakarta Home Care Academy", 2020],
             ["Bantuan Hidup Dasar", "Perhimpunan Jantung Indonesia", 2025]
         ],
-        "refs": [
-            [
-                "Keluarga klien, Kelapa Gading",
-                "Malam kami tenang lagi."
-            ]
-        ]
+        "refs": [["Keluarga klien, Kelapa Gading", "Malam kami tenang lagi."]]
     },
     {
         "key": "cg-10",
