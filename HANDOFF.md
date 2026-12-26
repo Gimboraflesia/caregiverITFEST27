@@ -2,7 +2,7 @@
 
 **Snapshot:** 25 Dec 2026. This file describes the current working tree and its latest prototype behavior. The project is a frontend prototype; its demo behaviors are not production services.
 
-> **Rebuild in progress (26 Dec 2026).** The prototype is being rebuilt with Laravel + React (Inertia) + Supabase, to be hosted on Railway. The new app and its setup guide are in `careconnect/` (backend rules done, pages are interim until the design references arrive); the flow map and text inventory are in `docs/rombak/`. Everything below describes the current live version, which is unchanged.
+> **Rebuild in progress (26 Dec 2026).** The prototype is being rebuilt with Laravel + React (Inertia) + Supabase, to be hosted on Railway. The new app and its setup guide are in `careconnect/` (backend rules done, all pages rebuilt; not deployed yet); the flow map and text inventory are in `docs/rombak/`. Everything below describes the current live version, which is unchanged.
 
 ## 1. Project description
 

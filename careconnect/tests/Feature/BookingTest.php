@@ -139,11 +139,11 @@ class BookingTest extends TestCase
         $this->assertSame($booking->seeker_id, $booking->messages()->sole()->sender_id);
     }
 
-    public function test_the_dashboard_only_lists_bookings_the_user_may_see(): void
+    public function test_the_booking_list_only_shows_bookings_the_user_may_see(): void
     {
         $mine = $this->booking();
         $this->booking();
-        $count = fn (User $user, int $n) => $this->actingAs($user)->get('/dashboard')->assertInertia(fn ($page) => $page->component('dashboard')->has('bookings', $n));
+        $count = fn (User $user, int $n) => $this->actingAs($user)->get('/bookings')->assertInertia(fn ($page) => $page->component('bookings/index')->has('bookings.data', $n)->where('counts.all', $n));
         $count($mine->seeker, 1);
         $count($this->caregiverOf($mine), 1);
         $count(User::factory()->createOne(), 0);

@@ -2,12 +2,22 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\Reference;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 use Inertia\Middleware;
+use Inertia\OnceProp;
 
 class HandleInertiaRequests extends Middleware
 {
     protected $rootView = 'app';
+
+    /** @return array<string, OnceProp> */
+    public function shareOnce(Request $request): array
+    {
+        // Admin yang sedang mengatur kategori harus selalu melihat data terbaru.
+        return ['reference' => Inertia::once(Reference::all(...))->until(600)->fresh($request->is('admin/categories*'))];
+    }
 
     /** @return array<string, mixed> */
     public function share(Request $request): array

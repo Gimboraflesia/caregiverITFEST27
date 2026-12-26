@@ -35,7 +35,7 @@ class AccountTest extends TestCase
 
     public function test_a_family_can_register(): void
     {
-        $this->post('/register', $this->seeker())->assertRedirect('/dashboard');
+        $this->post('/register', $this->seeker())->assertRedirect('/assessment');
         $this->assertAuthenticated();
         $user = User::query()->sole();
         $this->assertSame([Role::Seeker, 'tebet'], [$user->role, $user->area_id]);
@@ -44,7 +44,7 @@ class AccountTest extends TestCase
 
     public function test_a_caregiver_registers_with_a_pending_profile(): void
     {
-        $this->post('/register', $this->caregiverInput())->assertRedirect('/dashboard');
+        $this->post('/register', $this->caregiverInput())->assertRedirect('/caregiver/application');
         $caregiver = User::query()->sole()->caregiver()->firstOrFail();
         $this->assertFalse($caregiver->isListed());
         $this->assertSame(['mon' => ['morning', 'evening']], $caregiver->availability);

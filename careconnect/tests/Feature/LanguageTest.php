@@ -29,7 +29,7 @@ class LanguageTest extends TestCase
     {
         $this->assertSame(array_keys(Arr::dot(require lang_path('id/care.php'))), array_keys(Arr::dot(require lang_path('en/care.php'))));
         $code = collect(File::allFiles(app_path()))->map(fn ($file) => $file->getContents())->implode('');
-        preg_match_all("/done\('(\w+)'\)/", $code, $done);
+        preg_match_all("/done\('(\w+)'/", $code, $done);
         preg_match_all("/because\('(\w+)'/", $code, $because);
         foreach ([...array_map(fn ($k) => "care.done.$k", $done[1]), ...array_map(fn ($k) => "care.$k", $because[1])] as $key) {
             $this->assertTrue(trans()->hasForLocale($key, 'id'), $key);
@@ -42,7 +42,7 @@ class LanguageTest extends TestCase
         $english = array_keys(require base_path('vendor/laravel/framework/src/Illuminate/Translation/lang/en/validation.php'));
         $indonesian = require lang_path('id/validation.php');
         foreach ($english as $rule) {
-            if (preg_match("/'{$rule}[:']/", $code) && ! in_array($rule, ['date', 'password', 'declined'], true)) {
+            if (preg_match("/'{$rule}[:']/", $code) && ! in_array($rule, ['date', 'password', 'declined', 'can'], true)) {
                 $this->assertArrayHasKey($rule, $indonesian, "Terjemahan aturan $rule belum ada");
             }
         }

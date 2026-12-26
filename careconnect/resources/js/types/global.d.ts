@@ -1,5 +1,5 @@
 import type { Language } from '@/i18n';
-import type { Role } from '@/lib/types';
+import type { Reference, Role } from '@/lib/types';
 
 declare module 'react' {
     interface InputHTMLAttributes<T> {
@@ -22,6 +22,8 @@ declare module '@inertiajs/core' {
                     role: Role;
                 } | null;
             };
+            /** Dikirim sekali lalu diingat. Pakai lewat useReference(). */
+            reference: Reference;
             /** Jenis dan parameter saja, kalimatnya disusun di tampilan. */
             notifications: {
                 id: string;

@@ -88,26 +88,26 @@ class DemoSeeder extends Seeder
         $maya = $caregivers['cg-05'];
         $weekdays = ['mon', 'tue', 'wed', 'thu', 'fri'];
 
-        $old = $this->booking($dewi, $maya, 'Pak Hartono', -75, [...$weekdays, 'sat'], 8, BookingStatus::Completed, 'First caregiver. Moved to another city.');
+        $old = $this->booking($dewi, $maya, 'Pak Hartono', -75, [...$weekdays, 'sat'], 8, BookingStatus::Completed, 'Pendamping pertama. Pindah ke kota lain.');
         $old->feedback()->create([
             'caregiver_id' => $maya->id, 'author_name' => $dewi->name, 'punctuality' => 5, 'communication' => 5, 'care' => 5, 'compatibility' => 5,
-            'accuracy' => 'close', 'comment' => 'Maya was wonderful with my father. The score predicted it well.',
+            'accuracy' => 'close', 'comment' => 'Maya baik sekali dengan ayah saya. Skornya memang pas.',
         ]);
 
-        $current = $this->booking($dewi, $ratna, 'Pak Hartono', -18, $weekdays, 12, BookingStatus::Active, 'Early-stage dementia, knee arthritis. Please keep the morning routine consistent.');
-        $goals = ['Keep a calm, predictable morning routine', 'Walk at least 10 minutes every day', 'Take medication on time without distress'];
+        $current = $this->booking($dewi, $ratna, 'Pak Hartono', -18, $weekdays, 12, BookingStatus::Active, 'Demensia tahap awal dan radang sendi lutut. Tolong jaga rutinitas pagi tetap sama.');
+        $goals = ['Rutinitas pagi yang tenang dan tetap', 'Jalan kaki minimal 10 menit tiap hari', 'Minum obat tepat waktu dengan nyaman'];
         $plan = $current->carePlan()->create([
             'version' => 2, 'recipient_name' => 'Pak Hartono', 'recipient_age' => 78, 'goals' => $goals,
             'updated_by' => $dewi->name, 'acknowledged_by' => $ratna->display_name, 'acknowledged_at' => now()->subDays(4),
         ]);
-        $plan->versions()->create(['version' => 1, 'goals' => array_slice($goals, 0, 2), 'note' => 'Plan created', 'author_name' => $dewi->name, 'created_at' => now()->subDays(17)]);
-        $plan->versions()->create(['version' => 2, 'goals' => $goals, 'note' => 'Added medication goal', 'author_name' => $dewi->name, 'created_at' => now()->subDays(5)]);
+        $plan->versions()->create(['version' => 1, 'goals' => array_slice($goals, 0, 2), 'note' => 'Rencana dibuat', 'author_name' => $dewi->name, 'created_at' => now()->subDays(17)]);
+        $plan->versions()->create(['version' => 2, 'goals' => $goals, 'note' => 'Menambah tujuan soal obat', 'author_name' => $dewi->name, 'created_at' => now()->subDays(5)]);
 
         $reports = [
-            [4, 'Looked at wedding album and talked about school days', 'Good morning overall. A little confused at 10:45, settled with music.'],
-            [3, 'Listened to keroncong while folding laundry', 'Quiet today. Ate less breakfast but drank well.', 'Slipped on a wet bathroom tile while turning. Held him, no injury. Mat moved to the doorway.'],
-            [4, 'Short walk in the garden, 12 minutes', 'Cheerful, asked about Dewi twice.'],
-            [5, 'Played dominoes for 20 minutes', 'Very sharp today, remembered the neighbour’s name.'],
+            [4, 'Melihat album pernikahan dan cerita masa sekolah', 'Pagi berjalan baik. Sempat bingung pukul 10.45, tenang lagi setelah mendengar musik.'],
+            [3, 'Mendengar keroncong sambil melipat baju', 'Hari ini lebih diam. Sarapan sedikit, tetapi minumnya cukup.', 'Terpeleset di lantai kamar mandi yang basah saat berbalik. Sempat saya pegang, tidak cedera. Keset dipindah ke depan pintu.'],
+            [4, 'Jalan santai di taman, 12 menit', 'Ceria, dua kali menanyakan Dewi.'],
+            [5, 'Main domino 20 menit', 'Ingatannya bagus hari ini, ingat nama tetangga.'],
         ];
         foreach ($reports as $i => $report) {
             $current->reports()->create([
@@ -117,16 +117,16 @@ class DemoSeeder extends Seeder
         }
 
         $current->handovers()->create([
-            'from_caregiver_id' => $maya->id, 'to_caregiver_id' => $ratna->id, 'created_by' => $dewi->id, 'reason' => 'Previous caregiver relocated',
-            'rhythm' => 'Wakes around 06:30. Breakfast at 08:00. Calmest in the morning, can become anxious after 11:00.',
-            'works' => 'Keroncong music, sweet tea, asking about his years as a teacher. Slow, one-step instructions.',
-            'avoid' => 'Rushing, correcting him in front of others, the TV on loud.',
-            'health' => 'Watch the bathroom floor: he slipped once. Knee pain is worse after rain. Penicillin allergy.',
-            'family' => 'Dewi prefers a short written note each day and a call for anything unusual.',
-            'open_items' => 'Still deciding on a grab rail in the bathroom.', 'acknowledged_at' => now()->subDays(17),
+            'from_caregiver_id' => $maya->id, 'to_caregiver_id' => $ratna->id, 'created_by' => $dewi->id, 'reason' => 'Pendamping sebelumnya pindah kota',
+            'rhythm' => 'Bangun sekitar 06.30. Sarapan 08.00. Paling tenang di pagi hari, bisa gelisah setelah 11.00.',
+            'works' => 'Musik keroncong, teh manis, dan cerita masa beliau mengajar. Beri petunjuk pelan, satu per satu.',
+            'avoid' => 'Terburu-buru, mengoreksi di depan orang lain, dan TV yang terlalu keras.',
+            'health' => 'Hati-hati lantai kamar mandi, pernah terpeleset. Lutut lebih sakit setelah hujan. Alergi penisilin.',
+            'family' => 'Dewi lebih suka catatan singkat tiap hari dan ditelepon bila ada yang tidak biasa.',
+            'open_items' => 'Masih menimbang pegangan di kamar mandi.', 'acknowledged_at' => now()->subDays(17),
         ]);
 
-        $this->booking($hendra, $ratna, 'Ibu Marta', 5, ['tue', 'thu'], 4, BookingStatus::Pending, 'Needs help with transfers and afternoon medication reminders.');
+        $this->booking($hendra, $ratna, 'Ibu Marta', 5, ['tue', 'thu'], 4, BookingStatus::Pending, 'Perlu bantuan berpindah dan pengingat obat siang.');
     }
 
     /** @param  list<string>  $days */

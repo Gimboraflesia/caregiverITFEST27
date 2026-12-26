@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Carbon;
 
 /**
  * Hanya diisi dari app/Actions, tidak pernah langsung dari request.
@@ -22,6 +23,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @property int $caregiver_id
  * @property string $seeker_name
  * @property string $recipient_name
+ * @property Carbon $start_date
  * @property BookingStatus $status
  * @property list<string> $days
  * @property-read string $code

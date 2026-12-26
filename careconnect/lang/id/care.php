@@ -29,6 +29,7 @@ return [
         'assessment_saved' => 'Asesmen disimpan.',
         'contact_saved' => 'Kontak keluarga disimpan.',
         'contact_deleted' => 'Kontak keluarga dihapus.',
+        'availability_saved' => 'Jadwal tersedia disimpan.',
         'profile_saved' => 'Profil disimpan.',
         'application_resubmitted' => 'Pendaftaran dikirim ulang.',
         'check_sent' => 'Verifikasi dikirim untuk ditinjau.',

@@ -1,4 +1,4 @@
-import type { BookingStatus, Role } from './types.ts';
+import type { BookingStatus, Role, Weekday } from './types.ts';
 
 /** Aturan yang sama ditegakkan di server oleh App\Enums\BookingStatus. Ini hanya untuk menampilkan tombol. */
 const TRANSITIONS: Record<
@@ -43,3 +43,19 @@ export const estimateCost = (b: {
 /** Tanggal di Jakarta (YYYY-MM-DD). Versi lama memakai UTC, jadi salah hari sebelum jam 07.00 WIB. */
 export const todayInJakarta = (now = new Date()) =>
     new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(now);
+
+const DAY_MS = 864e5;
+const WEEKDAY_OF: Weekday[] = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+
+/** Tanggal YYYY-MM-DD yang digeser sekian hari. */
+export const addDays = (date: string, days: number) =>
+    new Date(Date.parse(date) + days * DAY_MS).toISOString().slice(0, 10);
+
+/** Apakah pemesanan ini punya kunjungan pada tanggal tersebut. */
+export const visitsOn = (
+    b: { start_date: string; weeks: number; days: Weekday[] },
+    date: string,
+) =>
+    b.days.includes(WEEKDAY_OF[new Date(date).getUTCDay()]!) &&
+    date >= b.start_date &&
+    date < addDays(b.start_date, b.weeks * 7);

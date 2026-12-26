@@ -1,4 +1,9 @@
-import type { MatchCaregiver, MatchRequest, Weekday } from './types.ts';
+import type {
+    Assessment,
+    MatchCaregiver,
+    MatchRequest,
+    Weekday,
+} from './types.ts';
 
 /** Bobot berjumlah 100. Sama dengan js/matching.js di versi lama. */
 export const WEIGHTS = {
@@ -178,3 +183,24 @@ export function scoreMatch(cg: MatchCaregiver, request: MatchRequest): Match {
         gaps: factors.filter((f) => !f.ok),
     };
 }
+
+/** Asesmen yang tersimpan ditulis ulang ke bentuk yang dipakai penilaian. */
+export const toRequest = (a: Assessment): MatchRequest => ({
+    category: a.category_id,
+    needs: a.needs,
+    days: a.days,
+    shifts: a.shifts,
+    area: a.area_id ?? '',
+    budgetMax: a.budget_max,
+});
+
+export const rank = <T extends MatchCaregiver>(
+    caregivers: T[],
+    assessment: Assessment,
+) =>
+    caregivers
+        .map((caregiver) => ({
+            caregiver,
+            match: scoreMatch(caregiver, toRequest(assessment)),
+        }))
+        .sort((a, b) => b.match.total - a.match.total);

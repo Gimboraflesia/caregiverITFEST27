@@ -7,9 +7,16 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class CareContactController extends Controller
 {
+    public function index(Request $request): Response
+    {
+        return Inertia::render('contacts', ['contacts' => $request->user()->careContacts()->oldest('id')->get(['id', 'name', 'email'])]);
+    }
+
     public function store(Request $request): RedirectResponse
     {
         $request->merge(['email' => Str::lower($request->string('email')->toString())]);

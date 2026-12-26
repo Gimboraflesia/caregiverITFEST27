@@ -42,6 +42,16 @@ class CaregiverRules
             'routine.*' => ['string', 'max:200'],
             'boundaries' => ['sometimes', 'array', 'max:12'],
             'boundaries.*' => ['string', 'max:200'],
+            // Sertifikat: [nama, penerbit, tahun]. Referensi: [siapa, kata mereka].
+            'certs' => ['sometimes', 'array', 'max:12'],
+            'certs.*' => ['array', 'size:3'],
+            'certs.*.0' => ['required', 'string', 'max:120'],
+            'certs.*.1' => ['required', 'string', 'max:120'],
+            'certs.*.2' => ['required', 'integer', 'between:1960,'.Jakarta::today()->year],
+            'refs' => ['sometimes', 'array', 'max:12'],
+            'refs.*' => ['array', 'size:2'],
+            'refs.*.0' => ['required', 'string', 'max:120'],
+            'refs.*.1' => ['required', 'string', 'max:500'],
         ];
     }
 }

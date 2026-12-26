@@ -35,6 +35,7 @@ return [
     'required_with' => ':Attribute wajib diisi.',
     'required_without' => ':Attribute wajib diisi.',
     'required_without_all' => 'Isi minimal satu catatan serah terima.',
+    'size' => ['array' => ':Attribute harus berisi :size bagian.'],
     'string' => ':Attribute harus berupa teks.',
     'unique' => ':Attribute sudah terdaftar.',
     'uploaded' => ':Attribute gagal diunggah.',
@@ -53,5 +54,6 @@ return [
         'accuracy' => 'ketepatan skor', 'comment' => 'komentar', 'category' => 'kategori', 'severity' => 'tingkat masalah', 'resolution' => 'penyelesaian', 'approve' => 'keputusan',
         'suspended' => 'status akun', 'hidden' => 'status ulasan', 'language' => 'bahasa', 'item' => 'daftar periksa', 'done' => 'status', 'name_id' => 'nama Indonesia', 'name_en' => 'nama Inggris',
         'blurb_id' => 'keterangan Indonesia', 'blurb_en' => 'keterangan Inggris', 'icon' => 'ikon', 'active' => 'status kategori', 'id' => 'kode', 'style' => 'gaya mendampingi', 'routine' => 'rutinitas', 'boundaries' => 'batasan',
+        'certs' => 'sertifikat', 'certs.*.0' => 'nama sertifikat', 'certs.*.1' => 'penerbit sertifikat', 'certs.*.2' => 'tahun sertifikat', 'refs' => 'referensi', 'refs.*.0' => 'pemberi referensi', 'refs.*.1' => 'isi referensi',
     ],
 ];

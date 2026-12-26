@@ -29,6 +29,7 @@ return [
         'assessment_saved' => 'Assessment saved.',
         'contact_saved' => 'Care contact saved.',
         'contact_deleted' => 'Care contact removed.',
+        'availability_saved' => 'Availability saved.',
         'profile_saved' => 'Profile saved.',
         'application_resubmitted' => 'Application sent again.',
         'check_sent' => 'Verification submitted for review.',

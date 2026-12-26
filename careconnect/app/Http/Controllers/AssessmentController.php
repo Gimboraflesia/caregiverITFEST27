@@ -8,9 +8,16 @@ use App\Support\Jakarta;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class AssessmentController extends Controller
 {
+    public function edit(Request $request): Response
+    {
+        return Inertia::render('assessment', ['assessment' => $request->user()->assessment]);
+    }
+
     public function update(Request $request): RedirectResponse
     {
         $data = $request->validate([
@@ -36,6 +43,6 @@ class AssessmentController extends Controller
             ...$data, 'days' => Weekday::sort($data['days']), 'recovery_other' => $data['recovery_other'] ?? '', 'notes' => $data['notes'] ?? '',
         ]);
 
-        return $this->done('assessment_saved');
+        return $this->done('assessment_saved', route('matches'));
     }
 }

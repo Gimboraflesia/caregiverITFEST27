@@ -21,15 +21,16 @@ Di Windows bisa juga klik dua kali `jalankan.cmd`. File itu menyalakan web, dan 
 
 ## Struktur
 
-| Folder                       | Isi                                                                    |
-| ---------------------------- | ---------------------------------------------------------------------- |
-| `app/Actions`                | Langkah bisnis: booking, pembayaran demo, rencana, laporan, verifikasi |
-| `app/Policies`               | Siapa boleh melihat dan mengubah apa                                   |
-| `app/Enums`                  | Peran, status, dan perpindahan status booking                          |
-| `app/Http/Controllers`       | Validasi input, lalu memanggil Actions                                 |
-| `database/data`              | Data acuan dan pendamping fiktif dari prototipe lama                   |
-| `resources/js/lib`           | Skor kecocokan dan aturan tampilan                                     |
-| `resources/js/i18n`, `lang/` | Teks Indonesia dan Inggris (antarmuka, pesan server)                   |
+| Folder                         | Isi                                                                    |
+| ------------------------------ | ---------------------------------------------------------------------- |
+| `app/Actions`                  | Langkah bisnis: booking, pembayaran demo, rencana, laporan, verifikasi |
+| `app/Policies`                 | Siapa boleh melihat dan mengubah apa                                   |
+| `app/Enums`                    | Peran, status, dan perpindahan status booking                          |
+| `app/Http/Controllers`         | Validasi input, lalu memanggil Actions                                 |
+| `database/data`                | Data acuan dan pendamping fiktif dari prototipe lama                   |
+| `resources/js/lib`             | Skor kecocokan dan aturan tampilan                                     |
+| `resources/js/components/care` | Komponen halaman dalam: panel, formulir, dialog, kartu pendamping      |
+| `resources/js/i18n`, `lang/`   | Teks Indonesia dan Inggris (antarmuka, pesan server)                   |
 
 ## Pemeriksaan
 

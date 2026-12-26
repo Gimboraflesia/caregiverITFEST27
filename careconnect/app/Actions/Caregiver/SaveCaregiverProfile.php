@@ -12,7 +12,7 @@ class SaveCaregiverProfile
     /** @param  array<string, mixed>  $data  sudah divalidasi */
     public function __invoke(User $user, array $data): Caregiver
     {
-        $fields = Arr::only($data, ['photo_url', 'headline', 'bio', 'rate', 'years_exp', 'languages', 'availability', 'style', 'communication', 'routine', 'boundaries']);
+        $fields = Arr::only($data, ['photo_url', 'headline', 'bio', 'rate', 'years_exp', 'languages', 'availability', 'style', 'communication', 'routine', 'boundaries', 'certs', 'refs']);
 
         foreach (['photo_url', 'style', 'communication'] as $optional) {
             if (array_key_exists($optional, $fields)) {

@@ -1,4 +1,4 @@
-import { Form, Head } from '@inertiajs/react';
+import { Form, Head, usePage } from '@inertiajs/react';
 import { Field } from '@/components/field';
 import PasswordInput from '@/components/password-input';
 import TextLink from '@/components/text-link';
@@ -12,6 +12,8 @@ import { store } from '@/routes/login';
 
 export default function Login() {
     const { t } = useI18n();
+    // Kartu akun demo di beranda mengirim emailnya lewat alamat.
+    const email = new URLSearchParams(usePage().url.split('?')[1]).get('email');
 
     return (
         <>
@@ -28,6 +30,7 @@ export default function Login() {
                             type="email"
                             label={t('field.email')}
                             error={errors.email}
+                            defaultValue={email ?? ''}
                             autoComplete="email"
                             required
                         />
