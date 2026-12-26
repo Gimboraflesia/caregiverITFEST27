@@ -55,7 +55,7 @@
       ${landing ? `<nav class="topnav" aria-label="Sections"><a href="#/" data-action="scrollTo" data-target="how">How it works</a><a href="#/" data-action="scrollTo" data-target="features">Features</a><a href="#/" data-action="scrollTo" data-target="trust">Trust</a><a href="#/" data-action="scrollTo" data-target="demo">Try the demo</a></nav>` : ''}
       <span class="spacer"></span>
       ${landing ? (signedIn ? `<a class="btn secondary sm hide-sm" href="#/dashboard">Open app</a><a class="btn primary sm header-cta" href="#/assessment" aria-label="${CC.t('Find care')}" data-action="startSeeker"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span>${CC.t('Find care')}</span></a>` : `<a class="btn secondary sm header-login" href="#/auth?mode=login">${CC.language() === 'id' ? 'Masuk' : 'Sign in'}</a><a class="btn primary sm header-cta" href="#/auth?mode=signup" aria-label="${CC.language() === 'id' ? 'Daftar akun' : 'Create an account'}"><i class="fa-solid fa-user-plus" aria-hidden="true"></i><span>${CC.language() === 'id' ? 'Daftar' : 'Sign up'}</span></a>`) : ''}
-      <button type="button" class="language-toggle" data-action="toggleLanguage" aria-label="Switch language">${CC.language() === 'id' ? 'EN' : 'ID'}<span>${CC.language() === 'id' ? 'English' : 'Bahasa'}</span></button>
+      <button type="button" class="language-toggle" data-action="toggleLanguage" aria-label="Switch language">${CC.language() === 'id' ? 'ID' : 'EN'}<span>${CC.language() === 'id' ? 'Bahasa Indonesia' : 'English'}</span></button>
       ${signedIn && !authPage ? `<div class="account-menu" style="position:relative">
         <button type="button" class="btn secondary sm" data-action="menu" aria-haspopup="true" aria-expanded="false" aria-label="Demo role menu" style="padding:4px 10px 4px 5px">${CC.avatar(me.name, me.tone, 'sm')}<span class="hide-sm" style="text-align:left;line-height:1.1"><span class="xs muted" style="display:block;font-weight:600">${CC.ROLE[S.role]}</span>${esc(S.role === 'admin' ? 'Admin' : me.name.split(' ')[0])}</span>${alerts ? `<span class="notification-count">${alerts}</span>` : ''}${I('chevron-down', 'sm')}</button>
         <div class="popover hide" id="menu" role="menu">
@@ -136,7 +136,8 @@
     CC.translate(document.body);
     const lang = CC.language();
     const toggle = document.querySelector('[data-action="toggleLanguage"]');
-    if (toggle) { toggle.innerHTML = `${lang === 'id' ? 'EN' : 'ID'}<span>${lang === 'id' ? 'English' : 'Bahasa'}</span>`; toggle.setAttribute('aria-label', CC.t(lang === 'id' ? 'Switch to English' : 'Switch to Indonesian')); }
+    if (toggle) { toggle.innerHTML = `${lang === 'id' ? 'ID' : 'EN'}<span>${lang === 'id' ? 'Bahasa Indonesia' : 'English'}</span>`; toggle.setAttribute('aria-label', CC.t(lang === 'id' ? 'Switch to English' : 'Switch to Indonesian')); }
+    CC.enhanceSelects(document.getElementById('app'));
     if (lastPath !== path) { window.scrollTo(0, 0); lastPath = path; if (CC._focusMain) document.getElementById('main').focus({ preventScroll: true }); }
     CC._focusMain = true;
   };
@@ -153,6 +154,8 @@
   });
   document.addEventListener('submit', (e) => {
     const f = e.target.closest('form[data-form]'); if (!f) return; e.preventDefault();
+    const missingSelect = [...f.querySelectorAll('select[data-custom-required]')].find((select) => !select.value);
+    if (missingSelect) { const wrap = missingSelect.closest('.select-wrap'), trigger = wrap?.querySelector('.select-trigger'); wrap?.classList.add('has-error'); trigger?.setAttribute('aria-invalid', 'true'); let note = wrap?.querySelector('.select-error'); if (!note) { note = document.createElement('span'); note.className = 'select-error'; note.id = trigger.id + '-error'; note.textContent = CC.t('Choose an option before continuing.'); wrap.appendChild(note); trigger.setAttribute('aria-describedby', note.id); } trigger?.focus(); return; }
     const fn = CC.forms[f.dataset.form]; fn && fn(f, CC.formData(f), e);
   });
   document.addEventListener('change', (e) => { const el = e.target.closest('[data-change]'); if (el && CC.changes[el.dataset.change]) CC.changes[el.dataset.change](el, e); });

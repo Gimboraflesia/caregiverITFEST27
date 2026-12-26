@@ -119,6 +119,9 @@ vendor/                    Bundled chart library, icon subset, fonts
 - Expanded Indonesian strings for assessment, booking, caregiver profile, care plan and daily-report forms so labels and placeholders follow the selected language.
 - Added a demo payment record for accepted bookings. The family can choose a simulated method; the booking records paid/unpaid status without collecting payment details or charging money.
 - Reworked booking chat into left/right message bubbles with distinct sender and recipient colors, and stores each message’s role for consistent alignment when the other demo role opens the thread.
+- Replaced browser-native select popups across the app with styled custom dropdowns that retain the original form values and change handlers. Long lists include search; selection, outside click, upward placement, keyboard navigation, touch targets and required-field feedback are supported.
+- Changed the language control to display the active locale (`ID` or `EN`) and added Indonesian translations for additional assessment and profile form labels and placeholders.
+- Expanded the booking payment area with an itemized estimate, booking/schedule summary, payment states, demo receipt reference and timestamps. Demo bank transfer and e-wallet choices record a demo payment; cash is marked due until the caregiver confirms receipt.
 
 ## 10. Next steps
 
