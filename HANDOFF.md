@@ -74,7 +74,7 @@ vendor/                    Bundled chart library, icon subset, fonts
 ## 7. Database and configuration
 
 - There is no server database, backend service, or API integration in the inspected code.
-- Demo application state uses the `careconnect.v1` localStorage key. The selected language is stored separately under `cc-language`.
+- Demo application state and the simulated signed-in role use the `careconnect.v1` localStorage key; password fields are not stored. The selected language is stored separately under `cc-language`.
 - No secrets or environment-variable files are required by this frontend. Do not put credentials in client-side files.
 - Caregiver images use remote Unsplash URLs in `js/data.js`. Font Awesome CSS is also remote, so those assets require network access. Images are illustrative and are not verified photos of the fictional profiles.
 - Repository: `Gimboraflesia/caregiverITFEST27`. Previously published GitHub Pages URL: `https://gimboraflesia.github.io/caregiverITFEST27/`.
@@ -111,6 +111,8 @@ vendor/                    Bundled chart library, icon subset, fonts
 - Removed the touch tap highlight from bottom navigation while preserving a visible terracotta focus indicator for keyboard users.
 - Reworked the landing hero with descriptive in-home care and caregiver service terms in both languages, added matching page title and search/social descriptions, and widened the heading measure to keep it balanced on small screens.
 - Added public landing-page sign-in/sign-up actions, a shared local demo account flow with family and caregiver role selection at both sign-up and sign-in, protected app routes, and a sign-out action. The flow stores no passwords and does not verify credentials.
+- Split family account setup into account and contact stages, and caregiver setup into account, profile, care-service, and review stages. The role can be selected at sign-in or sign-up using the same email flow.
+- Refined all native select controls with consistent spacing, a clear custom caret, focus/hover states, and touch-sized styling across forms, filters, and role selectors.
 
 ## 10. Next steps
 
