@@ -17,6 +17,8 @@ composer dev
 
 Akun demo: `keluarga@careconnect.test`, `pendamping@careconnect.test`, `admin@careconnect.test`. Kata sandinya isi `DEMO_PASSWORD`.
 
+Di Windows bisa juga klik dua kali `jalankan.cmd`. File itu menyalakan web, dan kalau `.env` masih memakai sqlite menawarkan pindah ke Supabase (`php artisan supabase:connect`).
+
 ## Struktur
 
 | Folder                       | Isi                                                                    |
