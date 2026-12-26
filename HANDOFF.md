@@ -2,6 +2,8 @@
 
 **Snapshot:** 25 Dec 2026. This file describes the current working tree and its latest prototype behavior. The project is a frontend prototype; its demo behaviors are not production services.
 
+> **Rebuild in progress (26 Dec 2026).** The prototype is being rebuilt with React + Supabase, still on GitHub Pages. The flow map, draft schema and text inventory are in `docs/rombak/`; the new app is in `web/` (pages are placeholders). Everything below describes the current live version, which is unchanged.
+
 ## 1. Project description
 
 CareConnect is a bilingual static web prototype for a social care and well-being service. A care seeker can describe care needs, find and compare fictional caregivers, submit a simulated booking, and explore continuity tools. Caregiver and administrator demo roles are available through a role switcher.
