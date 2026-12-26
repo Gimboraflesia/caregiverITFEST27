@@ -26,14 +26,14 @@ export function Moments() {
             data-inview={inView}
             className="relative mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-14 lg:px-8 lg:py-24"
         >
-            <figure className="relative animate-rise overflow-hidden rounded-3xl">
+            <figure className="relative animate-rise overflow-hidden rounded-[2rem] shadow-lift">
                 <img
                     src="/images/home/walking.jpg"
                     alt={t('home.moments.movePhoto')}
                     loading="lazy"
                     className="aspect-[4/5] w-full object-cover object-[65%_50%] sm:aspect-[4/3] lg:aspect-[4/4.4]"
                 />
-                <figcaption className="absolute inset-x-4 bottom-4 rounded-2xl bg-card/95 px-5 py-4">
+                <figcaption className="absolute inset-x-4 bottom-4 rounded-2xl bg-card/95 px-5 py-4 shadow-float">
                     <b className="text-lg font-extrabold">
                         {t('home.moments.move')}
                     </b>
@@ -56,7 +56,7 @@ export function Moments() {
                                 src={moment.src}
                                 alt=""
                                 loading="lazy"
-                                className="aspect-[4/3] w-full rounded-2xl object-cover"
+                                className="aspect-[4/3] w-full rounded-3xl object-cover shadow-card"
                             />
                             <figcaption className="mt-3">
                                 <b className="text-lg font-extrabold">

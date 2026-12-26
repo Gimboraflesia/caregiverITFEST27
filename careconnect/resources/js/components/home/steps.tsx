@@ -61,10 +61,10 @@ export function Steps() {
                         }
                     >
                         <span
-                            className={`relative grid size-20 shrink-0 place-items-center rounded-full ring-8 ring-background ${tone}`}
+                            className={`relative grid size-20 shrink-0 place-items-center rounded-full shadow-tile ring-8 ring-background ${tone}`}
                         >
                             <Icon className="size-8" aria-hidden />
-                            <span className="absolute -top-1 -right-1 grid size-8 place-items-center rounded-full bg-primary font-extrabold text-white">
+                            <span className="absolute -top-1 -right-1 grid size-8 place-items-center rounded-full bg-brand font-extrabold text-white shadow-brand">
                                 {index + 1}
                             </span>
                         </span>

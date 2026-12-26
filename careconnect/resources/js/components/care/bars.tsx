@@ -19,7 +19,7 @@ export function Bars({ rows }: { rows: { label: string; value: number }[] }) {
                         className="h-2.5 overflow-hidden rounded-full bg-muted"
                     >
                         <span
-                            className="block h-full rounded-full bg-primary"
+                            className="block h-full animate-grow-x rounded-full bg-primary"
                             style={{ width: `${(r.value / top) * 100}%` }}
                         />
                     </span>

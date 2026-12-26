@@ -220,6 +220,12 @@ export const pagesEn = {
     'assess.weekly': 'About {cost} per week at this rate.',
     'assess.notes': 'Notes for the caregiver',
     'assess.notesHint': 'Habits, allergies, or things to be careful about.',
+    'assess.bloomTitle': 'Start with what they need',
+    'assess.bloom':
+        'Each answer grows one petal. Later, the same petals show how well each caregiver fits.',
+    'matches.top': 'Best match for {name}',
+    'matches.rest': 'Other options',
+    'schedule.strip': 'Visits in the next 14 days',
     'assess.submit': 'Save and see matches',
     'book.short': 'Book',
     'book.title': 'Book {name}',

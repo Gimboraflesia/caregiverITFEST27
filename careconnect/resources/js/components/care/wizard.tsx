@@ -29,6 +29,7 @@ export function Wizard({
     submitLabel,
     processing,
     plain = false,
+    aside,
     setErrors,
     onSubmit,
 }: {
@@ -37,11 +38,14 @@ export function Wizard({
     processing: boolean;
     /** Tanpa kartu, untuk halaman yang sudah berada di dalam kartu. */
     plain?: boolean;
+    /** Panel pendamping yang ikut berubah menurut langkah. */
+    aside?: (index: number) => ReactNode;
     setErrors: (errors: Record<string, string>) => void;
     onSubmit: (onError: (errors: Record<string, string>) => void) => void;
 }) {
     const { t } = useI18n();
     const [index, setIndex] = useState(0);
+    const [back, setBack] = useState(false);
     const heading = useRef<HTMLHeadingElement>(null);
     const form = useRef<HTMLFormElement>(null);
     const moved = useRef(false);
@@ -54,6 +58,7 @@ export function Wizard({
 
     const go = (to: number) => {
         moved.current = true;
+        setBack(to < index);
         setIndex(to);
     };
 
@@ -79,7 +84,7 @@ export function Wizard({
         });
     };
 
-    return (
+    const body = (
         <form
             ref={form}
             noValidate
@@ -106,13 +111,13 @@ export function Wizard({
                             type="button"
                             disabled={i >= index}
                             onClick={() => go(i)}
-                            className="grid min-h-11 w-full content-center gap-2 rounded-md text-left text-sm focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none"
+                            className="grid min-h-11 w-full content-start gap-2 rounded-md pt-2 text-left text-sm focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none"
                         >
                             <span
                                 className={
                                     i <= index
-                                        ? 'h-1.5 rounded-full bg-primary transition-colors duration-300'
-                                        : 'h-1.5 rounded-full bg-border transition-colors duration-300'
+                                        ? 'h-2 animate-grow-x origin-left rounded-full bg-primary'
+                                        : 'h-2 rounded-full bg-border'
                                 }
                             />
                             <span
@@ -137,18 +142,19 @@ export function Wizard({
             <Panel
                 key={index}
                 className={cn(
-                    'animate-in duration-200 fade-in-0 slide-in-from-right-2 motion-reduce:animate-none',
+                    'animate-in rounded-3xl duration-400 ease-out fade-in-0 md:p-8',
+                    back ? 'slide-in-from-left-10' : 'slide-in-from-right-10',
                     plain && 'p-0 shadow-none md:p-0',
                 )}
             >
                 <h2
                     ref={heading}
                     tabIndex={-1}
-                    className="mb-5 text-xl font-bold outline-none"
+                    className="mb-6 text-2xl font-extrabold tracking-tight outline-none"
                 >
                     {step.title}
                 </h2>
-                <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
+                <div className="grid grid-cols-[minmax(0,1fr)] gap-8">
                     {step.content}
                 </div>
             </Panel>
@@ -168,6 +174,15 @@ export function Wizard({
                 </Button>
             </div>
         </form>
+    );
+
+    return aside ? (
+        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+            <div className="lg:order-2 lg:mt-14">{aside(index)}</div>
+            {body}
+        </div>
+    ) : (
+        body
     );
 }
 

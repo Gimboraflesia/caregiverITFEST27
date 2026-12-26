@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { ActionDialog } from '@/components/care/action-dialog';
 import { Choices } from '@/components/care/form';
+import { Journey } from '@/components/care/journey';
 import { StatusBadge, statusIcon } from '@/components/care/status';
 import { Badge, Facts, Notice, Page, Panel } from '@/components/care/ui';
 import { Button } from '@/components/ui/button';
@@ -34,79 +35,82 @@ function Payment({ booking: b }: { booking: BookingDetail }) {
               : 'neutral';
 
     return (
-        <Panel
-            title={t('pay.title')}
-            aside={<Badge tone={tone}>{t(`pay.status.${p.status}`)}</Badge>}
-        >
-            <p className="text-sm text-muted-foreground">
-                {t('pay.rateRow', {
-                    rate: money(b.rate),
-                    hours: b.hours,
-                    visits: b.days.length * b.weeks,
-                })}
-            </p>
-            <p className="mt-1 mb-4 text-2xl font-extrabold tabular-nums">
-                {money(b.est_cost)}
-            </p>
-            {p.status !== 'unpaid' && p.method && (
-                <Facts
-                    rows={[
-                        [t('pay.method'), t(`pay.method.${p.method}`)],
-                        [t('pay.reference'), p.reference],
-                        [t('pay.paidAt'), p.paid_at && dateTime(p.paid_at)],
-                    ]}
-                />
-            )}
-            {p.status === 'unpaid' && can.pay && (
-                <form
-                    className="grid gap-4"
-                    onSubmit={(e) => {
-                        e.preventDefault();
-                        form.submit(pay(b.id), { preserveScroll: true });
-                    }}
-                >
-                    <Choices
-                        name="method"
-                        label={t('pay.method')}
-                        multiple={false}
-                        options={METHODS.map((m) => ({
-                            value: m,
-                            label: t(`pay.method.${m}`),
-                        }))}
-                        value={[form.data.method]}
-                        onChange={([method = 'transfer']) =>
-                            form.setData('method', method)
-                        }
-                        error={form.errors.method}
+        <div className="drop-shadow-[0_12px_18px_rgb(6_95_91/0.16)]">
+            <Panel
+                title={t('pay.title')}
+                aside={<Badge tone={tone}>{t(`pay.status.${p.status}`)}</Badge>}
+                className="rounded-b-none pb-8 shadow-none receipt-edge md:pb-9"
+            >
+                <p className="text-sm text-muted-foreground">
+                    {t('pay.rateRow', {
+                        rate: money(b.rate),
+                        hours: b.hours,
+                        visits: b.days.length * b.weeks,
+                    })}
+                </p>
+                <p className="mt-1 mb-5 border-b-2 border-dashed pb-5 text-3xl font-extrabold tracking-tight tabular-nums">
+                    {money(b.est_cost)}
+                </p>
+                {p.status !== 'unpaid' && p.method && (
+                    <Facts
+                        rows={[
+                            [t('pay.method'), t(`pay.method.${p.method}`)],
+                            [t('pay.reference'), p.reference],
+                            [t('pay.paidAt'), p.paid_at && dateTime(p.paid_at)],
+                        ]}
                     />
-                    <Button
-                        type="submit"
-                        disabled={form.processing}
-                        className="justify-self-start"
+                )}
+                {p.status === 'unpaid' && can.pay && (
+                    <form
+                        className="grid gap-4"
+                        onSubmit={(e) => {
+                            e.preventDefault();
+                            form.submit(pay(b.id), { preserveScroll: true });
+                        }}
                     >
-                        {form.processing && <Spinner />}
-                        {t('pay.submit')}
-                    </Button>
-                </form>
-            )}
-            {b.status === 'pending' && (
-                <p className="text-sm">{t('pay.locked')}</p>
-            )}
-            {p.status === 'cash_due' && can.confirmCash && (
-                <div className="mt-4">
-                    <ActionDialog
-                        label={t('pay.confirmCash')}
-                        title={t('pay.confirmCash')}
-                        text={money(b.est_cost)}
-                        action={cash(b.id)}
-                        variant="default"
-                    />
-                </div>
-            )}
-            <p className="mt-4 text-sm text-muted-foreground">
-                {t('pay.simulated')}
-            </p>
-        </Panel>
+                        <Choices
+                            name="method"
+                            label={t('pay.method')}
+                            multiple={false}
+                            options={METHODS.map((m) => ({
+                                value: m,
+                                label: t(`pay.method.${m}`),
+                            }))}
+                            value={[form.data.method]}
+                            onChange={([method = 'transfer']) =>
+                                form.setData('method', method)
+                            }
+                            error={form.errors.method}
+                        />
+                        <Button
+                            type="submit"
+                            disabled={form.processing}
+                            className="justify-self-start"
+                        >
+                            {form.processing && <Spinner />}
+                            {t('pay.submit')}
+                        </Button>
+                    </form>
+                )}
+                {b.status === 'pending' && (
+                    <p className="text-sm">{t('pay.locked')}</p>
+                )}
+                {p.status === 'cash_due' && can.confirmCash && (
+                    <div className="mt-4">
+                        <ActionDialog
+                            label={t('pay.confirmCash')}
+                            title={t('pay.confirmCash')}
+                            text={money(b.est_cost)}
+                            action={cash(b.id)}
+                            variant="default"
+                        />
+                    </div>
+                )}
+                <p className="mt-4 text-sm text-muted-foreground">
+                    {t('pay.simulated')}
+                </p>
+            </Panel>
+        </div>
     );
 }
 
@@ -144,6 +148,7 @@ export default function BookingPage({
                     {!b.caregiver.has_account && ` ${t('booking.noAccount')}`}
                 </Notice>
             )}
+            <Journey status={b.status} events={b.events} />
             <div className="flex flex-wrap gap-2">
                 {b.can.message && (
                     <Button asChild>

@@ -12,7 +12,7 @@ export function BookingRow({ booking: b }: { booking: Booking }) {
     const other = isFamily ? b.caregiver.display_name : b.seeker_name;
 
     return (
-        <article className="relative flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl bg-card p-4 shadow-card">
+        <article className="relative flex card-lift flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl bg-card p-4 shadow-card">
             <Photo
                 name={other}
                 src={isFamily ? b.caregiver.photo_url : undefined}

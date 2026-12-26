@@ -38,6 +38,7 @@ export default function CaregiverDashboard({
 
     return (
         <Page
+            banner
             title={t('dashboard.hello', {
                 name: c.display_name.split(' ')[0]!,
             })}

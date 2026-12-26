@@ -1,7 +1,8 @@
 import { Link, router } from '@inertiajs/react';
 import { GitCompare, X } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
-import { ScoreReasons, ScoreRing } from '@/components/care/score';
+import { ScoreBloom, ScoreReasons } from '@/components/care/score';
+import { CaregiverPortrait } from '@/components/care/caregiver-card';
 import { VerifyBadge } from '@/components/care/status';
 import { Badge, Empty, Page, Photo, Stars } from '@/components/care/ui';
 import { Button } from '@/components/ui/button';
@@ -10,6 +11,7 @@ import { useReference } from '@/hooks/use-reference';
 import { useI18n } from '@/i18n';
 import { scoreMatch, toRequest } from '@/lib/matching';
 import type { Assessment, Passport } from '@/lib/types';
+import { cn } from '@/lib/utils';
 import { compare } from '@/routes';
 import { create } from '@/routes/bookings';
 import { index, show } from '@/routes/caregivers';
@@ -20,6 +22,8 @@ type Row = {
     cell: (c: Passport) => ReactNode;
     /** Angka yang dibandingkan. Terbesar menang; pakai minus kalau terkecil yang terbaik. */
     value?: (c: Passport) => number;
+    /** Panjang batang, dibandingkan dengan yang terbesar. */
+    bar?: (c: Passport) => number;
 };
 
 export default function Compare({ caregivers, assessment }: Props) {
@@ -59,7 +63,7 @@ export default function Compare({ caregivers, assessment }: Props) {
                   {
                       label: t('compare.score'),
                       cell: (c: Passport) => (
-                          <ScoreRing match={matchOf(c)!} className="size-16" />
+                          <ScoreBloom match={matchOf(c)!} className="size-28" />
                       ),
                       value: (c: Passport) => matchOf(c)!.total,
                   },
@@ -69,6 +73,7 @@ export default function Compare({ caregivers, assessment }: Props) {
             label: t('compare.rate'),
             cell: (c) => money(c.rate),
             value: (c) => -c.rate,
+            bar: (c) => c.rate,
         },
         ...(assessment
             ? [
@@ -92,6 +97,7 @@ export default function Compare({ caregivers, assessment }: Props) {
             label: t('compare.exp'),
             cell: (c) => t('unit.years', { count: c.years_exp }),
             value: (c) => c.years_exp,
+            bar: (c) => c.years_exp,
         },
         {
             label: t('compare.checks'),
@@ -128,8 +134,24 @@ export default function Compare({ caregivers, assessment }: Props) {
         return value(c) === top && values.filter((v) => v === top).length === 1;
     };
     const body = (row: Row, c: Passport) => (
-        <div className="grid justify-items-start gap-1.5">
+        <div className="grid justify-items-start gap-2">
             {row.cell(c)}
+            {row.bar && (
+                <span
+                    aria-hidden
+                    className="h-2 w-full max-w-40 overflow-hidden rounded-full bg-muted"
+                >
+                    <span
+                        className={cn(
+                            'block h-full animate-grow-x rounded-full',
+                            isBest(row, c) ? 'bg-primary' : 'bg-sky',
+                        )}
+                        style={{
+                            width: `${(row.bar(c) / Math.max(1, ...caregivers.map(row.bar))) * 100}%`,
+                        }}
+                    />
+                </span>
+            )}
             {isBest(row, c) && <Badge tone="good">{t('compare.best')}</Badge>}
         </div>
     );
@@ -151,11 +173,7 @@ export default function Compare({ caregivers, assessment }: Props) {
     const head = (c: Passport) => (
         <div className="grid justify-items-start gap-3">
             <div className="flex w-full items-start justify-between gap-2">
-                <Photo
-                    name={c.display_name}
-                    src={c.photo_url}
-                    className="size-16 text-lg"
-                />
+                <CaregiverPortrait caregiver={c} className="h-28 w-22" />
                 <button
                     type="button"
                     onClick={() => remove(c)}
@@ -188,7 +206,7 @@ export default function Compare({ caregivers, assessment }: Props) {
                 </Button>
             }
         >
-            <div className="hidden overflow-hidden rounded-2xl bg-card shadow-card md:block">
+            <div className="hidden overflow-hidden rounded-4xl bg-card shadow-card md:block">
                 <table className="w-full table-fixed text-left align-top">
                     <thead>
                         <tr>
@@ -216,7 +234,10 @@ export default function Compare({ caregivers, assessment }: Props) {
                                 {caregivers.map((c) => (
                                     <td
                                         key={c.id}
-                                        className="border-l p-4 align-top text-sm"
+                                        className={cn(
+                                            'border-l p-4 align-top text-sm',
+                                            isBest(row, c) && 'bg-leaf-soft/50',
+                                        )}
                                     >
                                         {body(row, c)}
                                     </td>
@@ -238,7 +259,7 @@ export default function Compare({ caregivers, assessment }: Props) {
                             type="button"
                             aria-pressed={c === current}
                             onClick={() => setShown(i)}
-                            className="grid min-w-0 flex-1 justify-items-center gap-1.5 rounded-2xl bg-card p-3 text-sm font-semibold shadow-card focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none aria-pressed:border-primary aria-pressed:bg-primary/10"
+                            className="grid min-w-0 flex-1 justify-items-center gap-1.5 rounded-2xl bg-card p-3 text-sm font-semibold shadow-card transition-[scale,box-shadow] duration-300 ease-spring focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none aria-pressed:scale-105 aria-pressed:shadow-lift aria-pressed:ring-2 aria-pressed:ring-primary"
                         >
                             <Photo name={c.display_name} src={c.photo_url} />
                             <span className="[overflow-wrap:anywhere]">
@@ -247,7 +268,10 @@ export default function Compare({ caregivers, assessment }: Props) {
                         </button>
                     ))}
                 </div>
-                <div className="rounded-2xl bg-card shadow-card">
+                <div
+                    key={current.id}
+                    className="animate-in rounded-3xl bg-card shadow-card duration-300 fade-in-0 slide-in-from-right-6"
+                >
                     <div className="p-4">{head(current)}</div>
                     <dl>
                         {rows.map((row) => (

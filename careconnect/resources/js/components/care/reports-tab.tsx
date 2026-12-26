@@ -2,18 +2,14 @@ import { useForm } from '@inertiajs/react';
 import { NotebookPen } from 'lucide-react';
 import { useState } from 'react';
 import type { CareProps } from '@/components/care/care-types';
-import {
-    AreaField,
-    Choices,
-    SelectField,
-    TextField,
-} from '@/components/care/form';
+import { AreaField, SelectField, TextField } from '@/components/care/form';
 import { MoodChart } from '@/components/care/mood-chart';
+import { MoodInput } from '@/components/care/mood-face';
 import { ReportItem } from '@/components/care/report-item';
 import { Empty, Notice, Panel } from '@/components/care/ui';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
-import { useI18n, type TextKey } from '@/i18n';
+import { useI18n } from '@/i18n';
 import { todayInJakarta } from '@/lib/booking';
 import { store } from '@/routes/bookings/reports';
 
@@ -75,16 +71,11 @@ function ReportForm({ booking }: Pick<CareProps, 'booking'>) {
                         error={errors.visit_type}
                     />
                 </div>
-                <Choices
+                <MoodInput
                     name="mood"
                     label={t('report.mood', { name: booking.recipient_name })}
-                    multiple={false}
-                    options={[1, 2, 3, 4, 5].map((n) => ({
-                        value: String(n),
-                        label: t(`mood.${n}` as TextKey),
-                    }))}
-                    value={[String(data.mood)]}
-                    onChange={([mood]) => setData('mood', Number(mood))}
+                    value={data.mood}
+                    onChange={(mood) => setData('mood', mood)}
                     error={errors.mood}
                 />
                 <AreaField

@@ -1,4 +1,5 @@
 import { Check } from 'lucide-react';
+import { SHIFT_SKY, ShiftIcon } from '@/components/care/shift';
 import { useI18n } from '@/i18n';
 import {
     SHIFTS,
@@ -7,6 +8,7 @@ import {
     type Shift,
     type Weekday,
 } from '@/lib/types';
+import { cn } from '@/lib/utils';
 
 /** Tabel hari dan waktu. Tanpa `onChange` tabelnya hanya dibaca. */
 export function AvailabilityGrid({
@@ -37,6 +39,10 @@ export function AvailabilityGrid({
                             scope="col"
                             className="pb-1 font-semibold"
                         >
+                            <ShiftIcon
+                                shift={shift}
+                                className="mx-auto mb-1 size-5"
+                            />
                             {t(`shift.${shift}`)}
                         </th>
                     ))}
@@ -52,7 +58,11 @@ export function AvailabilityGrid({
                             const on = value[day]?.includes(shift) ?? false;
                             const label = `${t(`day.${day}`)}, ${t(`shift.${shift}`)}: ${t(on ? 'availability.on' : 'availability.off')}`;
                             const mark = on && (
-                                <Check className="mx-auto size-4" aria-hidden />
+                                <Check
+                                    className="mx-auto size-4 animate-pop"
+                                    strokeWidth={3}
+                                    aria-hidden
+                                />
                             );
                             return (
                                 <td key={shift} className="p-0">
@@ -62,17 +72,26 @@ export function AvailabilityGrid({
                                             aria-pressed={on}
                                             aria-label={label}
                                             onClick={() => toggle(day, shift)}
-                                            className="h-11 w-full rounded-lg border bg-background transition-colors hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+                                            className={cn(
+                                                'h-11 w-full rounded-xl transition-[scale,background-color] duration-300 ease-spring focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none active:scale-90',
+                                                on
+                                                    ? [
+                                                          SHIFT_SKY[shift],
+                                                          'shadow-tile',
+                                                      ]
+                                                    : 'border border-dashed border-input hover:bg-muted',
+                                            )}
                                         >
                                             {mark}
                                         </button>
                                     ) : (
                                         <span
-                                            className={
+                                            className={cn(
+                                                'grid h-9 rounded-xl',
                                                 on
-                                                    ? 'grid h-8 rounded-lg bg-primary/15 text-primary'
-                                                    : 'grid h-8 rounded-lg bg-muted'
-                                            }
+                                                    ? SHIFT_SKY[shift]
+                                                    : 'bg-muted',
+                                            )}
                                         >
                                             <span className="self-center">
                                                 {mark}

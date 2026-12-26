@@ -1,4 +1,6 @@
 import { useId, useState } from 'react';
+import { Bloom } from '@/components/care/bloom';
+import { petals } from '@/components/care/score';
 import { Card } from '@/components/ui/card';
 import { useInView } from '@/hooks/use-in-view';
 import { useI18n } from '@/i18n';
@@ -36,7 +38,6 @@ const BARS = {
     location: 'bg-chart-4',
     budget: 'bg-chart-5',
 } as const;
-const RADIUS = 42;
 
 export function ScoreDemo() {
     const { t, money } = useI18n();
@@ -55,40 +56,20 @@ export function ScoreDemo() {
 
     return (
         <Card ref={ref} className="sm:p-8">
-            <div className="flex items-center gap-5">
-                <div className="relative size-28 shrink-0">
-                    <svg
-                        viewBox="0 0 100 100"
-                        className="-rotate-90"
-                        fill="none"
-                        strokeWidth="10"
-                        aria-hidden="true"
-                    >
-                        <circle
-                            cx="50"
-                            cy="50"
-                            r={RADIUS}
-                            className="stroke-secondary"
-                        />
-                        <circle
-                            cx="50"
-                            cy="50"
-                            r={RADIUS}
-                            pathLength={100}
-                            strokeDasharray="100"
-                            strokeDashoffset={inView ? 100 - match.total : 100}
-                            className="stroke-primary transition-[stroke-dashoffset] duration-700 ease-out"
-                        />
-                    </svg>
-                    <output
-                        className="absolute inset-0 grid place-content-center text-center text-3xl leading-none font-extrabold"
-                        aria-label={t('home.score.result', {
-                            total: String(match.total),
-                        })}
-                    >
-                        {match.total}
-                    </output>
-                </div>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 max-sm:justify-center max-sm:text-center">
+                <output
+                    className="block"
+                    aria-label={t('home.score.result', {
+                        total: String(match.total),
+                    })}
+                >
+                    <Bloom
+                        key={String(inView)}
+                        values={inView ? petals(match) : {}}
+                        center={match.total}
+                        className="size-48 sm:size-56"
+                    />
+                </output>
                 <div>
                     <p className="text-xl font-extrabold">Ratna Wulandari</p>
                     <p className="text-muted-foreground">

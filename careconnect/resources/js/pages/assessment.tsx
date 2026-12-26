@@ -1,12 +1,17 @@
 import { useForm, usePage } from '@inertiajs/react';
+import { Bloom } from '@/components/care/bloom';
+import { CategoryIcon } from '@/components/care/category-icon';
 import {
     AreaField,
     Choices,
+    RangeField,
     SelectField,
     TextField,
 } from '@/components/care/form';
 import { Page } from '@/components/care/ui';
+import { SHIFT_SKY, ShiftIcon } from '@/components/care/shift';
 import { ReviewRow, Wizard, type Step } from '@/components/care/wizard';
+import { Checkbox } from '@/components/ui/checkbox';
 import { useChecks } from '@/hooks/use-checks';
 import { useReference } from '@/hooks/use-reference';
 import { useI18n, type TextKey } from '@/i18n';
@@ -30,7 +35,7 @@ const RELATIONS = [
     'other',
 ] as const;
 const HOURS = [2, 3, 4, 5, 6, 8, 10, 12];
-const BUDGETS = [60, 80, 100, 120, 150, 200].map((n) => n * 1000);
+const BUDGET = { min: 50_000, max: 200_000, step: 5_000 };
 
 export default function AssessmentPage({
     assessment: saved,
@@ -109,9 +114,16 @@ export default function AssessmentPage({
                         name="category_id"
                         label={t('assess.category')}
                         multiple={false}
+                        layout="tiles"
                         options={activeCategories.map((c) => ({
                             value: c.id,
                             label: categoryName(c.id),
+                            icon: (
+                                <CategoryIcon
+                                    icon={c.icon}
+                                    className="size-7"
+                                />
+                            ),
                         }))}
                         value={[data.category_id]}
                         onChange={([id]) => setData('category_id', id ?? '')}
@@ -206,6 +218,7 @@ export default function AssessmentPage({
                     <Choices
                         name="days"
                         label={t('assess.days')}
+                        layout="week"
                         options={WEEKDAYS.map((d) => ({
                             value: d,
                             label: t(`day.${d}`),
@@ -217,9 +230,12 @@ export default function AssessmentPage({
                     <Choices
                         name="shifts"
                         label={t('assess.shifts')}
+                        layout="row"
                         options={SHIFTS.map((s) => ({
                             value: s,
                             label: t(`shift.${s}`),
+                            icon: <ShiftIcon shift={s} className="size-7" />,
+                            checkedClass: SHIFT_SKY[s],
                         }))}
                         value={data.shifts}
                         onChange={(value) => setData('shifts', value)}
@@ -259,36 +275,47 @@ export default function AssessmentPage({
             fields: ['area_id', 'budget_max', 'notes'],
             content: (
                 <>
-                    <div className="grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-2">
-                        <SelectField
-                            name="area_id"
-                            label={t('field.area')}
-                            empty={t('form.any')}
-                            value={data.area_id}
-                            onChange={(e) => setData('area_id', e.target.value)}
-                            options={areas.map((a) => ({
-                                value: a.id,
-                                label: a.name,
-                            }))}
-                            error={errors.area_id}
-                        />
-                        <SelectField
+                    <SelectField
+                        name="area_id"
+                        label={t('field.area')}
+                        empty={t('form.any')}
+                        value={data.area_id}
+                        onChange={(e) => setData('area_id', e.target.value)}
+                        options={areas.map((a) => ({
+                            value: a.id,
+                            label: a.name,
+                        }))}
+                        error={errors.area_id}
+                    />
+                    <div className="grid gap-3">
+                        <RangeField
                             name="budget_max"
                             label={t('assess.budget')}
                             hint={weekly || undefined}
-                            value={data.budget_max}
+                            {...BUDGET}
+                            value={data.budget_max || BUDGET.max}
+                            display={
+                                data.budget_max
+                                    ? money(data.budget_max)
+                                    : t('assess.noLimit')
+                            }
                             onChange={(e) =>
                                 setData('budget_max', Number(e.target.value))
                             }
-                            options={[
-                                ...BUDGETS.map((n) => ({
-                                    value: String(n),
-                                    label: money(n),
-                                })),
-                                { value: '0', label: t('assess.noLimit') },
-                            ]}
                             error={errors.budget_max}
                         />
+                        <label className="flex min-h-11 items-center gap-3 text-sm font-medium">
+                            <Checkbox
+                                checked={data.budget_max === 0}
+                                onCheckedChange={(on) =>
+                                    setData(
+                                        'budget_max',
+                                        on === true ? 0 : 100_000,
+                                    )
+                                }
+                            />
+                            {t('assess.noLimit')}
+                        </label>
                     </div>
                     <AreaField
                         name="notes"
@@ -353,9 +380,37 @@ export default function AssessmentPage({
         },
     ];
 
+    /** Satu kelopak tumbuh untuk tiap faktor yang sudah dijawab. */
+    const grown = (step: number) => ({
+        category: data.category_id ? 1 : 0,
+        needs: step >= 1 ? Math.min(1, data.needs.length / 3) : 0,
+        schedule:
+            step >= 2 && data.shifts.length
+                ? Math.min(1, 0.4 + data.days.length * 0.12)
+                : 0,
+        location: step >= 3 ? (data.area_id ? 1 : 0.6) : 0,
+        budget: step >= 3 ? 1 : 0,
+    });
+    const aside = (step: number) => (
+        <div className="flex items-center gap-4 lg:grid lg:justify-items-center lg:gap-5 lg:text-center">
+            <Bloom values={grown(step)} className="size-24 lg:size-64" />
+            <div className="grid min-w-0 gap-1">
+                <p className="font-bold [overflow-wrap:anywhere] lg:text-xl">
+                    {[data.recipient_name, data.recipient_age]
+                        .filter(Boolean)
+                        .join(', ') || t('assess.bloomTitle')}
+                </p>
+                <p className="text-sm text-pretty text-muted-foreground">
+                    {t('assess.bloom')}
+                </p>
+            </div>
+        </div>
+    );
+
     return (
         <Page title={t('menu.assessment')} description={t('assess.text')}>
             <Wizard
+                aside={aside}
                 steps={steps}
                 submitLabel={t('assess.submit')}
                 processing={processing}

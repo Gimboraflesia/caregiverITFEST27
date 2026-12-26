@@ -46,6 +46,16 @@ export function useI18n() {
                 timeStyle: 'short',
                 timeZone: 'Asia/Jakarta',
             }),
+        /** Hari kejadian dalam WIB, tanpa jam. */
+        eventDay: (value: string): string =>
+            format(value, {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                timeZone: 'Asia/Jakarta',
+            }),
+        time: (value: string): string =>
+            format(value, { timeStyle: 'short', timeZone: 'Asia/Jakarta' }),
         number: (value: number): string =>
             value.toLocaleString(locale, { maximumFractionDigits: 1 }),
         money: (value: number): string =>

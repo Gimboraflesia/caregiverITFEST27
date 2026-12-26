@@ -36,7 +36,6 @@ declare module '@inertiajs/core' {
                 read_at: string | null;
                 created_at: string;
             }[];
-            sidebarOpen: boolean;
             [key: string]: unknown;
         };
     }

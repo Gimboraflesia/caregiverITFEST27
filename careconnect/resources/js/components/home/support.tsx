@@ -27,11 +27,9 @@ export function Support() {
             <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-primary/40">
                 {ITEMS.map(({ key, icon: Icon }) => (
                     <li key={key} className="text-center lg:px-7">
-                        <Icon
-                            className="mx-auto size-11 text-primary"
-                            strokeWidth={1.6}
-                            aria-hidden
-                        />
+                        <span className="mx-auto grid size-16 place-items-center rounded-3xl bg-brand text-white shadow-brand">
+                            <Icon className="size-7" aria-hidden />
+                        </span>
                         <h3 className="mt-4 text-lg font-extrabold">
                             {t(key)}
                         </h3>

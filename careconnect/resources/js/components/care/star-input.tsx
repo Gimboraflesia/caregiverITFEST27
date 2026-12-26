@@ -35,10 +35,11 @@ export function StarInput({
                         />
                         <Star
                             aria-hidden
+                            style={{ transitionDelay: `${n * 30}ms` }}
                             className={
                                 n <= value
-                                    ? 'size-7 fill-amber-400 text-amber-500 transition-colors'
-                                    : 'size-7 text-muted-foreground transition-colors'
+                                    ? 'size-9 scale-110 fill-amber-400 text-amber-500 transition-[scale,color,fill] duration-300 ease-spring'
+                                    : 'size-9 text-input transition-[scale,color,fill] duration-300 ease-spring hover:scale-110'
                             }
                         />
                         <span className="sr-only">

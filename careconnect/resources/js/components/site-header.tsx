@@ -1,28 +1,30 @@
 import { Link, usePage } from '@inertiajs/react';
-import { LogIn, Menu, Search } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import {
+    HeartHandshake,
+    House,
+    LayoutGrid,
+    LogIn,
+    Play,
+    Search,
+    Sparkles,
+} from 'lucide-react';
+import { useEffect, useState } from 'react';
 import AppLogo from '@/components/app-logo';
 import { LanguageSwitch } from '@/components/language-switch';
+import { BottomNav } from '@/components/nav/bottom-nav';
+import { Capsule, CapsuleNav, capsuleItem } from '@/components/nav/capsule';
 import { Button } from '@/components/ui/button';
-import {
-    Sheet,
-    SheetContent,
-    SheetDescription,
-    SheetHeader,
-    SheetTitle,
-    SheetTrigger,
-} from '@/components/ui/sheet';
 import { useI18n } from '@/i18n';
-import { cn } from '@/lib/utils';
 import { dashboard, home, login, register } from '@/routes';
 
+/** `tab` adalah menu bar bawah yang menyala saat bagian itu terlihat. */
 const SECTIONS = [
-    { id: 'top', label: 'nav.home' },
-    { id: 'categories', label: 'nav.care' },
-    { id: 'how', label: 'nav.how' },
-    { id: 'features', label: 'nav.features' },
-    { id: 'trust', label: 'nav.trust' },
-    { id: 'demo', label: 'nav.demo' },
+    { id: 'top', label: 'nav.home', tab: 'top' },
+    { id: 'categories', label: 'nav.care', tab: 'categories' },
+    { id: 'how', label: 'nav.how', tab: 'categories' },
+    { id: 'features', label: 'nav.features', tab: 'features' },
+    { id: 'trust', label: 'nav.trust', tab: 'features' },
+    { id: 'demo', label: 'nav.demo', tab: 'demo' },
 ] as const;
 
 /** Bagian yang sedang melewati sepertiga atas layar. */
@@ -50,117 +52,111 @@ function useCurrentSection() {
 
 export function SiteHeader() {
     const { t } = useI18n();
-    const { auth } = usePage().props;
+    const { user } = usePage().props.auth;
     const current = useCurrentSection();
-    const [open, setOpen] = useState(false);
-    const target = useRef<string>(null);
-
-    const actions = auth.user ? (
-        <Button asChild>
-            <Link href={dashboard()}>{t('nav.dashboard')}</Link>
-        </Button>
-    ) : (
-        <>
-            <Button asChild variant="ghost">
-                <Link href={login()}>
-                    <LogIn aria-hidden />
-                    {t('auth.login')}
-                </Link>
-            </Button>
-            <Button asChild>
-                <Link href={register()}>
-                    <Search aria-hidden />
-                    {t('home.cta.find')}
-                </Link>
-            </Button>
-        </>
-    );
 
     return (
-        <header className="sticky top-0 z-40 bg-background/95 backdrop-blur">
-            <div className="mx-auto flex h-18 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:h-20 lg:px-8">
-                <Link href={home()} className="flex items-center">
+        <>
+            <Capsule>
+                <Link href={home()} className="flex items-center rounded-full">
                     <AppLogo />
                 </Link>
-                <nav
-                    aria-label={t('nav.menu')}
-                    className="mx-auto hidden items-center gap-6 xl:flex"
+                <CapsuleNav
+                    label={t('nav.menu')}
+                    active={current}
+                    className="mx-auto hidden lg:flex"
                 >
                     {SECTIONS.map(({ id, label }) => (
                         <a
                             key={id}
                             href={`#${id}`}
+                            data-active={current === id}
                             aria-current={current === id ? 'true' : undefined}
-                            className={cn(
-                                'relative py-2 text-[0.95rem] font-bold transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:rounded-full after:bg-primary after:transition-transform hover:text-primary',
-                                current === id
-                                    ? 'text-primary after:scale-x-100'
-                                    : 'after:scale-x-0',
-                            )}
+                            className={capsuleItem}
                         >
                             {t(label)}
                         </a>
                     ))}
-                </nav>
-                <div className="ml-auto flex items-center gap-1 xl:ml-0">
-                    <LanguageSwitch />
-                    <div className="hidden items-center gap-1 md:flex">
-                        {actions}
-                    </div>
-                    <Sheet open={open} onOpenChange={setOpen}>
-                        <SheetTrigger asChild>
+                </CapsuleNav>
+                <div className="ml-auto flex items-center min-[360px]:gap-1 lg:ml-0">
+                    <LanguageSwitch compact />
+                    {user ? (
+                        <Button asChild className="hidden rounded-full lg:flex">
+                            <Link href={dashboard()}>{t('nav.dashboard')}</Link>
+                        </Button>
+                    ) : (
+                        <>
                             <Button
+                                asChild
                                 variant="ghost"
-                                size="icon"
-                                className="xl:hidden"
-                                aria-label={t('nav.menu')}
+                                className="hidden rounded-full lg:flex"
                             >
-                                <Menu className="size-6" aria-hidden />
+                                <Link href={login()}>{t('auth.login')}</Link>
                             </Button>
-                        </SheetTrigger>
-                        <SheetContent
-                            // Halaman terkunci selama menu terbuka, jadi pindah bagian setelah menu tertutup.
-                            onCloseAutoFocus={(event) => {
-                                if (!target.current) return;
-                                event.preventDefault();
-                                document
-                                    .getElementById(target.current)
-                                    ?.scrollIntoView();
-                                target.current = null;
-                            }}
-                        >
-                            <SheetHeader>
-                                <SheetTitle>{t('nav.menu')}</SheetTitle>
-                                <SheetDescription className="sr-only">
-                                    {t('nav.menuText')}
-                                </SheetDescription>
-                            </SheetHeader>
-                            <nav
-                                aria-label={t('nav.menu')}
-                                className="grid px-4"
+                            <Button
+                                asChild
+                                className="rounded-full max-[359px]:hidden lg:max-xl:hidden"
                             >
-                                {SECTIONS.map(({ id, label }) => (
-                                    <a
-                                        key={id}
-                                        href={`#${id}`}
-                                        onClick={(event) => {
-                                            event.preventDefault();
-                                            target.current = id;
-                                            setOpen(false);
-                                        }}
-                                        className="rounded-lg px-3 py-3 text-lg font-bold hover:bg-accent"
-                                    >
-                                        {t(label)}
-                                    </a>
-                                ))}
-                            </nav>
-                            <div className="mt-auto grid gap-2 p-4 md:hidden">
-                                {actions}
-                            </div>
-                        </SheetContent>
-                    </Sheet>
+                                <Link href={register()}>
+                                    <Search
+                                        aria-hidden
+                                        className="max-sm:hidden"
+                                    />
+                                    <span className="sm:hidden">
+                                        {t('nav.search')}
+                                    </span>
+                                    <span className="max-sm:hidden">
+                                        {t('home.cta.find')}
+                                    </span>
+                                </Link>
+                            </Button>
+                        </>
+                    )}
                 </div>
-            </div>
-        </header>
+            </Capsule>
+            <BottomNav
+                label={t('nav.menu')}
+                active={SECTIONS.find(({ id }) => id === current)?.tab}
+                items={[
+                    {
+                        key: 'top',
+                        label: t('nav.home'),
+                        icon: House,
+                        href: '#top',
+                    },
+                    {
+                        key: 'categories',
+                        label: t('nav.care'),
+                        icon: HeartHandshake,
+                        href: '#categories',
+                    },
+                    {
+                        key: 'features',
+                        label: t('nav.features'),
+                        icon: Sparkles,
+                        href: '#features',
+                    },
+                    {
+                        key: 'demo',
+                        label: t('nav.demoShort'),
+                        icon: Play,
+                        href: '#demo',
+                    },
+                    user
+                        ? {
+                              key: 'account',
+                              label: t('nav.dashboard'),
+                              icon: LayoutGrid,
+                              href: dashboard(),
+                          }
+                        : {
+                              key: 'account',
+                              label: t('auth.login'),
+                              icon: LogIn,
+                              href: login(),
+                          },
+                ]}
+            />
+        </>
     );
 }

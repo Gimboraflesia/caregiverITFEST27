@@ -54,6 +54,7 @@ export default function FamilyDashboard({
 
     return (
         <Page
+            banner
             title={t('dashboard.hello', { name })}
             description={t('dash.family.text')}
             actions={
@@ -64,6 +65,23 @@ export default function FamilyDashboard({
         >
             {next && (
                 <Panel title={t('dash.steps')}>
+                    <div aria-hidden className="mb-5 grid grid-cols-6 gap-1.5">
+                        {STEPS.map((step, i) => (
+                            <span
+                                key={step}
+                                className="h-2 overflow-hidden rounded-full bg-secondary"
+                            >
+                                {steps[step] && (
+                                    <span
+                                        className="block size-full animate-grow-x bg-primary"
+                                        style={{
+                                            animationDelay: `${i * 90}ms`,
+                                        }}
+                                    />
+                                )}
+                            </span>
+                        ))}
+                    </div>
                     <ol className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                         {STEPS.map((step, i) => (
                             <li key={step}>
@@ -157,11 +175,7 @@ export default function FamilyDashboard({
                     </div>
                     <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-2">
                         {top.map((row) => (
-                            <CaregiverCard
-                                key={row.caregiver.id}
-                                {...row}
-                                best={row === top[0]}
-                            />
+                            <CaregiverCard key={row.caregiver.id} {...row} />
                         ))}
                     </div>
                 </section>

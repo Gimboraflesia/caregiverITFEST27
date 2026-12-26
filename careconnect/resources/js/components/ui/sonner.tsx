@@ -9,6 +9,9 @@ function Toaster({ ...props }: ToasterProps) {
             theme="light"
             className="toaster group"
             position="bottom-right"
+            // Di atas navbar bawah.
+            offset={{ bottom: '6.5rem' }}
+            mobileOffset={{ bottom: '6.5rem' }}
             style={
                 {
                     '--normal-bg': 'var(--popover)',

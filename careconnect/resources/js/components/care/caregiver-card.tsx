@@ -3,7 +3,7 @@ import { Check, ChevronDown, GitCompare, MapPin } from 'lucide-react';
 import {
     ScoreBreakdown,
     ScoreReasons,
-    ScoreRing,
+    ScoreBloom,
 } from '@/components/care/score';
 import { VerifyBadge } from '@/components/care/status';
 import { Badge, Photo, Stars } from '@/components/care/ui';
@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { useCompare } from '@/hooks/use-compare';
 import { useReference } from '@/hooks/use-reference';
 import { useI18n } from '@/i18n';
+import { cn } from '@/lib/utils';
 import type { Match } from '@/lib/matching';
 import type { Caregiver } from '@/lib/types';
 import { compare } from '@/routes';
@@ -37,44 +38,76 @@ export function CompareButton({ id }: { id: number }) {
     );
 }
 
+/** Foto pendamping. Bunga skornya menempel di sudut, dan fotonya ikut bergerak ke halaman profil. */
+export function CaregiverPortrait({
+    caregiver: c,
+    match,
+    className,
+    bloomClass = '-right-4 -bottom-4',
+}: {
+    caregiver: Caregiver;
+    match?: Match | null;
+    className?: string;
+    bloomClass?: string;
+}) {
+    return (
+        <span
+            className={cn('relative block h-32 w-26 shrink-0', className)}
+            style={{ viewTransitionName: `caregiver-${c.id}` }}
+        >
+            <span className="block size-full overflow-hidden rounded-t-full rounded-b-3xl">
+                <Photo
+                    name={c.display_name}
+                    src={c.photo_url}
+                    className="size-full rounded-none text-3xl transition-[scale] duration-500 ease-out group-hover/card:scale-106"
+                />
+            </span>
+            {match && (
+                <ScoreBloom
+                    match={match}
+                    className={cn(
+                        'absolute drop-shadow-[0_4px_8px_rgb(12_27_58/0.25)]',
+                        bloomClass,
+                    )}
+                />
+            )}
+        </span>
+    );
+}
+
 export function CaregiverCard({
     caregiver: c,
     match,
-    best = false,
 }: {
     caregiver: Caregiver;
     match?: Match;
-    best?: boolean;
 }) {
     const { t, money, list } = useI18n();
     const { areaName, categoryName } = useReference();
     const isFamily = usePage().props.auth.user?.role === 'seeker';
 
     return (
-        <article className="flex min-w-0 flex-col gap-4 rounded-2xl bg-card p-5 shadow-card">
-            <div className="flex items-start gap-4">
-                <Photo
-                    name={c.display_name}
-                    src={c.photo_url}
-                    className="size-16 text-lg"
-                />
-                <div className="grid min-w-0 flex-1 gap-1">
-                    <h2 className="text-lg leading-tight font-bold">
+        <article className="group/card flex min-w-0 card-lift flex-col gap-4 rounded-3xl bg-card p-5 shadow-card">
+            <div className="flex items-start gap-5">
+                <CaregiverPortrait caregiver={c} match={match} />
+                <div className="grid min-w-0 flex-1 gap-2">
+                    <h2 className="text-xl leading-tight font-extrabold tracking-tight">
                         <Link
                             href={show(c.id)}
+                            viewTransition
                             className="hover:underline focus-visible:underline"
                         >
                             {c.display_name}
                         </Link>
                     </h2>
                     <Stars value={c.rating} reviews={c.reviews} />
+                    <p className="text-sm text-muted-foreground">
+                        {c.headline}
+                    </p>
                 </div>
-                {match && <ScoreRing match={match} className="size-16" />}
             </div>
-            <p className="text-sm text-muted-foreground">{c.headline}</p>
             <div className="flex flex-wrap gap-1.5">
-                {best && <Badge tone="brand">{t('score.best')}</Badge>}
-                {match && !best && (
+                {match && (
                     <Badge
                         tone={match.band === 'partial' ? 'neutral' : 'brand'}
                     >
@@ -125,7 +158,9 @@ export function CaregiverCard({
                     </Button>
                 )}
                 <Button asChild variant="outline">
-                    <Link href={show(c.id)}>{t('passport.open')}</Link>
+                    <Link href={show(c.id)} viewTransition>
+                        {t('passport.open')}
+                    </Link>
                 </Button>
                 {isFamily && <CompareButton id={c.id} />}
             </div>
@@ -144,7 +179,7 @@ export function CompareBar() {
         <div
             role="region"
             aria-label={t('compare.title')}
-            className="fixed inset-x-4 bottom-4 z-30 mx-auto flex max-w-md animate-in flex-wrap items-center justify-between gap-2 rounded-2xl bg-foreground p-3 pl-5 text-background shadow-xl duration-300 slide-in-from-bottom-8 motion-reduce:animate-none print:hidden"
+            className="fixed inset-x-4 bottom-26 z-30 mx-auto flex max-w-md animate-in flex-wrap items-center justify-between gap-2 rounded-2xl bg-foreground p-3 pl-5 text-background shadow-float duration-300 slide-in-from-bottom-8 motion-reduce:animate-none lg:bottom-6 print:hidden"
         >
             <p className="text-sm font-semibold" aria-live="polite">
                 {t('compare.count', { count: selected.length })}

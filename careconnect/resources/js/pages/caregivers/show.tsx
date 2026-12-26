@@ -1,18 +1,14 @@
 import { Link, usePage } from '@inertiajs/react';
 import { ArrowLeft, Award, Check, Quote, X } from 'lucide-react';
 import { AvailabilityGrid } from '@/components/care/availability-grid';
-import { CompareBar, CompareButton } from '@/components/care/caregiver-card';
-import { ScoreBreakdown, ScoreRing } from '@/components/care/score';
-import { CheckBadge, VerifyBadge } from '@/components/care/status';
 import {
-    Badge,
-    Facts,
-    Notice,
-    Page,
-    Panel,
-    Photo,
-    Stars,
-} from '@/components/care/ui';
+    CaregiverPortrait,
+    CompareBar,
+    CompareButton,
+} from '@/components/care/caregiver-card';
+import { ScoreDetail } from '@/components/care/score';
+import { CheckBadge, VerifyBadge } from '@/components/care/status';
+import { Badge, Facts, Notice, Page, Panel, Stars } from '@/components/care/ui';
 import { Button } from '@/components/ui/button';
 import { useReference } from '@/hooks/use-reference';
 import { useI18n, type TextKey } from '@/i18n';
@@ -38,32 +34,38 @@ export default function CaregiverPassport({ caregiver: c, assessment }: Props) {
     );
 
     return (
-        <Page
-            title={c.display_name}
-            description={c.headline}
-            actions={
-                <Button asChild variant="ghost">
-                    <Link href={index()}>
-                        <ArrowLeft aria-hidden />
-                        {t('passport.back')}
-                    </Link>
-                </Button>
-            }
-        >
+        <Page bare title={c.display_name}>
+            <Button asChild variant="ghost" className="justify-self-start">
+                <Link href={index()} viewTransition>
+                    <ArrowLeft aria-hidden />
+                    {t('passport.back')}
+                </Link>
+            </Button>
             {!c.listed && <Notice tone="warn">{t('passport.unlisted')}</Notice>}
-            <Panel className="flex flex-wrap items-center gap-6">
-                <Photo
-                    name={c.display_name}
-                    src={c.photo_url}
-                    className="size-28 text-3xl md:size-36"
+            <Panel className="relative isolate flex flex-wrap items-center gap-x-10 gap-y-6 overflow-hidden rounded-4xl md:p-8">
+                <span
+                    aria-hidden
+                    className="absolute inset-y-0 left-0 -z-10 w-1/2 rounded-r-full bg-secondary max-sm:h-52 max-sm:w-full max-sm:rounded-t-none max-sm:rounded-b-[50%] sm:w-52"
+                />
+                <CaregiverPortrait
+                    caregiver={c}
+                    match={match}
+                    className="h-64 w-52 max-sm:mx-auto"
+                    bloomClass="-right-10 -bottom-3 size-32"
                 />
                 <div className="grid min-w-0 flex-1 basis-64 gap-3">
+                    <h1 className="text-4xl font-extrabold tracking-tight md:text-5xl">
+                        {c.display_name}
+                    </h1>
+                    <p className="max-w-lg text-lg text-pretty text-muted-foreground">
+                        {c.headline}
+                    </p>
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                         <Stars value={c.rating} reviews={c.reviews} />
                         <VerifyBadge caregiver={c} />
                     </div>
                     <p>
-                        <span className="text-2xl font-extrabold tabular-nums">
+                        <span className="text-4xl font-extrabold tracking-tight tabular-nums">
                             {money(c.rate)}
                         </span>{' '}
                         <span className="text-muted-foreground">
@@ -219,13 +221,8 @@ export default function CaregiverPassport({ caregiver: c, assessment }: Props) {
                 </div>
                 <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
                     {match && (
-                        <Panel
-                            title={t('score.title')}
-                            aside={
-                                <ScoreRing match={match} className="size-16" />
-                            }
-                        >
-                            <ScoreBreakdown match={match} />
+                        <Panel title={t('score.title')}>
+                            <ScoreDetail match={match} />
                             <p className="mt-4 text-sm text-muted-foreground">
                                 {t('score.note')}
                             </p>

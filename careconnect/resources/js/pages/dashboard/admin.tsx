@@ -55,7 +55,11 @@ export default function AdminDashboard({
     const { categories, categoryName } = useReference();
 
     return (
-        <Page title={t('nav.dashboard')} description={t('dash.admin.text')}>
+        <Page
+            banner
+            title={t('nav.dashboard')}
+            description={t('dash.admin.text')}
+        >
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
                 <Stat
                     icon={FileCheck}

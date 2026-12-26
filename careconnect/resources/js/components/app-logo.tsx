@@ -4,7 +4,7 @@ export default function AppLogo() {
         <>
             <svg
                 viewBox="0 0 40 40"
-                className="size-10 shrink-0 group-data-[collapsible=icon]:size-8"
+                className="size-9 shrink-0 min-[360px]:size-10"
                 aria-hidden="true"
             >
                 <g
@@ -22,7 +22,7 @@ export default function AppLogo() {
                     d="M20 30.5s-7-4.2-7-8.9a3.9 3.9 0 0 1 7-2.3 3.9 3.9 0 0 1 7 2.3c0 4.7-7 8.9-7 8.9Z"
                 />
             </svg>
-            <span className="ml-2 text-xl font-extrabold tracking-tight group-data-[collapsible=icon]:hidden">
+            <span className="ml-2 text-lg font-extrabold tracking-tight min-[360px]:text-xl">
                 Care<span className="text-primary">Connect</span>
             </span>
         </>

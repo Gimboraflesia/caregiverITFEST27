@@ -16,6 +16,7 @@ import { MoodChart } from '@/components/care/mood-chart';
 import { Empty, Panel } from '@/components/care/ui';
 import { Button } from '@/components/ui/button';
 import { useI18n, type TextKey } from '@/i18n';
+import { cn } from '@/lib/utils';
 
 const KINDS = [
     'all',
@@ -34,13 +35,13 @@ type Item = {
     title: string;
     detail: string;
 };
-const ICONS: Record<Item['kind'], LucideIcon> = {
-    report: NotebookPen,
-    incident: TriangleAlert,
-    plan: ClipboardList,
-    handover: ArrowLeftRight,
-    status: CalendarCheck,
-    feedback: Star,
+const LOOK: Record<Item['kind'], [LucideIcon, string]> = {
+    report: [NotebookPen, 'bg-sunny-soft'],
+    incident: [TriangleAlert, 'bg-coral-soft'],
+    plan: [ClipboardList, 'bg-secondary'],
+    handover: [ArrowLeftRight, 'bg-lilac-soft'],
+    status: [CalendarCheck, 'bg-leaf-soft'],
+    feedback: [Star, 'bg-tangerine-soft'],
 };
 
 export function HistoryTab({ booking, related, handovers }: CareProps) {
@@ -173,7 +174,7 @@ export function HistoryTab({ booking, related, handovers }: CareProps) {
                         type="button"
                         aria-pressed={k === kind}
                         onClick={() => setKind(k)}
-                        className="min-h-11 rounded-full border bg-card px-4 text-sm font-semibold transition-colors hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none aria-pressed:border-primary aria-pressed:bg-primary/10 aria-pressed:text-primary"
+                        className="min-h-11 rounded-full border bg-card px-4 text-sm font-semibold transition-colors hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none aria-pressed:border-transparent aria-pressed:bg-brand aria-pressed:text-primary-foreground aria-pressed:shadow-brand"
                     >
                         {t(`history.kind.${k}`)}
                     </button>
@@ -188,17 +189,22 @@ export function HistoryTab({ booking, related, handovers }: CareProps) {
             ) : (
                 <ol className="grid gap-0">
                     {shown.map((i) => {
-                        const Icon = ICONS[i.kind];
+                        const [Icon, tone] = LOOK[i.kind];
                         return (
                             <li
                                 key={i.key}
-                                className="relative flex gap-4 pb-6 before:absolute before:top-10 before:bottom-0 before:left-5 before:w-px before:bg-border last:pb-0 last:before:hidden"
+                                className="relative flex gap-4 pb-6 before:absolute before:top-14 before:bottom-2 before:left-6 before:border-l-2 before:border-dashed before:border-primary/30 last:pb-0 last:before:hidden"
                             >
-                                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
+                                <span
+                                    className={cn(
+                                        'grid size-12 shrink-0 animate-pop place-items-center rounded-2xl shadow-tile',
+                                        tone,
+                                    )}
+                                >
                                     <Icon className="size-5" aria-hidden />
                                 </span>
                                 <div className="grid min-w-0 gap-0.5 pt-1.5">
-                                    <p className="font-semibold">{i.title}</p>
+                                    <p className="font-bold">{i.title}</p>
                                     <time className="text-sm text-muted-foreground">
                                         {date(i.at)}
                                     </time>

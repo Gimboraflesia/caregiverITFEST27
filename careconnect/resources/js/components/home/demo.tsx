@@ -53,10 +53,10 @@ export function Demo() {
             <ul className="mt-10 grid gap-5 lg:grid-cols-3">
                 {ROLES.map(({ key, email, icon: Icon, tone }) => (
                     <li key={key}>
-                        <Card className="flex h-full flex-col items-start border sm:p-7">
+                        <Card className="flex h-full card-lift flex-col items-start sm:p-7">
                             <span
                                 className={cn(
-                                    'grid size-14 place-items-center rounded-full',
+                                    'grid size-14 place-items-center rounded-2xl shadow-tile',
                                     tone,
                                 )}
                             >

@@ -230,6 +230,12 @@ export const pagesId: Record<keyof typeof pagesEn, string> = {
     'assess.weekly': 'Sekitar {cost} per minggu dengan tarif ini.',
     'assess.notes': 'Catatan untuk pendamping',
     'assess.notesHint': 'Kebiasaan, alergi, atau hal yang perlu diperhatikan.',
+    'assess.bloomTitle': 'Kenali kebutuhannya dulu',
+    'assess.bloom':
+        'Tiap jawaban menumbuhkan satu kelopak. Nanti kelopak yang sama menunjukkan seberapa cocok tiap pendamping.',
+    'matches.top': 'Paling cocok untuk {name}',
+    'matches.rest': 'Pilihan lainnya',
+    'schedule.strip': 'Kunjungan 14 hari ke depan',
     'assess.submit': 'Simpan dan lihat hasilnya',
     'book.short': 'Pesan',
     'book.title': 'Pesan {name}',

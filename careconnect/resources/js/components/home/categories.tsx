@@ -24,12 +24,12 @@ const ICONS: Record<string, LucideIcon> = {
     coffee: Coffee,
 };
 const TONES = [
-    'text-primary',
-    'text-sunny',
-    'text-coral',
-    'text-lilac',
-    'text-tangerine',
-    'text-leaf',
+    'bg-secondary text-primary',
+    'bg-sunny-soft text-[#a87a00]',
+    'bg-coral-soft text-[#d8505d]',
+    'bg-lilac-soft text-[#7c52c4]',
+    'bg-tangerine-soft text-[#c9600f]',
+    'bg-leaf-soft text-leaf',
 ];
 
 export function Categories({
@@ -71,16 +71,20 @@ export function Categories({
                             >
                                 <Link
                                     href={start}
-                                    className="group flex h-full items-start gap-4 rounded-2xl bg-card p-5 shadow-card outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:flex-col sm:items-center sm:px-5 sm:py-8 sm:text-center"
+                                    className="group flex h-full card-lift items-start gap-4 rounded-3xl bg-card p-5 shadow-card outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:flex-col sm:items-center sm:px-5 sm:py-8 sm:text-center"
                                 >
-                                    <Icon
+                                    <span
                                         className={cn(
-                                            'size-10 shrink-0 transition-transform duration-300 group-hover:-rotate-6 sm:size-12',
+                                            'grid size-14 shrink-0 place-items-center rounded-2xl shadow-tile transition-transform duration-400 ease-spring group-hover:-translate-y-1 group-hover:-rotate-6 sm:size-18 sm:rounded-3xl',
                                             TONES[index % TONES.length],
                                         )}
-                                        strokeWidth={1.7}
-                                        aria-hidden
-                                    />
+                                    >
+                                        <Icon
+                                            className="size-7 sm:size-9"
+                                            strokeWidth={1.8}
+                                            aria-hidden
+                                        />
+                                    </span>
                                     <span>
                                         <b className="block text-lg leading-snug font-extrabold text-balance group-hover:text-primary">
                                             {named(category)}

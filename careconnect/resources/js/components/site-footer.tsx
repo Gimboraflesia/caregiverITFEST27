@@ -16,7 +16,7 @@ export function SiteFooter() {
 
     return (
         <footer className="bg-shell">
-            <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.6fr_1fr_1fr_1.6fr] md:gap-0 md:divide-x lg:px-8 [&>div]:md:px-8 [&>div:first-child]:md:pl-0 [&>div:last-child]:md:pr-0">
+            <div className="mx-auto grid max-w-7xl gap-10 px-4 pt-12 pb-36 sm:px-6 md:grid-cols-[1.6fr_1fr_1fr_1.6fr] md:gap-0 md:divide-x lg:px-8 lg:pb-12 [&>div]:md:px-8 [&>div:first-child]:md:pl-0 [&>div:last-child]:md:pr-0">
                 <div>
                     <Link href={home()} className="flex items-center">
                         <AppLogo />

@@ -156,7 +156,7 @@ export function Features({ start }: { start: RouteDefinition<'get'> }) {
                                 <Card className="flex items-center gap-5 p-5">
                                     <span
                                         className={cn(
-                                            'relative grid size-13 shrink-0 place-items-center rounded-full',
+                                            'relative grid size-13 shrink-0 place-items-center rounded-full shadow-tile',
                                             tone,
                                         )}
                                     >

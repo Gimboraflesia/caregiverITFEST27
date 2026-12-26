@@ -27,7 +27,7 @@ export function Trust() {
                         <ul className="mt-6 grid gap-4">
                             {CHECKS.map((key) => (
                                 <li key={key} className="flex gap-3">
-                                    <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-primary text-white">
+                                    <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-brand text-white shadow-brand">
                                         <Check
                                             className="size-3.5"
                                             strokeWidth={3}
@@ -50,9 +50,9 @@ export function Trust() {
                         src="/images/home/together.jpg"
                         alt={t('home.moments.connectPhoto')}
                         loading="lazy"
-                        className="aspect-[4/3] w-full animate-rise rounded-3xl object-cover lg:aspect-square"
+                        className="aspect-[4/3] w-full animate-rise rounded-[2rem] object-cover shadow-lift lg:aspect-square"
                     />
-                    <figure className="relative rounded-3xl bg-card p-7 shadow-card">
+                    <figure className="relative rounded-3xl bg-card p-7 shadow-lift lg:-ml-16">
                         <HeartDoodle className="absolute -top-6 right-6 w-11 rotate-12" />
                         <Quote
                             className="size-8 rotate-180 fill-primary text-primary"

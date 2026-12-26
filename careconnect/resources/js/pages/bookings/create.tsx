@@ -9,6 +9,7 @@ import {
 } from '@/components/care/form';
 import { Empty, Notice, Page, Panel, Photo } from '@/components/care/ui';
 import { Button } from '@/components/ui/button';
+import { SHIFT_SKY, ShiftIcon } from '@/components/care/shift';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
@@ -150,6 +151,7 @@ export default function BookCaregiver({
                             <Choices<Weekday>
                                 name="days"
                                 label={t('assess.days')}
+                                layout="week"
                                 options={WEEKDAYS.map((d) => ({
                                     value: d,
                                     label: t(`day.${d}`),
@@ -161,10 +163,18 @@ export default function BookCaregiver({
                             <Choices<Shift>
                                 name="shift"
                                 label={t('book.shift')}
+                                layout="row"
                                 multiple={false}
                                 options={SHIFTS.map((s) => ({
                                     value: s,
                                     label: t(`shift.${s}`),
+                                    icon: (
+                                        <ShiftIcon
+                                            shift={s}
+                                            className="size-7"
+                                        />
+                                    ),
+                                    checkedClass: SHIFT_SKY[s],
                                 }))}
                                 value={[data.shift]}
                                 onChange={([next = 'morning']) =>
@@ -298,7 +308,10 @@ export default function BookCaregiver({
                         </div>
                     </Panel>
                 </div>
-                <Panel title={t('book.summary')} className="lg:sticky lg:top-6">
+                <Panel
+                    title={t('book.summary')}
+                    className="lg:sticky lg:top-28"
+                >
                     <div className="mb-4 flex items-center gap-3">
                         <Photo name={c.display_name} src={c.photo_url} />
                         <div>
@@ -332,7 +345,10 @@ export default function BookCaregiver({
                         aria-live="polite"
                     >
                         <span className="text-sm">{t('book.total')}</span>
-                        <span className="text-2xl font-extrabold tabular-nums">
+                        <span
+                            key={visits * data.hours}
+                            className="animate-pop text-3xl font-extrabold tracking-tight tabular-nums"
+                        >
                             {money(
                                 estimateCost({
                                     ...data,

@@ -19,7 +19,6 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // Di hosting, HTTPS berakhir di proxy penyedia; tanpa ini tautan dibuat sebagai http.
         $middleware->trustProxies(at: '*', headers: Request::HEADER_X_FORWARDED_FOR | Request::HEADER_X_FORWARDED_PROTO);
-        $middleware->encryptCookies(except: ['sidebar_state']);
         $middleware->alias(['role' => EnsureRole::class]);
         $middleware->web(append: [
             SetLanguage::class,

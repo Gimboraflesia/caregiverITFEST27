@@ -1,4 +1,4 @@
-import type { ComponentProps, ReactNode } from 'react';
+import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import InputError from '@/components/input-error';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -120,6 +120,71 @@ export function SelectField({
     );
 }
 
+/** Geseran angka. Nilainya selalu tertulis besar di atasnya. */
+export function RangeField({
+    label,
+    hint,
+    error,
+    name,
+    value,
+    display,
+    min,
+    max,
+    ...props
+}: Common &
+    ComponentProps<'input'> & {
+        value: number;
+        min: number;
+        max: number;
+        display: string;
+    }) {
+    const common = { name, label, hint, error };
+    return (
+        <Shell {...common}>
+            <output
+                htmlFor={name}
+                className="text-3xl font-extrabold tracking-tight tabular-nums"
+            >
+                {display}
+            </output>
+            <input
+                type="range"
+                {...describe(common)}
+                min={min}
+                max={max}
+                value={value}
+                aria-valuetext={display}
+                className="range"
+                style={
+                    {
+                        '--fill': `${((value - min) / (max - min)) * 100}%`,
+                    } as CSSProperties
+                }
+                {...props}
+            />
+        </Shell>
+    );
+}
+
+const LAYOUT = {
+    chips: [
+        'flex flex-wrap gap-2',
+        'inline-flex min-h-11 items-center rounded-full px-4',
+    ],
+    tiles: [
+        'grid grid-cols-2 gap-3 sm:grid-cols-3',
+        'grid min-h-28 content-between gap-3 rounded-2xl p-4 text-left',
+    ],
+    row: [
+        'grid grid-cols-4 gap-2 sm:gap-3',
+        'grid min-h-24 content-center justify-items-center gap-2 rounded-2xl p-1 text-center',
+    ],
+    week: [
+        'grid grid-cols-7 gap-1.5 sm:max-w-lg sm:gap-2',
+        'grid aspect-square min-h-11 w-full place-items-center rounded-2xl',
+    ],
+} as const;
+
 /** Pilihan berbentuk tombol. `multiple` menentukan kotak centang atau pilihan tunggal. */
 export function Choices<T extends string>({
     name,
@@ -130,12 +195,21 @@ export function Choices<T extends string>({
     value,
     onChange,
     multiple = true,
+    layout = 'chips',
 }: Common & {
-    options: { value: T; label: string }[];
+    options: {
+        value: T;
+        label: string;
+        icon?: ReactNode;
+        /** Warna saat dipilih, menggantikan warna merek. */
+        checkedClass?: string;
+    }[];
     value: T[];
     onChange: (value: T[]) => void;
     multiple?: boolean;
+    layout?: keyof typeof LAYOUT;
 }) {
+    const [group, item] = LAYOUT[layout];
     return (
         <fieldset
             className="min-w-0"
@@ -145,11 +219,19 @@ export function Choices<T extends string>({
             {hint && (
                 <p className="mb-2 text-sm text-muted-foreground">{hint}</p>
             )}
-            <div className="flex flex-wrap gap-2">
+            <div className={group}>
                 {options.map((option) => (
                     <label
                         key={option.value}
-                        className="inline-flex min-h-11 cursor-pointer items-center rounded-full border bg-background px-4 text-sm font-medium transition-colors select-none hover:bg-muted has-checked:border-primary has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:ring-[3px] has-focus-visible:ring-ring"
+                        className={cn(
+                            'cursor-pointer border bg-background text-sm font-semibold transition-[color,background-color,scale,box-shadow] duration-300 ease-spring select-none hover:border-primary/50 active:scale-95 has-focus-visible:ring-[3px] has-focus-visible:ring-ring',
+                            item,
+                            value.includes(option.value) &&
+                                cn(
+                                    'border-transparent bg-brand text-primary-foreground shadow-brand hover:border-transparent',
+                                    option.checkedClass,
+                                ),
+                        )}
                     >
                         <input
                             type={multiple ? 'checkbox' : 'radio'}
@@ -169,6 +251,7 @@ export function Choices<T extends string>({
                             }
                             className="sr-only"
                         />
+                        {option.icon}
                         {option.label}
                     </label>
                 ))}

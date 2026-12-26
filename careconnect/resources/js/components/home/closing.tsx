@@ -22,7 +22,7 @@ export function Closing({ start }: { start: RouteDefinition<'get'> }) {
             data-inview={inView}
             className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8"
         >
-            <div className="grid grid-cols-1 overflow-hidden rounded-3xl bg-primary text-white lg:grid-cols-[17rem_1fr]">
+            <div className="grid grid-cols-1 overflow-hidden rounded-[2rem] bg-brand text-white shadow-lift lg:grid-cols-[17rem_1fr]">
                 <img
                     src="/images/home/walking.jpg"
                     alt=""
@@ -44,7 +44,7 @@ export function Closing({ start }: { start: RouteDefinition<'get'> }) {
                             key={key}
                             className="flex flex-col gap-4 border-white/30 min-[400px]:flex-row xl:border-l xl:px-6"
                         >
-                            <span className="grid size-14 shrink-0 place-items-center rounded-full bg-white text-primary">
+                            <span className="grid size-14 shrink-0 place-items-center rounded-full bg-white text-primary shadow-tile">
                                 <Icon className="size-7" aria-hidden />
                             </span>
                             <div>
@@ -58,7 +58,7 @@ export function Closing({ start }: { start: RouteDefinition<'get'> }) {
                                     href={href}
                                     className={cn(
                                         buttonVariants(),
-                                        'mt-4 bg-white text-foreground hover:bg-secondary',
+                                        'mt-4 bg-white bg-none text-foreground shadow-tile hover:bg-secondary',
                                     )}
                                 >
                                     {t(`${key}Open`)}

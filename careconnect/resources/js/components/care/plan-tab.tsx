@@ -203,13 +203,16 @@ export function PlanTab({ booking, plan, related, can }: CareProps) {
                 }
             >
                 <h3 className="mb-3 font-semibold">{t('plan.goals')}</h3>
-                <ol className="mb-5 grid gap-3">
+                <ol className="mb-6 grid gap-3">
                     {plan.goals.map((goal, i) => (
-                        <li key={goal + i} className="flex gap-3">
-                            <span className="grid size-7 shrink-0 place-items-center rounded-full bg-primary/10 text-sm font-bold text-primary">
+                        <li
+                            key={goal + i}
+                            className="flex items-center gap-4 rounded-2xl bg-secondary/60 p-4 text-lg"
+                        >
+                            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand font-extrabold text-primary-foreground shadow-brand">
                                 {i + 1}
                             </span>
-                            <span className="min-w-0 pt-0.5 [overflow-wrap:anywhere]">
+                            <span className="min-w-0 [overflow-wrap:anywhere]">
                                 {goal}
                             </span>
                         </li>
@@ -264,7 +267,10 @@ export function PlanTab({ booking, plan, related, can }: CareProps) {
                     {[...versions]
                         .sort((a, b) => b.version - a.version)
                         .map((v) => (
-                            <li key={v.id} className="grid gap-0.5">
+                            <li
+                                key={v.id}
+                                className="relative grid gap-0.5 pl-6 before:absolute before:top-1.5 before:left-0 before:size-3 before:rounded-full before:bg-border first:before:bg-primary"
+                            >
                                 <p className="font-semibold">
                                     {t('plan.version', { version: v.version })}
                                 </p>

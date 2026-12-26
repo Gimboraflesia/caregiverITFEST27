@@ -1,5 +1,12 @@
 import { Link } from '@inertiajs/react';
-import { ClipboardList, Play, Search, ShieldCheck, Star } from 'lucide-react';
+import {
+    ClipboardList,
+    NotebookPen,
+    Play,
+    Search,
+    ShieldCheck,
+    Star,
+} from 'lucide-react';
 import type { CSSProperties } from 'react';
 import {
     CloudDoodle,
@@ -27,14 +34,14 @@ export function Hero({ start }: { start: RouteDefinition<'get'> }) {
     return (
         <section
             id="top"
-            className="relative isolate overflow-hidden bg-shell lg:min-h-[38rem]"
+            className="relative isolate overflow-hidden bg-shell lg:min-h-[44rem]"
         >
             <svg className="absolute size-0" aria-hidden="true">
                 <clipPath id="hero-curve" clipPathUnits="objectBoundingBox">
                     <path d="M.32 0C.14.13.1.5 0 1H1V0Z" />
                 </clipPath>
             </svg>
-            <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
+            <div className="mx-auto max-w-7xl px-4 pt-28 pb-12 sm:px-6 lg:px-8 lg:pt-40 lg:pb-28">
                 <div className="relative lg:w-[52%]">
                     <h1 className="animate-rise text-[2.6rem] leading-[1.08] font-extrabold tracking-tight sm:text-6xl">
                         {t('home.hero.line1')}
@@ -67,7 +74,7 @@ export function Hero({ start }: { start: RouteDefinition<'get'> }) {
                             >
                                 <span
                                     className={cn(
-                                        'grid size-11 shrink-0 place-items-center rounded-full',
+                                        'grid size-12 shrink-0 place-items-center rounded-full shadow-tile',
                                         tone,
                                     )}
                                 >
@@ -99,20 +106,52 @@ export function Hero({ start }: { start: RouteDefinition<'get'> }) {
                 </div>
             </div>
             <CloudDoodle
-                className="absolute top-8 left-[44%] hidden w-28 animate-drift lg:block"
+                className="absolute top-28 left-[45%] hidden w-28 animate-drift lg:block"
                 style={delay(700)}
             />
-            <StarDoodle className="absolute top-52 left-[51%] hidden w-9 -rotate-6 lg:block" />
+            <StarDoodle className="absolute top-72 left-[51%] hidden w-9 -rotate-6 lg:block" />
             <SparkDoodle
                 className="absolute bottom-40 left-[49%] hidden w-7 lg:block"
                 style={delay(1000)}
             />
-            <img
-                src="/images/home/listening.jpg"
-                alt={t('home.hero.photo')}
-                fetchPriority="high"
-                className="h-80 w-full rounded-tl-[7rem] object-cover object-[60%_30%] sm:h-[28rem] lg:absolute lg:inset-y-0 lg:right-0 lg:-z-10 lg:h-full lg:w-[52%] lg:rounded-none lg:[clip-path:url(#hero-curve)]"
-            />
+            <div className="relative lg:absolute lg:inset-y-0 lg:right-0 lg:-z-10 lg:w-[52%]">
+                <img
+                    src="/images/home/listening.jpg"
+                    alt={t('home.hero.photo')}
+                    fetchPriority="high"
+                    className="h-80 w-full rounded-tl-[7rem] object-cover object-[60%_30%] sm:h-[28rem] lg:h-full lg:rounded-none lg:[clip-path:url(#hero-curve)]"
+                />
+                <p
+                    className="absolute bottom-5 left-4 flex animate-rise items-center gap-3 rounded-2xl bg-card/95 p-3 pr-5 shadow-float sm:left-8 lg:bottom-16 lg:left-2"
+                    style={delay(700)}
+                >
+                    <span className="grid size-13 place-items-center rounded-full bg-brand text-lg font-extrabold text-white shadow-brand">
+                        89
+                    </span>
+                    <span className="grid leading-tight">
+                        <b className="font-extrabold">{t('home.hero.match')}</b>
+                        <span className="text-sm text-muted-foreground">
+                            {t('home.hero.matchText')}
+                        </span>
+                    </span>
+                </p>
+                <p
+                    className="absolute right-10 bottom-36 hidden animate-rise items-center gap-3 rounded-2xl bg-card/95 p-3 pr-5 shadow-float xl:flex"
+                    style={delay(950)}
+                >
+                    <span className="grid size-11 place-items-center rounded-full bg-sunny shadow-tile">
+                        <NotebookPen className="size-5" aria-hidden />
+                    </span>
+                    <span className="grid leading-tight">
+                        <b className="font-extrabold">
+                            {t('home.hero.report')}
+                        </b>
+                        <span className="text-sm text-muted-foreground">
+                            {t('home.hero.reportText')}
+                        </span>
+                    </span>
+                </p>
+            </div>
         </section>
     );
 }

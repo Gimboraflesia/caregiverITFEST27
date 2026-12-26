@@ -12,7 +12,7 @@ export default function AuthLayout({ children, title, description }: Props) {
     const { t } = useI18n();
 
     return (
-        <div className="relative isolate min-h-svh overflow-x-clip bg-mist">
+        <div className="relative isolate min-h-svh overflow-x-clip bg-app">
             <CloudDoodle className="absolute top-28 left-[8%] -z-10 hidden w-36 lg:block" />
             <CloudDoodle className="absolute right-[7%] bottom-24 -z-10 hidden w-44 lg:block" />
             <HeartDoodle className="absolute top-1/2 right-[14%] -z-10 hidden w-12 rotate-12 lg:block" />
@@ -23,7 +23,7 @@ export default function AuthLayout({ children, title, description }: Props) {
                     </Link>
                     <LanguageSwitch />
                 </div>
-                <div className="grid gap-8 rounded-3xl bg-card p-6 shadow-card sm:p-10">
+                <div className="grid gap-8 rounded-3xl bg-card p-6 shadow-float sm:p-10">
                     <div className="grid gap-2">
                         <h1 className="text-3xl font-extrabold tracking-tight">
                             {t(title)}

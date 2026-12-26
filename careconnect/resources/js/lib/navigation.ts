@@ -36,19 +36,34 @@ import { index as caregivers } from '@/routes/caregivers';
 export type NavItem = {
     href: { url: string; method: 'get' };
     label: TextKey;
+    /** Nama pendek untuk navbar. */
+    tab?: TextKey;
     icon: LucideIcon;
 };
+
+/** Jumlah menu yang tampil langsung. Sisanya masuk ke "Lainnya", jadi totalnya lima. */
+export const TAB_COUNT = 4;
 
 /** Menu tiap peran, urut dari yang paling sering dipakai. */
 export const NAVIGATION: Record<Role, NavItem[]> = {
     seeker: [
         { href: dashboard(), label: 'nav.dashboard', icon: LayoutGrid },
-        { href: caregivers(), label: 'menu.caregivers', icon: Search },
+        {
+            href: caregivers(),
+            label: 'menu.caregivers',
+            tab: 'nav.search',
+            icon: Search,
+        },
+        {
+            href: bookings(),
+            label: 'menu.bookings',
+            tab: 'nav.bookings',
+            icon: CalendarDays,
+        },
+        { href: care(), label: 'menu.care', icon: NotebookPen },
         { href: assessment(), label: 'menu.assessment', icon: ClipboardList },
         { href: matches(), label: 'menu.matches', icon: Sparkles },
         { href: compare(), label: 'menu.compare', icon: GitCompare },
-        { href: bookings(), label: 'menu.bookings', icon: CalendarDays },
-        { href: care(), label: 'menu.care', icon: NotebookPen },
         { href: contacts(), label: 'menu.contacts', icon: Users },
         { href: feedback(), label: 'menu.feedback', icon: Star },
         { href: safety(), label: 'menu.safety', icon: ShieldCheck },
@@ -60,7 +75,12 @@ export const NAVIGATION: Record<Role, NavItem[]> = {
             label: 'menu.schedule',
             icon: CalendarDays,
         },
-        { href: bookings(), label: 'menu.bookings', icon: ClipboardList },
+        {
+            href: bookings(),
+            label: 'menu.bookings',
+            tab: 'nav.bookings',
+            icon: ClipboardList,
+        },
         { href: care(), label: 'menu.care', icon: NotebookPen },
         {
             href: caregiver.profile(),
@@ -82,7 +102,12 @@ export const NAVIGATION: Record<Role, NavItem[]> = {
             label: 'menu.adminCaregivers',
             icon: HeartHandshake,
         },
-        { href: bookings(), label: 'menu.bookings', icon: CalendarDays },
+        {
+            href: bookings(),
+            label: 'menu.bookings',
+            tab: 'nav.bookings',
+            icon: CalendarDays,
+        },
         {
             href: admin.moderation(),
             label: 'menu.moderation',

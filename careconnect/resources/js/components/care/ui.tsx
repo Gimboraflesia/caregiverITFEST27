@@ -2,6 +2,7 @@ import { Head, Link } from '@inertiajs/react';
 import type { LucideIcon } from 'lucide-react';
 import { CircleCheck, Info, Star, TriangleAlert } from 'lucide-react';
 import { useState, type ComponentProps, type ReactNode } from 'react';
+import { CloudDoodle, HeartDoodle } from '@/components/doodles';
 import { useI18n } from '@/i18n';
 import type { Paginated } from '@/lib/types';
 import { cn } from '@/lib/utils';
@@ -21,31 +22,66 @@ export function Page({
     title,
     description,
     actions,
+    banner = false,
+    bare = false,
     children,
 }: {
     title: string;
     description?: ReactNode;
     actions?: ReactNode;
+    /** Kepala halaman berupa panel teal, untuk dasbor. */
+    banner?: boolean;
+    /** Tanpa kepala halaman, kalau isinya sudah menampilkan `h1` sendiri. */
+    bare?: boolean;
     children: ReactNode;
 }) {
     return (
-        <div className="mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)] gap-6 p-4 pb-28 md:p-8 md:pb-28">
+        <div className="mx-auto grid w-full max-w-6xl page-enter grid-cols-[minmax(0,1fr)] gap-6 p-4 pb-48 sm:px-6 lg:pb-28 print:p-0">
             <Head title={title} />
-            <header className="flex flex-wrap items-end justify-between gap-4">
-                <div className="grid max-w-2xl gap-1.5">
-                    <h1 className="text-2xl font-extrabold tracking-tight text-balance md:text-3xl">
-                        {title}
-                    </h1>
-                    {description && (
-                        <p className="text-muted-foreground">{description}</p>
+            {!bare && (
+                <header
+                    className={cn(
+                        'flex flex-wrap items-end justify-between gap-4',
+                        banner &&
+                            'relative isolate items-center overflow-hidden rounded-3xl bg-brand p-6 text-primary-foreground shadow-lift md:p-9',
                     )}
-                </div>
-                {actions && (
-                    <div className="flex flex-wrap gap-2 print:hidden">
-                        {actions}
+                >
+                    {banner && (
+                        <>
+                            <CloudDoodle className="absolute -top-2 right-1/3 -z-10 w-28 text-white/25" />
+                            <CloudDoodle className="absolute right-4 -bottom-5 -z-10 w-40 text-white/20" />
+                            <HeartDoodle className="absolute top-5 right-6 -z-10 w-9 rotate-12 text-coral max-sm:opacity-60 sm:top-auto sm:right-[42%] sm:bottom-5" />
+                        </>
+                    )}
+                    <div className="grid max-w-2xl gap-1.5">
+                        <h1 className="text-2xl font-extrabold tracking-tight text-balance md:text-3xl">
+                            {title}
+                        </h1>
+                        {description && (
+                            <p
+                                className={
+                                    banner
+                                        ? 'text-white/90'
+                                        : 'text-muted-foreground'
+                                }
+                            >
+                                {description}
+                            </p>
+                        )}
                     </div>
-                )}
-            </header>
+                    {actions && (
+                        <div
+                            className={cn(
+                                'flex flex-wrap gap-2 print:hidden',
+                                banner &&
+                                    '*:border-0 *:bg-white *:bg-none *:text-foreground *:shadow-tile *:hover:bg-secondary',
+                            )}
+                        >
+                            {actions}
+                        </div>
+                    )}
+                </header>
+            )}
             {children}
         </div>
     );
@@ -145,8 +181,8 @@ export function Empty({
     action?: ReactNode;
 }) {
     return (
-        <div className="grid justify-items-center gap-3 rounded-2xl border border-dashed px-6 py-12 text-center">
-            <span className="grid size-14 place-items-center rounded-full bg-primary/10 text-primary">
+        <div className="grid justify-items-center gap-3 rounded-2xl border-2 border-dashed border-primary/25 bg-card/60 px-6 py-12 text-center">
+            <span className="grid size-16 place-items-center rounded-3xl bg-brand text-primary-foreground shadow-brand">
                 <Icon className="size-7" aria-hidden />
             </span>
             <h2 className="text-lg font-bold">{title}</h2>
@@ -167,7 +203,7 @@ export function Stat({
 }) {
     return (
         <div className="flex items-center gap-3 rounded-2xl bg-card p-4 shadow-card">
-            <span className="hidden size-11 shrink-0 place-items-center rounded-full bg-primary/10 text-primary sm:grid">
+            <span className="hidden size-12 shrink-0 place-items-center rounded-2xl bg-brand text-primary-foreground shadow-brand sm:grid">
                 <Icon className="size-5" aria-hidden />
             </span>
             <p className="grid min-w-0">
@@ -209,7 +245,7 @@ export function LinkTabs({
                             aria-current={
                                 tab.key === active ? 'page' : undefined
                             }
-                            className="inline-flex min-h-11 items-center gap-2 rounded-full border bg-card px-4 text-sm font-semibold transition-colors hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none aria-[current=page]:border-primary aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground"
+                            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-card px-4 text-sm font-semibold shadow-card transition-colors hover:text-primary focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none aria-[current=page]:bg-brand aria-[current=page]:text-primary-foreground aria-[current=page]:shadow-brand"
                         >
                             {tab.label}
                             {tab.count !== undefined && (
@@ -312,7 +348,7 @@ export function Pager({ page }: { page: Paginated<unknown> }) {
     const { t } = useI18n();
     if (page.last_page === 1) return null;
     const link =
-        'inline-flex min-h-11 items-center rounded-full border bg-card px-4 text-sm font-semibold hover:bg-muted';
+        'inline-flex min-h-11 items-center rounded-full bg-card px-4 text-sm font-semibold shadow-card hover:text-primary';
     return (
         <nav
             aria-label={t('pager.label')}

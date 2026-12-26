@@ -2,7 +2,7 @@ import { router, useForm } from '@inertiajs/react';
 import { Star } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { AreaField, Choices, SelectField } from '@/components/care/form';
-import { ScoreRing } from '@/components/care/score';
+import { ScoreBloom } from '@/components/care/score';
 import { StarInput } from '@/components/care/star-input';
 import { Empty, Facts, Notice, Page, Panel, Stars } from '@/components/care/ui';
 import { Button } from '@/components/ui/button';
@@ -194,7 +194,7 @@ export default function Feedback({
                 {assessment && (
                     <Panel title={t('compare.score')}>
                         <div className="flex items-center gap-4">
-                            <ScoreRing
+                            <ScoreBloom
                                 match={scoreMatch(
                                     caregiver,
                                     toRequest(assessment),
