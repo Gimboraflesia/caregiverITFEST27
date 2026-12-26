@@ -12,12 +12,12 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.tsx'],
             refresh: true,
             fonts: [
-                local('Plus Jakarta Sans', {
+                local('Nunito', {
                     variants: [400, 500, 600, 700, 800].map((weight) => ({
-                        src: `resources/fonts/plus-jakarta-sans-latin-${weight}-normal.woff2`,
+                        src: `resources/fonts/nunito-latin-${weight}-normal.woff2`,
                         weight,
                     })),
-                    preload: [{ weight: 400 }, { weight: 700 }],
+                    preload: [{ weight: 500 }, { weight: 800 }],
                 }),
             ],
         }),

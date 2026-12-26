@@ -85,4 +85,4 @@ Migrasi dijalankan otomatis oleh Railway saat start. Seeder dijalankan sekali da
 
 ## Belum ada
 
-Halaman lengkap (menunggu desain), lupa kata sandi dan verifikasi email (butuh layanan email), pembayaran sungguhan.
+Lupa kata sandi dan verifikasi email (butuh layanan email), pembayaran sungguhan.

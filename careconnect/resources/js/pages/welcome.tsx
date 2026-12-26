@@ -1,50 +1,49 @@
-import { Head, Link, usePage } from '@inertiajs/react';
-import AppLogo from '@/components/app-logo';
-import { LanguageSwitch } from '@/components/language-switch';
-import { Button } from '@/components/ui/button';
+import { Head, usePage } from '@inertiajs/react';
+import { Categories } from '@/components/home/categories';
+import { Closing } from '@/components/home/closing';
+import { Demo } from '@/components/home/demo';
+import { Features } from '@/components/home/features';
+import { Hero } from '@/components/home/hero';
+import { Moments } from '@/components/home/moments';
+import { Steps } from '@/components/home/steps';
+import { Support } from '@/components/home/support';
+import { Trust } from '@/components/home/trust';
+import { SiteFooter } from '@/components/site-footer';
+import { SiteHeader } from '@/components/site-header';
 import { useI18n } from '@/i18n';
-import { dashboard, login, register } from '@/routes';
+import { useReference } from '@/hooks/use-reference';
+import { dashboard, register } from '@/routes';
+import { edit as assessment } from '@/routes/assessment';
 
-/** Halaman depan sementara, menunggu desain. */
 export default function Welcome() {
     const { t } = useI18n();
-    const { auth } = usePage().props;
+    const { activeCategories } = useReference();
+    const role = usePage().props.auth.user?.role;
+    // Asesmen hanya untuk keluarga; pengunjung perlu membuat akun dulu.
+    const start = !role
+        ? register()
+        : role === 'seeker'
+          ? assessment()
+          : dashboard();
 
     return (
-        <div className="mx-auto flex min-h-svh max-w-3xl flex-col p-6">
-            <Head title={t('home.title')} />
-            <header className="flex items-center justify-between">
-                <div className="flex items-center">
-                    <AppLogo />
-                </div>
-                <LanguageSwitch />
-            </header>
-            <main className="flex flex-1 flex-col justify-center gap-6 py-16">
-                <h1 className="text-4xl font-bold tracking-tight text-balance">
-                    {t('home.title')}
-                </h1>
-                <p className="max-w-prose text-lg text-muted-foreground">
-                    {t('home.text')}
-                </p>
-                <div className="flex flex-wrap gap-3">
-                    {auth.user ? (
-                        <Button asChild size="lg">
-                            <Link href={dashboard()}>{t('nav.dashboard')}</Link>
-                        </Button>
-                    ) : (
-                        <>
-                            <Button asChild size="lg">
-                                <Link href={register()}>
-                                    {t('auth.register')}
-                                </Link>
-                            </Button>
-                            <Button asChild size="lg" variant="outline">
-                                <Link href={login()}>{t('auth.login')}</Link>
-                            </Button>
-                        </>
-                    )}
-                </div>
+        <>
+            <Head title={t('home.title')}>
+                <meta name="description" content={t('home.text')} />
+            </Head>
+            <SiteHeader />
+            <main className="overflow-x-clip">
+                <Hero start={start} />
+                <Moments />
+                <Categories categories={activeCategories} start={start} />
+                <Steps />
+                <Features start={start} />
+                <Support />
+                <Trust />
+                <Demo />
+                <Closing start={start} />
             </main>
-        </div>
+            <SiteFooter />
+        </>
     );
 }

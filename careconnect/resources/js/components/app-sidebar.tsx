@@ -1,5 +1,5 @@
 import { Link, router, usePage } from '@inertiajs/react';
-import { LayoutGrid, LogOut, Settings } from 'lucide-react';
+import { LogOut, Settings } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import {
     Sidebar,
@@ -12,15 +12,18 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { useI18n } from '@/i18n';
+import { NAVIGATION } from '@/lib/navigation';
 import { dashboard, logout } from '@/routes';
 import { edit } from '@/routes/profile';
 
 export function AppSidebar() {
     const { t } = useI18n();
-    const { url } = usePage();
+    const { url, props } = usePage();
+    const path = url.split('?')[0];
+    const role = props.auth.user?.role;
     const items = [
-        { href: dashboard(), label: t('nav.dashboard'), icon: LayoutGrid },
-        { href: edit(), label: t('nav.settings'), icon: Settings },
+        ...(role ? NAVIGATION[role] : []),
+        { href: edit(), label: 'nav.settings', icon: Settings } as const,
     ];
 
     return (
@@ -37,13 +40,15 @@ export function AppSidebar() {
                             <SidebarMenuItem key={item.href.url}>
                                 <SidebarMenuButton
                                     asChild
-                                    className="h-11"
-                                    isActive={url.startsWith(item.href.url)}
-                                    tooltip={{ children: item.label }}
+                                    className="h-11 rounded-lg px-3 font-semibold data-[active=true]:font-bold"
+                                    isActive={`${path}/`.startsWith(
+                                        `${item.href.url}/`,
+                                    )}
+                                    tooltip={{ children: t(item.label) }}
                                 >
                                     <Link href={item.href}>
                                         <item.icon aria-hidden />
-                                        <span>{item.label}</span>
+                                        <span>{t(item.label)}</span>
                                     </Link>
                                 </SidebarMenuButton>
                             </SidebarMenuItem>

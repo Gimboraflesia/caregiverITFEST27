@@ -3,6 +3,12 @@ import type { en } from './en';
 // Kunci yang belum diterjemahkan membuat pemeriksaan tipe gagal.
 export const id: Record<keyof typeof en, string> = {
     'nav.dashboard': 'Dasbor',
+    'nav.home': 'Beranda',
+    'nav.care': 'Layanan',
+    'nav.how': 'Cara kerja',
+    'nav.features': 'Fitur',
+    'nav.trust': 'Keamanan',
+    'nav.demo': 'Coba demo',
     'nav.settings': 'Pengaturan',
     'nav.logout': 'Keluar',
     'nav.menu': 'Menu',
@@ -13,6 +19,196 @@ export const id: Record<keyof typeof en, string> = {
     'home.title': 'Pendampingan yang pas untuk keluarga Anda',
     'home.text':
         'CareConnect membantu Anda mencari, membandingkan, dan memesan pendamping, lalu menjaga semua orang tetap tahu kabarnya selama perawatan berjalan.',
+
+    'home.cta.find': 'Cari pendamping',
+    'home.cta.demo': 'Coba demo',
+    'home.cta.assess': 'Coba asesmen',
+
+    'home.hero.line1': 'Pendamping tepat,',
+    'home.hero.line2': 'keluarga tenang',
+    'home.hero.text':
+        'Temukan pendamping untuk lansia, anak, pemulihan pasca rawat inap, dan kebutuhan khusus. Bandingkan kecocokan, jadwal, dan tarifnya sebelum memesan.',
+    'home.hero.photo': 'Pendamping mendengarkan seorang lansia di rumah',
+    'home.proof.score': '5 faktor kecocokan',
+    'home.proof.checks': '4 cek tiap pendamping',
+    'home.proof.record': '1 catatan bersama',
+
+    'home.moments.label': 'Perawatan sehari-hari',
+    'home.moments.title': 'Perawatan yang baik dimulai dengan hadir',
+    'home.moments.text':
+        'Bantuan kecil membuat seseorang merasa lebih aman, terhubung, dan nyaman di rumah.',
+    'home.moments.listen': 'Waktu untuk mendengar',
+    'home.moments.listenText': 'Perawatan dimulai dengan memahami orangnya.',
+    'home.moments.move': 'Bantuan untuk bergerak',
+    'home.moments.moveText': 'Bantuan harian yang menjaga kemandirian.',
+    'home.moments.movePhoto': 'Pendamping membantu seorang lansia berjalan',
+    'home.moments.connect': 'Ruang untuk terhubung',
+    'home.moments.connectText': 'Rutinitas yang akrab dan teman yang berarti.',
+    'home.moments.connectPhoto':
+        'Pendamping menemani lansia beraktivitas bersama',
+
+    'home.categories.title': 'Perawatan apa yang Anda butuhkan?',
+    'home.categories.text':
+        'Pilih kategori, lalu jawab beberapa pertanyaan. Sekitar dua menit.',
+
+    'home.how.title': 'Dari pertanyaan pertama sampai perawatan berjalan',
+    'home.how.text':
+        'Setiap langkah tersambung, jadi keluarga tidak perlu mengulang cerita.',
+    'home.how.tell': 'Ceritakan kebutuhan',
+    'home.how.tellText':
+        'Asesmen singkat tentang perawatan, jadwal, area, dan anggaran.',
+    'home.how.score': 'Lihat alasan cocoknya',
+    'home.how.scoreText':
+        'Setiap pendamping mendapat skor dari 100, lengkap dengan alasannya.',
+    'home.how.compare': 'Baca profil, bandingkan',
+    'home.how.compareText':
+        'Buka paspor pendamping dan bandingkan sampai tiga orang sekaligus.',
+    'home.how.book': 'Pesan dan pantau',
+    'home.how.bookText':
+        'Bagikan rencana, terima laporan harian, dan serah terima dengan lancar.',
+
+    'home.features.title': 'Tiga hal yang membuat CareConnect berbeda',
+    'home.score.title': 'Skor kecocokan perawatan',
+    'home.score.text':
+        'Bukan rating bintang. Skornya disusun dari jawaban keluarga dan setiap poin dijelaskan. Coba ubah kebutuhan atau anggaran di contoh ini.',
+    'home.score.point1': 'Lima faktor dengan bobot yang terbuka',
+    'home.score.point2':
+        'Kelebihan dan kekurangan dijelaskan dengan bahasa sederhana',
+    'home.score.point3': 'Masukan keluarga menguji ketepatan skor',
+    'home.score.person': 'Contoh pendamping lansia di Tebet',
+    'home.score.result': 'Skor kecocokan {total} dari 100',
+    'home.score.band.strong': 'Sangat cocok',
+    'home.score.band.good': 'Cocok',
+    'home.score.band.partial': 'Cukup cocok',
+    'home.score.needsAsk': 'Bantuan yang dibutuhkan',
+    'home.score.need.mobility': 'Mobilitas',
+    'home.score.need.medication': 'Pengingat obat',
+    'home.score.need.dementia': 'Demensia',
+    'home.score.need.meals': 'Makan',
+    'home.score.need.night': 'Jaga malam',
+    'home.score.budgetAsk': 'Anggaran maksimal',
+    'home.score.perHour': '{rate}/jam',
+    'home.score.factor.needs': 'Kebutuhan',
+    'home.score.factor.category': 'Kategori',
+    'home.score.factor.schedule': 'Jadwal',
+    'home.score.factor.location': 'Lokasi',
+    'home.score.factor.budget': 'Anggaran',
+
+    'home.passport.title': 'Paspor pendamping',
+    'home.passport.text':
+        'Satu profil yang ikut ke mana pun pendamping bekerja: caranya merawat, caranya berkomunikasi, dan hal yang tidak ia lakukan.',
+    'home.passport.point1': 'Gaya merawat dan cara berkomunikasi',
+    'home.passport.point2': 'Batasan kerja disampaikan sejak awal',
+    'home.passport.point3':
+        'Status cek identitas, latar belakang, sertifikat, dan referensi',
+    'home.passport.sample': 'Contoh paspor',
+    'home.passport.verified': 'Terverifikasi',
+    'home.passport.style': 'Gaya merawat',
+    'home.passport.styleText':
+        'Memberi semangat dan praktis. Membantu orang melakukan sendiri selama aman.',
+    'home.passport.communication': 'Komunikasi',
+    'home.passport.communicationText':
+        'Laporan tertulis harian dan telepon ringkasan tiap minggu.',
+    'home.passport.boundaries': 'Batasan',
+    'home.passport.boundariesText':
+        'Mengikuti rencana fisioterapis dan tidak mengubah latihan.',
+    'home.passport.certificate': 'Sertifikat',
+    'home.passport.certificateText': 'Asisten Perawatan Lansia, 2019',
+
+    'home.record.title': 'Catatan perawatan yang berlanjut',
+    'home.record.text':
+        'Perawatan tetap berjalan walau pendamping berganti, karena semuanya ada di satu catatan milik keluarga.',
+    'home.record.point1': 'Keluarga menulis dan memperbarui rencana',
+    'home.record.point2': 'Pendamping mengirim laporan setiap kunjungan',
+    'home.record.point3':
+        'Pendamping baru langsung tahu yang perlu dilanjutkan',
+    'home.record.plan': 'Rencana perawatan',
+    'home.record.planText': 'Kondisi orang yang dirawat dan tujuannya',
+    'home.record.report': 'Laporan harian',
+    'home.record.reportText':
+        'Suasana hati, bantuan yang diberikan, dan kejadian',
+    'home.record.history': 'Riwayat perawatan',
+    'home.record.historyText': 'Linimasa dan perubahan suasana hati',
+    'home.record.handover': 'Catatan serah terima',
+    'home.record.handoverText': 'Yang membantu dan yang perlu dihindari',
+
+    'home.support.label': 'Fitur pendukung',
+    'home.support.title': 'Hal kecil yang memudahkan keluarga',
+    'home.support.contacts': 'Kontak perawatan',
+    'home.support.contactsText':
+        'Simpan email orang tepercaya dan hubungi mereka dari aplikasi email Anda.',
+    'home.support.search': 'Cari dan saring',
+    'home.support.searchText':
+        'Cari berdasarkan keahlian, area, tarif, rating, dan jadwal.',
+    'home.support.feedback': 'Masukan keluarga',
+    'home.support.feedbackText':
+        'Beri rating dan jawab apakah skornya memang tepat.',
+    'home.support.safety': 'Panduan aman',
+    'home.support.safetyText':
+        'Daftar periksa keamanan dan cara melaporkan masalah.',
+
+    'home.trust.title': 'Kepercayaan dibuktikan, bukan diklaim',
+    'home.trust.text':
+        'Keempat cek ditampilkan terpisah di profil pendamping. Cek yang masih ditinjau diberi label dan tidak pernah disebut terverifikasi.',
+    'home.trust.identity': 'Identitas',
+    'home.trust.identityText': 'KTP dicocokkan dengan profil',
+    'home.trust.background': 'Latar belakang',
+    'home.trust.backgroundText': 'Surat keterangan kepolisian ditinjau',
+    'home.trust.certificate': 'Sertifikat',
+    'home.trust.certificateText': 'Dikonfirmasi ke lembaga penerbit',
+    'home.trust.references': 'Referensi',
+    'home.trust.referencesText': 'Keluarga sebelumnya dihubungi',
+    'home.trust.report':
+        'Hari ini lebih tenang. Sarapannya lebih sedikit, tetapi minumnya baik.',
+    'home.trust.reportBy': 'Contoh laporan harian untuk keluarga',
+    'home.trust.notice':
+        'Situs ini prototipe kompetisi. Pendamping, verifikasi, dan pembayarannya hanya simulasi.',
+
+    'home.demo.title': 'Coba dari tiga sudut pandang',
+    'home.demo.text':
+        'Pilih akun demo, lalu masuk dengan kata sandi demo dari tim CareConnect.',
+    'home.demo.seeker': 'Keluarga',
+    'home.demo.seekerText':
+        'Dewi mencari pendamping untuk ayahnya, memesan, lalu memantau perawatannya.',
+    'home.demo.seekerOpen': 'Masuk sebagai keluarga',
+    'home.demo.caregiver': 'Pendamping',
+    'home.demo.caregiverText':
+        'Ratna mengelola permintaan, jadwal, rencana perawatan, dan laporan harian.',
+    'home.demo.caregiverOpen': 'Masuk sebagai pendamping',
+    'home.demo.admin': 'Admin',
+    'home.demo.adminText':
+        'Tim CareConnect memverifikasi pendamping dan menangani keluhan serta masukan.',
+    'home.demo.adminOpen': 'Masuk sebagai admin',
+    'home.demo.tour': 'Tur lima menit',
+    'home.demo.tour1':
+        'Sebagai keluarga, isi asesmen dan lihat urutan kecocokannya.',
+    'home.demo.tour2':
+        'Buka paspor, bandingkan pendamping, lalu ajukan pemesanan.',
+    'home.demo.tour3':
+        'Sebagai pendamping, terima permintaan dan isi laporan harian.',
+    'home.demo.tour4':
+        'Kembali sebagai keluarga, ubah rencana dan baca riwayatnya.',
+    'home.demo.tour5':
+        'Kirim masukan, lalu cek sebagai admin di halaman moderasi.',
+
+    'home.closing.title': 'Siap menemukan pendamping yang pas?',
+    'home.closing.text':
+        'Mulai dari kebutuhan keluarga Anda, bukan dari daftar nama.',
+    'home.closing.family': 'Untuk keluarga',
+    'home.closing.familyText': 'Isi asesmen sekitar dua menit.',
+    'home.closing.familyOpen': 'Cari pendamping',
+    'home.closing.caregiver': 'Untuk pendamping',
+    'home.closing.caregiverText': 'Buat profil, lalu tim meninjaunya.',
+    'home.closing.caregiverOpen': 'Daftar jadi pendamping',
+
+    'home.footer.text':
+        'Membantu keluarga menemukan pendamping dan menjaga semua orang tetap tahu kabarnya.',
+    'home.footer.explore': 'Jelajahi',
+    'home.footer.account': 'Akun',
+    'home.footer.prototype': 'Tentang prototipe',
+    'home.footer.disclaimer':
+        'Dibuat untuk tema Layanan Sosial dan Kesejahteraan. Semua orang dan organisasi yang ditampilkan fiktif.',
+    'home.footer.photos': 'Foto dari Unsplash:',
 
     'auth.login': 'Masuk',
     'auth.loginText': 'Pakai email dan kata sandi yang Anda daftarkan.',
