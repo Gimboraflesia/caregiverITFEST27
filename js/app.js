@@ -36,7 +36,7 @@
     const S = CC.S();
     if (S.role === 'caregiver') { const c = CC.cg(S.caregiverId); return { name: c.name, tone: c.tone }; }
     if (S.role === 'admin') return { name: 'Care Team Admin', tone: 2 };
-    return { name: S.seeker.name, tone: 1 };
+    return { name: (S.auth && S.auth.name) || S.seeker.name, tone: 1 };
   };
   CC.setRole = (role, cgId) => { const S = CC.S(); S.role = role; if (cgId) S.caregiverId = cgId; CC.save(); };
   CC.actAs = (role, cgId, path) => { CC.setRole(role, cgId); CC.toast('Now viewing as ' + CC.ROLE[role] + (role === 'caregiver' ? ': ' + CC.cg(CC.S().caregiverId).name : '')); CC.go(path || '/dashboard'); };
@@ -44,7 +44,7 @@
   function navActive(href, path, def) { const t = def && def.nav ? def.nav : path; return href === '/dashboard' ? t === '/dashboard' : t === href || t.startsWith(href + '/'); }
 
   function header(def) {
-    const S = CC.S(), me = CC.whoAmI(), landing = def.layout === 'landing';
+    const S = CC.S(), me = CC.whoAmI(), landing = def.layout === 'landing', authPage = def.layout === 'auth', signedIn = !!(S.auth && S.auth.signedIn);
     const roleItems = ['seeker', 'caregiver', 'admin'].map((r) => {
       const n = r === 'seeker' ? S.seeker.name : r === 'admin' ? 'Care Team Admin' : CC.cg(S.caregiverId).name;
       return `<button type="button" class="pop-item" role="menuitemradio" aria-checked="${S.role === r}" data-action="switchRole" data-role="${r}">${CC.avatar(n, r === 'seeker' ? 1 : r === 'admin' ? 2 : 3, 'sm')}<span><b>${CC.ROLE[r]}</b><small>${esc(n)}</small></span></button>`;
@@ -54,16 +54,17 @@
       <a class="logo" href="#/" aria-label="CareConnect home"><span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-heart-pulse"></i></span><span>CareConnect</span></a>
       ${landing ? `<nav class="topnav" aria-label="Sections"><a href="#/" data-action="scrollTo" data-target="how">How it works</a><a href="#/" data-action="scrollTo" data-target="features">Features</a><a href="#/" data-action="scrollTo" data-target="trust">Trust</a><a href="#/" data-action="scrollTo" data-target="demo">Try the demo</a></nav>` : ''}
       <span class="spacer"></span>
-      ${landing ? `<a class="btn secondary sm hide-sm" href="#/dashboard">Open app</a><a class="btn primary sm header-cta" href="#/assessment" aria-label="${CC.t('Find care')}" data-action="startSeeker"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span>${CC.t('Find care')}</span></a>` : ''}
+      ${landing ? (signedIn ? `<a class="btn secondary sm hide-sm" href="#/dashboard">Open app</a><a class="btn primary sm header-cta" href="#/assessment" aria-label="${CC.t('Find care')}" data-action="startSeeker"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span>${CC.t('Find care')}</span></a>` : `<a class="btn secondary sm header-login" href="#/auth?mode=login">${CC.language() === 'id' ? 'Masuk' : 'Sign in'}</a><a class="btn primary sm header-cta" href="#/auth?mode=signup" aria-label="${CC.language() === 'id' ? 'Daftar akun' : 'Create an account'}"><i class="fa-solid fa-user-plus" aria-hidden="true"></i><span>${CC.language() === 'id' ? 'Daftar' : 'Sign up'}</span></a>`) : ''}
       <button type="button" class="language-toggle" data-action="toggleLanguage" aria-label="Switch language">${CC.language() === 'id' ? 'EN' : 'ID'}<span>${CC.language() === 'id' ? 'English' : 'Bahasa'}</span></button>
-      <div class="account-menu" style="position:relative">
+      ${signedIn && !authPage ? `<div class="account-menu" style="position:relative">
         <button type="button" class="btn secondary sm" data-action="menu" aria-haspopup="true" aria-expanded="false" aria-label="Demo role menu" style="padding:4px 10px 4px 5px">${CC.avatar(me.name, me.tone, 'sm')}<span class="hide-sm" style="text-align:left;line-height:1.1"><span class="xs muted" style="display:block;font-weight:600">${CC.ROLE[S.role]}</span>${esc(S.role === 'admin' ? 'Admin' : me.name.split(' ')[0])}</span>${alerts ? `<span class="notification-count">${alerts}</span>` : ''}${I('chevron-down', 'sm')}</button>
         <div class="popover hide" id="menu" role="menu">
-          <p class="xs muted" style="padding:6px 10px 2px;font-weight:700">Demo role (no login needed)</p>${alerts ? `<div class="notification-list">${(S.notifications || []).filter((n) => !n.read && n.forRole === S.role && (S.role === 'caregiver' ? n.caregiverId === S.caregiverId : n.seekerId === S.seeker.id)).slice(0, 5).map((n) => `<div class="notice ${n.urgent ? 'urgent-notice' : 'warn'}" style="margin:6px 0">${I(n.urgent ? 'triangle-alert' : 'bell', 'sm')}<span>${esc(n.text)}<a class="small strong" style="display:block" href="#/bookings/${n.bookingId}">Open booking</a></span></div>`).join('')}<button class="btn ghost sm block" data-action="clearNotifications">Mark notifications read</button></div>` : ''}${roleItems}
+          <p class="xs muted" style="padding:6px 10px 2px;font-weight:700">${CC.language() === 'id' ? 'Ganti peran demo' : 'Switch demo role'}</p>${alerts ? `<div class="notification-list">${(S.notifications || []).filter((n) => !n.read && n.forRole === S.role && (S.role === 'caregiver' ? n.caregiverId === S.caregiverId : n.seekerId === S.seeker.id)).slice(0, 5).map((n) => `<div class="notice ${n.urgent ? 'urgent-notice' : 'warn'}" style="margin:6px 0">${I(n.urgent ? 'triangle-alert' : 'bell', 'sm')}<span>${esc(n.text)}<a class="small strong" style="display:block" href="#/bookings/${n.bookingId}">Open booking</a></span></div>`).join('')}<button class="btn ghost sm block" data-action="clearNotifications">Mark notifications read</button></div>` : ''}${roleItems}
           <div class="field" style="padding:6px 10px"><label class="xs muted" for="actas" style="font-weight:700">Caregiver identity for the demo</label><select class="select" id="actas" data-change="actAsSelect">${CC.options(CC.data.caregivers.map((c) => [c.id, c.name]), S.caregiverId)}</select></div>
           <div class="divider" style="margin:6px 0"></div>
           <button type="button" class="pop-item" data-action="resetDemo">${I('rotate-ccw')}<span><b>Reset demo data</b><small>Restore the starting dataset</small></span></button>
-        </div></div>
+        <button type="button" class="pop-item sign-out-item" data-action="signOut"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span><b>${CC.language() === 'id' ? 'Keluar' : 'Sign out'}</b><small>${CC.language() === 'id' ? 'Akhiri sesi demo ini' : 'End this demo session'}</small></span></button>
+        </div></div>` : ''}
     </header>`;
   }
 
@@ -113,12 +114,14 @@
     let def = null, params = {};
     for (const r of CC.routes) { const m = path.match(r.re); if (m) { def = r; r.keys.forEach((k, i) => (params[k] = decodeURIComponent(m[i + 1]))); break; } }
     if (!def) def = { title: 'Page not found', layout: 'app', render: () => CC.empty('compass', 'We could not find that page', 'The link may be old. Go back to your dashboard to continue.', '<a class="btn primary" href="#/dashboard">Go to dashboard</a>') };
-    const landing = def.layout === 'landing';
+    const signedIn = !!(CC.S().auth && CC.S().auth.signedIn);
+    if (!signedIn && path !== '/' && path !== '/auth') { const next = location.hash.slice(1) || '/dashboard'; location.hash = CC.href('/auth', { mode: 'signup', next }); return; }
+    const landing = def.layout === 'landing', authPage = def.layout === 'auth';
     let body;
     try { body = CC.guard(def.roles) || def.render(params, q); } catch (e) { console.error(e); body = CC.empty('triangle-alert', 'Something went wrong on this page', 'Reload the page. If it continues, use Reset demo data in the role menu.'); }
     const app = document.getElementById('app');
     app.innerHTML = `${landing ? `<div class="demo-banner">${CC.t('Competition prototype for Social Care and Well-being. Caregivers, families and data shown here are fictional.')}</div>` : ''}${header(def)}
-      <div class="layout ${landing ? 'noside' : ''}">${landing ? '' : sidebar(def, path)}<main id="main" tabindex="-1">${body}</main></div>${landing ? landingBottom() : bottomNav(def, path)}${CC.compareBar && !landing ? CC.compareBar(path) : ''}`;
+      <div class="layout ${landing ? 'noside' : authPage ? 'auth-layout' : ''}">${landing || authPage ? '' : sidebar(def, path)}<main id="main" tabindex="-1">${body}</main></div>${landing ? landingBottom() : authPage ? '' : bottomNav(def, path)}${CC.compareBar && !landing && !authPage ? CC.compareBar(path) : ''}`;
     syncHeaderScroll();
     document.title = (def.title ? CC.t(def.title) + ' · ' : '') + 'CareConnect';
     const description = document.querySelector('meta[name="description"]');
@@ -160,6 +163,7 @@
   CC.actions.switchRole = (el) => { CC.actAs(el.dataset.role, null, el.dataset.stay ? CC.parse().path + location.hash.slice(1).replace(/^[^?]*/, '') : '/dashboard'); };
   CC.changes.actAsSelect = (el) => { const S = CC.S(); S.caregiverId = el.value; CC.save(); if (S.role === 'caregiver') CC.go('/dashboard'); else { CC.toast('Caregiver identity set to ' + CC.cg(el.value).name); CC.refresh(); const m = document.getElementById('menu'); m && m.classList.remove('hide'); } };
   CC.actions.resetDemo = async () => { const ok = await CC.confirm('Reset demo data?', 'This restores the starting dataset and clears your assessment, bookings, plans and reports.', 'Reset data', true); if (!ok) return; CC.resetData(); CC.toast('Demo data restored'); CC.go('/'); };
+  CC.actions.signOut = () => { const S = CC.S(); S.auth = { signedIn: false, name: '', email: '' }; CC.save(); CC.go('/'); };
   CC.actions.clearNotifications = () => { const S = CC.S(); (S.notifications || []).filter((n) => n.forRole === S.role && (S.role === 'caregiver' ? n.caregiverId === S.caregiverId : n.seekerId === S.seeker.id)).forEach((n) => n.read = true); CC.save(); CC.refresh(); };
   CC.actions.scrollTo = (el, e) => { if (location.hash && location.hash !== '#/' && location.hash !== '') { return true; } const t = el.dataset.target === 'top' ? document.body : document.getElementById(el.dataset.target); t && t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return false; };
   CC.actions.startSeeker = () => { const S = CC.S(); if (S.role !== 'seeker') { S.role = 'seeker'; CC.save(); } return true; };

@@ -3,6 +3,7 @@
   const CC = window.CC;
 
   const translations = {
+    'Account access':'Akses akun',
     'Find in-home care for your family':'Cari pendamping perawatan di rumah untuk keluarga','CareConnect — Trusted in-home care for your family':'CareConnect — Pendamping perawatan di rumah tepercaya untuk keluarga','Find caregivers for older adults, child care and post-hospital recovery. Compare care fit, schedules and rates, then manage care plans and daily updates.':'Cari pendamping lansia, perawatan anak, dan pemulihan pasca rawat inap. Bandingkan kecocokan, jadwal, dan tarif, lalu kelola rencana serta laporan perawatan.',
     'Care that fits the person, not just the shift':'Perawatan yang cocok untuk setiap orang, bukan sekadar jadwal',
     'How it works':'Cara kerja','Features':'Fitur','Trust':'Kepercayaan','Try the demo':'Coba demo','Open app':'Buka aplikasi','Find care':'Cari pendamping',

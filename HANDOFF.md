@@ -1,6 +1,6 @@
 # CareConnect — Handoff
 
-**Snapshot:** 24 Dec 2026. This file describes the current working tree, including changes that have not yet been committed or pushed. The project is a frontend prototype; its demo behaviors are not production services.
+**Snapshot:** 25 Dec 2026. This file describes the current working tree and its latest prototype behavior. The project is a frontend prototype; its demo behaviors are not production services.
 
 ## 1. Project description
 
@@ -9,7 +9,7 @@ CareConnect is a bilingual static web prototype for a social care and well-being
 ## 2. Features implemented in the current code
 
 - Responsive landing page and application shell with desktop, tablet, and mobile layouts; English/Indonesian language switch, smooth scrolling, and a capsule-style header on scroll.
-- Demo role dashboards for care seekers, caregivers, and administrators. Role switching is a demo convenience, not authentication.
+- Public landing page with sign-in/sign-up entry points; a local prototype account flow lets users choose family or caregiver role at sign-up or sign-in, then gates application routes until that demo session begins. Demo role switching remains available, including an administrator demo.
 - Caregiver search, filters, sort, profiles, comparison of up to three caregivers, match explanations, verification labels, and remote profile images.
 - Multi-step assessment for category, person, support needs, schedule, optional requested start date, known service area, and budget. The language preference is not asked or scored. Recovery support has an “other” option with a required description.
 - Care compatibility score uses five weights: needs 35, category 20, schedule 15, location 20, and budget 10 (total 100).
@@ -24,12 +24,12 @@ CareConnect is a bilingual static web prototype for a social care and well-being
 
 ## 3. Work currently in progress
 
-- These mentor revisions are implemented in the current working tree and need final review/commit/push: optional assessment date handling; complete recovery need options; language preference removed from assessment and score; area suggestions and validation; booking contact/address; gated prototype chat; local notifications; simpler care plan; visit-specific report form and photo; red urgent incident treatment; same-person handover/history lookup; caregiver photos; fewer search filters; prominent assessment CTA; email-only care contacts.
+- The current prototype includes the mentor revisions and the newly added local account-entry flow. The latest changes need deployment verification after push.
 - No real backend or external service work is underway because the repository contains no server/API implementation or provider configuration.
 
 ## 4. Features not complete
 
-- Real registration, login, account recovery, identity checks, and session security.
+- Production registration, credential verification, account recovery, identity checks, and session security. The current sign-in/sign-up flow is simulated and does not save or verify passwords.
 - Real payment processing.
 - Backend persistence and cross-device data sharing for bookings, plans, reports, photos, handovers, contacts, and chat.
 - Real-time caregiver/client notifications and email delivery. Email contacts use the visitor’s email app via `mailto:`; no message is sent by the site.
@@ -50,7 +50,8 @@ js/ui.js                   Shared UI, translation dictionary, formatters, modals
 js/matching.js             Search and weighted match scoring
 js/app.js                  Hash router, shell, navigation, notifications, events
 js/start.js                Application startup
-js/pages/landing.js        Landing page
+js/pages/landing.js        Public landing page
+js/pages/auth.js           Local prototype sign-in/sign-up and role selection
 js/pages/find.js           Search, assessment, matches, comparison
 js/pages/passport.js       Caregiver profile/passport
 js/pages/booking.js        Booking list/detail/request and prototype chat
@@ -80,8 +81,8 @@ vendor/                    Bundled chart library, icon subset, fonts
 
 ## 8. Known bugs and limitations
 
-- Changes described in this snapshot are currently uncommitted and may not appear on GitHub Pages yet.
-- This is a browser-local prototype: role switching is not a login, data is not shared between different browsers/devices, and simulated bookings are not actual care arrangements.
+- The latest committed changes may be unavailable on GitHub Pages until the Pages deployment completes.
+- This is a browser-local prototype: sign-in and sign-up are simulated, passwords are not stored or verified, and session identity/role remain in this browser only. There is no backend authentication, shared accounts, or real booking service.
 - Browser storage can be exhausted by report image data. No server upload, compression pipeline, or retention policy exists.
 - Caregiver photos and fonts/icons depend on remote assets and can fail to load. The photos are illustrative rather than profile-verified.
 - Assessment supports only the fixed list of known service areas. Booking currently permits unmatched text but then stores an empty canonical area.
@@ -109,6 +110,7 @@ vendor/                    Bundled chart library, icon subset, fonts
 - Shortened the bilingual landing hero headline and summary, reduced the three proof-point labels, and tuned hero text width and spacing across tablet and mobile breakpoints.
 - Removed the touch tap highlight from bottom navigation while preserving a visible terracotta focus indicator for keyboard users.
 - Reworked the landing hero with descriptive in-home care and caregiver service terms in both languages, added matching page title and search/social descriptions, and widened the heading measure to keep it balanced on small screens.
+- Added public landing-page sign-in/sign-up actions, a shared local demo account flow with family and caregiver role selection at both sign-up and sign-in, protected app routes, and a sign-out action. The flow stores no passwords and does not verify credentials.
 
 ## 10. Next steps
 

@@ -13,7 +13,7 @@
   function seed() {
     const D = CC.data;
     const st = {
-      v: 1, role: 'seeker', caregiverId: 'cg-02', nextId: 2000,
+      v: 1, role: 'seeker', caregiverId: 'cg-02', nextId: 2000, auth: { signedIn: false, name: '', email: '' },
       seeker: { id: 'u-seeker-1', name: 'Dewi Anggraini', phone: '+62 812 5550 0142', area: 'tebet' },
       assessment: null, compare: [], bookings: [], plans: {}, reports: [], handovers: [], feedback: [], complaints: [],
       circle: { members: [] }, suspended: {}, cgOverrides: {}, hiddenFeedback: {}, categories: clone(D.categories), seen: {}
@@ -117,7 +117,7 @@
   function load() {
     try {
       const raw = localStorage.getItem(KEY);
-      if (raw) { const s = JSON.parse(raw); if (s && s.v === 1) return s; }
+      if (raw) { const s = JSON.parse(raw); if (s && s.v === 1) { if (!s.auth) s.auth = { signedIn: false, name: '', email: '' }; return s; } }
     } catch (e) { /* storage unavailable: fall back to memory */ }
     return seed();
   }
