@@ -1,8 +1,9 @@
-// Membandingkan logika baru dengan kode lama di folder js/ repo ini.
+// Membandingkan logika baru dengan hasil prototipe JS lama yang dibekukan di
+// test/data/prototype-scores.json. Kode lamanya ada di riwayat git (76b0a98, folder js/).
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import { test } from 'node:test';
-import vm from 'node:vm';
 import {
     estimateCost,
     nextStatuses,
@@ -10,76 +11,50 @@ import {
 } from '../resources/js/lib/booking.ts';
 import { scoreMatch } from '../resources/js/lib/matching.ts';
 
-const old: any = {
-    window: {},
-    localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
-};
-vm.createContext(old);
-for (const f of ['data', 'store', 'matching'])
-    vm.runInContext(
-        fs.readFileSync(new URL(`../../js/${f}.js`, import.meta.url), 'utf8'),
-        old,
-    );
-const CC = old.window.CC;
-CC.dayLabel = CC.areaLabel = (x: string) => x;
-CC.money = String;
-const plain = <T>(x: T): T => JSON.parse(JSON.stringify(x));
+const old = JSON.parse(
+    fs.readFileSync(
+        new URL('./data/prototype-scores.json', import.meta.url),
+        'utf8',
+    ),
+);
 
 void test('skor sama dengan versi lama untuk 20.000 kombinasi', () => {
+    // Urutan acaknya harus tetap: sha256 mencakup seluruh 20.000 hasil lama.
     let seed = 7;
     const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const some = (a: string[]) => a.filter(() => rnd() < 0.4);
     const one = (a: string[]) => a[Math.floor(rnd() * a.length)]!;
-    const ids = (a: any[]) => a.map((x) => x[0] ?? x.id);
-    const D = plain(CC.data),
-        caregivers = plain(CC.caregivers()),
+    const { options, caregivers, samples } = old;
+    const hash = createHash('sha256'),
         bands = new Set<string>();
     for (let i = 0; i < 20000; i++) {
-        const cg = caregivers[i % caregivers.length];
-        const a: any = {
-            category: one([...D.categories.map((c: any) => c.id), '']),
-            needs: some([...ids(D.needs), 'other']),
-            days: some(ids(D.days)),
-            shifts: some(ids(D.shifts)),
-            area: one([...ids(D.areas), '']),
-            budgetMax: one(['0', '60000', '80000', '100000', '120000']),
-        };
-        a.budgetMax = +a.budgetMax;
-        const was = CC.score(cg, a),
-            now = scoreMatch(cg, a);
-        assert.equal(now.total, was.total);
-        assert.deepEqual(
+        const now = scoreMatch(caregivers[i % caregivers.length], {
+            category: one([...options.categories, '']),
+            needs: some([...options.needs, 'other']),
+            days: some(options.days),
+            shifts: some(options.shifts),
+            area: one([...options.areas, '']),
+            budgetMax: Number(one(['0', '60000', '80000', '100000', '120000'])),
+        } as any);
+        const result = JSON.stringify([
+            now.total,
             now.factors.map((f) => [f.key, f.score, f.ok]),
-            plain(was.factors.map((f: any) => [f.key, f.score, f.ok])),
-        );
-        assert.deepEqual(
             now.strengths.map((f) => f.key),
-            plain(was.strengths.map((f: any) => f.key)),
-        );
-        assert.equal(
-            {
-                strong: 'Strong match',
-                good: 'Good match',
-                partial: 'Partial match',
-            }[now.band],
-            was.band.label,
-        );
+            now.band,
+        ]);
+        if (i < samples.length)
+            assert.equal(result, samples[i], `kombinasi ke-${i}`);
+        hash.update(result + '\n');
         bands.add(now.band);
     }
+    assert.equal(hash.digest('hex'), old.sha256);
     assert.equal(bands.size, 3);
 });
 
 void test('estimasi biaya sama dengan booking contoh', () => {
-    for (const b of CC.S().bookings)
-        assert.equal(
-            estimateCost({
-                rate: b.rate,
-                hours: b.hours,
-                days: b.days.length,
-                weeks: b.weeks,
-            }),
-            b.estCost,
-        );
+    assert.ok(old.bookings.length > 0);
+    for (const { estCost, ...booking } of old.bookings)
+        assert.equal(estimateCost(booking), estCost);
 });
 
 void test('aturan status booking', () => {

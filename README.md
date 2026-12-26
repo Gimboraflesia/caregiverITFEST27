@@ -1,54 +1,27 @@
-# CareConnect (caregiverIDN27)
+# CareConnect
 
-Frontend-only prototype for the **Social Care & Well-being** web development competition.
-No backend, no database, no API keys. Plain HTML, CSS and JavaScript, with Lucide icons (subset), Chart.js and Plus Jakarta Sans bundled locally under `vendor/`, so it also works offline.
+Web untuk mencari, memesan, dan memantau pendamping perawatan (caregiver) di rumah, dalam bahasa Indonesia dan Inggris. Dibuat untuk lomba web **Social Care & Well-being**.
 
-## Run it
+Laravel 13, React 19 (Inertia), Tailwind 4, database Supabase, hosting Railway. Seluruh aplikasinya ada di folder [`careconnect/`](careconnect/).
 
-Open `index.html` in a browser, or serve the folder:
+## Mulai
 
-```bash
-python3 -m http.server 8080      # then open http://localhost:8080
-# or: npx serve .
-```
+- **Windows:** klik dua kali `careconnect/jalankan.cmd`.
+- **Cara manual, Supabase, dan Railway:** [careconnect/README.md](careconnect/README.md).
+- **Kondisi terakhir dan yang belum ada:** [HANDOFF.md](HANDOFF.md).
 
-## Deploy
+## Fitur
 
-Static files only. Upload the folder to **Vercel** (framework: Other, no build command, output directory `.`) or push to a repository and enable **GitHub Pages**. Routing uses `#/hash` URLs, so no server rewrites are needed.
+- **Keluarga:** isi kebutuhan perawatan, lihat skor kecocokan beserta alasannya, bandingkan pendamping, pesan, chat, baca rencana dan laporan harian, beri masukan.
+- **Pendamping:** daftar dan ditinjau admin, atur jadwal dan profil, terima pemesanan, tulis rencana, laporan harian, dan serah terima.
+- **Admin:** kelola pengguna, pendaftaran dan verifikasi pendamping, keluhan, ulasan, dan kategori.
 
-## Roles (no login)
+Skor kecocokan: kebutuhan 35, kategori 20, jadwal 15, lokasi 20, anggaran 10.
 
-Use the role menu in the header. Care Seeker (Dewi), Caregiver (choose which caregiver you act as) and Administrator. Data lives in `localStorage` (`careconnect.v1`); "Reset demo data" in the same menu restores the seed.
+## Batasan
 
-## What is implemented
+Pembayaran hanya simulasi, tidak ada uang yang ditagih. Semua orang di data demo fiktif.
 
-| Area | Where |
-|---|---|
-| Care Compatibility Score (5 weighted factors, explanations, segmented score ring) | `js/matching.js`, `js/ui.js` |
-| Care Profile Passport (view, print, edit by caregiver) | `js/pages/passport.js`, `caregiver.js` |
-| Care Continuity: Care Plan (versions, acknowledgement), Daily Care Report, Care History (filters, charts, export), Handover Notes (draft from history) | `js/pages/care.js` |
-| Search and filter, assessment wizard, ranked matches, comparison | `js/pages/find.js` |
-| Booking simulation with status workflow | `js/pages/booking.js` |
-| Email care contacts (browser-local contacts and `mailto:` links; no account required) | `js/pages/circle.js` |
-| Feedback loop and Trust and Safety (verification, checklist, report a concern) | `js/pages/trust.js` |
-| Dashboards: seeker, caregiver, administrator (users, caregivers, verification queue, bookings, complaints, feedback, categories) | `dashboards.js`, `caregiver.js`, `admin.js` |
+## Versi lama
 
-Score weights: care needs 35, category 20, schedule 15, location 20, budget 10. Language remains visible on caregiver profiles but is not an assessment preference or matching factor.
-
-## Structure
-
-```
-index.html
-css/styles.css          design tokens and components
-js/data.js              dummy caregivers, categories, needs
-js/store.js             state, seed data, localStorage
-js/ui.js                helpers, modal, toast, score ring
-js/matching.js          weighted scoring and search
-js/app.js               router, shell, navigation
-js/pages/*.js           one file per feature area
-vendor/                 Chart.js, Lucide subset, fonts
-```
-
-## Honest limits
-
-Verification, booking, invitations, messaging and payments are simulations and are labelled that way in the UI. All people are fictional. Data is per browser and per device.
+Prototipe HTML/JavaScript sebelum versi Laravel sudah dihapus, tetapi masih ada di riwayat git. Commit terakhir yang memuatnya: `76b0a98`.

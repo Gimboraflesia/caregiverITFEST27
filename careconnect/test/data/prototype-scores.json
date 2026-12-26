@@ -1,0 +1,373 @@
+{
+    "options": {
+        "categories": ["elderly", "child", "special", "recovery", "companion"],
+        "needs": [
+            "mobility",
+            "medication",
+            "meals",
+            "hygiene",
+            "dementia",
+            "nursing",
+            "companion",
+            "night",
+            "childdev",
+            "infant",
+            "special",
+            "behav",
+            "rehab",
+            "housework",
+            "transport"
+        ],
+        "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
+        "shifts": ["morning", "afternoon", "evening", "night"],
+        "areas": [
+            "tebet",
+            "kebayoran",
+            "menteng",
+            "kelapa-gading",
+            "cilandak",
+            "pasar-minggu",
+            "cengkareng",
+            "depok",
+            "bsd",
+            "bekasi"
+        ]
+    },
+    "caregivers": [
+        {
+            "id": "cg-01",
+            "categories": ["elderly"],
+            "skills": [
+                "dementia",
+                "medication",
+                "hygiene",
+                "meals",
+                "companion",
+                "night"
+            ],
+            "areas": ["tebet", "pasar-minggu", "kebayoran"],
+            "rate": 85000,
+            "availability": {
+                "mon": ["morning", "afternoon"],
+                "tue": ["morning", "afternoon"],
+                "wed": ["morning", "afternoon"],
+                "thu": ["morning", "afternoon"],
+                "fri": ["morning", "afternoon"],
+                "sat": ["morning"]
+            }
+        },
+        {
+            "id": "cg-02",
+            "categories": ["elderly", "recovery"],
+            "skills": [
+                "mobility",
+                "medication",
+                "meals",
+                "hygiene",
+                "dementia",
+                "companion",
+                "transport",
+                "rehab"
+            ],
+            "areas": ["tebet", "menteng", "kebayoran"],
+            "rate": 90000,
+            "availability": {
+                "mon": ["morning", "afternoon"],
+                "tue": ["morning", "afternoon"],
+                "wed": ["morning", "afternoon"],
+                "thu": ["morning", "afternoon"],
+                "fri": ["morning", "afternoon"],
+                "sat": ["morning", "afternoon"]
+            }
+        },
+        {
+            "id": "cg-03",
+            "categories": ["recovery", "elderly"],
+            "skills": [
+                "nursing",
+                "rehab",
+                "medication",
+                "mobility",
+                "hygiene",
+                "night",
+                "transport"
+            ],
+            "areas": ["kelapa-gading", "menteng", "bekasi"],
+            "rate": 110000,
+            "availability": {
+                "mon": ["afternoon", "evening", "night"],
+                "tue": ["afternoon", "evening", "night"],
+                "wed": ["afternoon", "evening", "night"],
+                "thu": ["afternoon", "evening", "night"],
+                "fri": ["afternoon", "evening", "night"],
+                "sat": ["afternoon", "evening", "night"],
+                "sun": ["afternoon", "evening", "night"]
+            }
+        },
+        {
+            "id": "cg-04",
+            "categories": ["child"],
+            "skills": ["infant", "childdev", "meals", "housework", "behav"],
+            "areas": ["cilandak", "kebayoran", "bsd"],
+            "rate": 75000,
+            "availability": {
+                "mon": ["morning", "afternoon", "evening"],
+                "tue": ["morning", "afternoon", "evening"],
+                "wed": ["morning", "afternoon", "evening"],
+                "thu": ["morning", "afternoon", "evening"],
+                "fri": ["morning", "afternoon", "evening"]
+            }
+        },
+        {
+            "id": "cg-05",
+            "categories": ["elderly", "companion"],
+            "skills": [
+                "companion",
+                "meals",
+                "mobility",
+                "medication",
+                "housework",
+                "transport"
+            ],
+            "areas": ["tebet", "pasar-minggu", "depok"],
+            "rate": 70000,
+            "availability": {
+                "mon": ["morning", "afternoon"],
+                "tue": ["morning", "afternoon"],
+                "wed": ["morning", "afternoon"],
+                "thu": ["morning", "afternoon"],
+                "fri": ["morning", "afternoon"],
+                "sat": ["morning", "afternoon"]
+            }
+        },
+        {
+            "id": "cg-06",
+            "categories": ["special", "child"],
+            "skills": [
+                "special",
+                "behav",
+                "childdev",
+                "meals",
+                "hygiene",
+                "medication"
+            ],
+            "areas": ["kebayoran", "cilandak", "bsd"],
+            "rate": 105000,
+            "availability": {
+                "mon": ["afternoon", "evening"],
+                "tue": ["afternoon", "evening"],
+                "wed": ["afternoon", "evening"],
+                "thu": ["afternoon", "evening"],
+                "fri": ["afternoon", "evening"],
+                "sat": ["morning", "afternoon"]
+            }
+        },
+        {
+            "id": "cg-07",
+            "categories": ["recovery", "elderly"],
+            "skills": [
+                "rehab",
+                "mobility",
+                "transport",
+                "medication",
+                "hygiene",
+                "nursing"
+            ],
+            "areas": ["cengkareng", "kelapa-gading", "menteng"],
+            "rate": 100000,
+            "availability": {
+                "mon": ["morning", "afternoon"],
+                "wed": ["morning", "afternoon"],
+                "fri": ["morning", "afternoon"],
+                "sat": ["morning"],
+                "sun": ["morning"]
+            }
+        },
+        {
+            "id": "cg-08",
+            "categories": ["child", "special"],
+            "skills": [
+                "childdev",
+                "meals",
+                "behav",
+                "special",
+                "housework",
+                "transport"
+            ],
+            "areas": ["depok", "pasar-minggu", "cilandak"],
+            "rate": 65000,
+            "availability": {
+                "mon": ["afternoon", "evening"],
+                "tue": ["afternoon", "evening"],
+                "wed": ["afternoon", "evening"],
+                "thu": ["afternoon", "evening"],
+                "fri": ["afternoon", "evening"]
+            }
+        },
+        {
+            "id": "cg-09",
+            "categories": ["elderly", "recovery"],
+            "skills": [
+                "night",
+                "mobility",
+                "medication",
+                "hygiene",
+                "nursing",
+                "dementia"
+            ],
+            "areas": ["kelapa-gading", "menteng", "bekasi"],
+            "rate": 120000,
+            "availability": {
+                "mon": ["evening", "night"],
+                "tue": ["evening", "night"],
+                "wed": ["evening", "night"],
+                "thu": ["evening", "night"],
+                "fri": ["evening", "night"],
+                "sat": ["evening", "night"],
+                "sun": ["evening", "night"]
+            }
+        },
+        {
+            "id": "cg-10",
+            "categories": ["companion", "elderly"],
+            "skills": [
+                "companion",
+                "meals",
+                "housework",
+                "transport",
+                "mobility"
+            ],
+            "areas": ["depok", "pasar-minggu", "tebet"],
+            "rate": 55000,
+            "availability": {
+                "mon": ["morning", "afternoon"],
+                "tue": ["morning", "afternoon"],
+                "wed": ["morning", "afternoon"],
+                "thu": ["morning", "afternoon"],
+                "fri": ["morning", "afternoon"],
+                "sat": ["morning", "afternoon"]
+            }
+        }
+    ],
+    "samples": [
+        "[67,[[\"needs\",0.4,false],[\"category\",1,true],[\"schedule\",0.6,true],[\"location\",0.7,true],[\"budget\",1,true]],[\"category\",\"budget\"],\"good\"]",
+        "[50,[[\"needs\",0.8571428571428571,false],[\"category\",0,false],[\"schedule\",0.5,false],[\"location\",0.3,false],[\"budget\",0.6,false]],[],\"partial\"]",
+        "[47,[[\"needs\",0.6666666666666666,false],[\"category\",0,false],[\"schedule\",0.6666666666666666,false],[\"location\",0.7,true],[\"budget\",0,false]],[],\"partial\"]",
+        "[36,[[\"needs\",0.2857142857142857,false],[\"category\",0,false],[\"schedule\",0.6666666666666666,false],[\"location\",0.3,false],[\"budget\",1,true]],[\"budget\"],\"partial\"]",
+        "[39,[[\"needs\",0.16666666666666666,false],[\"category\",0.4,false],[\"schedule\",0.6,true],[\"location\",0.3,false],[\"budget\",1,true]],[\"budget\"],\"partial\"]",
+        "[63,[[\"needs\",0.5,false],[\"category\",1,true],[\"schedule\",0.6,true],[\"location\",0.3,false],[\"budget\",1,true]],[\"category\"],\"partial\"]",
+        "[26,[[\"needs\",0.2857142857142857,false],[\"category\",0,false],[\"schedule\",0,false],[\"location\",0.3,false],[\"budget\",1,true]],[\"budget\"],\"partial\"]",
+        "[28,[[\"needs\",0.3333333333333333,false],[\"category\",0,false],[\"schedule\",0,false],[\"location\",0.3,false],[\"budget\",1,true]],[\"budget\"],\"partial\"]",
+        "[27,[[\"needs\",0.25,false],[\"category\",0,false],[\"schedule\",0.6,true],[\"location\",0.3,false],[\"budget\",0.3,false]],[],\"partial\"]",
+        "[33,[[\"needs\",0,false],[\"category\",0.4,false],[\"schedule\",0.6,true],[\"location\",0.3,false],[\"budget\",1,true]],[\"budget\"],\"partial\"]",
+        "[41,[[\"needs\",0.375,false],[\"category\",0.6,true],[\"schedule\",0,false],[\"location\",0.3,false],[\"budget\",1,true]],[],\"partial\"]",
+        "[55,[[\"needs\",0.6,false],[\"category\",0.4,false],[\"schedule\",0.6666666666666666,false],[\"location\",0.3,false],[\"budget\",1,true]],[\"budget\"],\"partial\"]",
+        "[39,[[\"needs\",0.5,false],[\"category\",0.4,false],[\"schedule\",0.5,false],[\"location\",0.3,false],[\"budget\",0,false]],[],\"partial\"]",
+        "[39,[[\"needs\",0.2,false],[\"category\",0.4,false],[\"schedule\",0.5,false],[\"location\",0.3,false],[\"budget\",1,true]],[],\"partial\"]",
+        "[44,[[\"needs\",0.375,false],[\"category\",0,false],[\"schedule\",0.5,false],[\"location\",1,true],[\"budget\",0.3,false]],[\"location\"],\"partial\"]",
+        "[55,[[\"needs\",0.3333333333333333,false],[\"category\",1,true],[\"schedule\",0.5,false],[\"location\",0.3,false],[\"budget\",1,true]],[\"category\",\"budget\"],\"partial\"]",
+        "[54,[[\"needs\",0.3333333333333333,false],[\"category\",0.6,true],[\"schedule\",0,false],[\"location\",1,true],[\"budget\",1,true]],[\"location\",\"budget\"],\"partial\"]",
+        "[62,[[\"needs\",0.3,false],[\"category\",0.6,true],[\"schedule\",0.6,true],[\"location\",1,true],[\"budget\",1,true]],[\"location\"],\"partial\"]",
+        "[59,[[\"needs\",0.4,false],[\"category\",1,true],[\"schedule\",0.6,true],[\"location\",0.3,false],[\"budget\",1,true]],[\"category\"],\"partial\"]",
+        "[36,[[\"needs\",0,false],[\"category\",1,true],[\"schedule\",0,false],[\"location\",0.3,false],[\"budget\",1,true]],[\"category\",\"budget\"],\"partial\"]",
+        "[32,[[\"needs\",0.6666666666666666,false],[\"category\",0,false],[\"schedule\",0.2,false],[\"location\",0.3,false],[\"budget\",0,false]],[],\"partial\"]",
+        "[58,[[\"needs\",0.4,false],[\"category\",1,true],[\"schedule\",0,false],[\"location\",0.7,true],[\"budget\",1,true]],[\"category\",\"budget\"],\"partial\"]",
+        "[70,[[\"needs\",0.6666666666666666,false],[\"category\",1,true],[\"schedule\",1,true],[\"location\",0.3,false],[\"budget\",0.6,false]],[\"category\",\"schedule\"],\"good\"]",
+        "[55,[[\"needs\",0.42857142857142855,false],[\"category\",0.4,false],[\"schedule\",0.6,true],[\"location\",1,true],[\"budget\",0.3,false]],[\"location\"],\"partial\"]",
+        "[24,[[\"needs\",0,false],[\"category\",0.4,false],[\"schedule\",0,false],[\"location\",0.3,false],[\"budget\",1,true]],[\"budget\"],\"partial\"]",
+        "[39,[[\"needs\",0.4,false],[\"category\",0,false],[\"schedule\",0.8333333333333334,false],[\"location\",0.3,false],[\"budget\",0.6,false]],[],\"partial\"]",
+        "[60,[[\"needs\",0.625,false],[\"category\",1,true],[\"schedule\",0.625,false],[\"location\",0.3,false],[\"budget\",0.3,false]],[\"category\"],\"partial\"]",
+        "[53,[[\"needs\",0.3,false],[\"category\",0.6,true],[\"schedule\",0,false],[\"location\",1,true],[\"budget\",1,true]],[\"location\",\"budget\"],\"partial\"]",
+        "[37,[[\"needs\",0.2,false],[\"category\",0.6,true],[\"schedule\",0.6,true],[\"location\",0.3,false],[\"budget\",0.3,false]],[],\"partial\"]",
+        "[62,[[\"needs\",0.3,false],[\"category\",0.6,true],[\"schedule\",0.6,true],[\"location\",1,true],[\"budget\",1,true]],[\"location\",\"budget\"],\"partial\"]",
+        "[55,[[\"needs\",0.5,false],[\"category\",0.4,false],[\"schedule\",0.3333333333333333,false],[\"location\",0.7,true],[\"budget\",1,true]],[],\"partial\"]",
+        "[65,[[\"needs\",0.5,false],[\"category\",0.6,true],[\"schedule\",0.3333333333333333,false],[\"location\",1,true],[\"budget\",1,true]],[\"location\"],\"good\"]",
+        "[50,[[\"needs\",0.4,false],[\"category\",0.6,true],[\"schedule\",0.5,false],[\"location\",0.3,false],[\"budget\",1,true]],[\"budget\"],\"partial\"]",
+        "[66,[[\"needs\",0.4,false],[\"category\",0.6,true],[\"schedule\",0.6666666666666666,false],[\"location\",1,true],[\"budget\",1,true]],[\"location\"],\"good\"]",
+        "[67,[[\"needs\",0.25,false],[\"category\",1,true],[\"schedule\",1,true],[\"location\",1,true],[\"budget\",0.3,false]],[\"category\",\"schedule\",\"location\"],\"good\"]",
+        "[83,[[\"needs\",0.75,false],[\"category\",0.6,true],[\"schedule\",1,true],[\"location\",1,true],[\"budget\",1,true]],[\"schedule\",\"location\",\"budget\"],\"strong\"]",
+        "[50,[[\"needs\",0.25,false],[\"category\",1,true],[\"schedule\",0.5,false],[\"location\",0.7,true],[\"budget\",0,false]],[\"category\"],\"partial\"]",
+        "[28,[[\"needs\",0,false],[\"category\",0.6,true],[\"schedule\",0,false],[\"location\",0.3,false],[\"budget\",1,true]],[\"budget\"],\"partial\"]",
+        "[32,[[\"needs\",0.5,false],[\"category\",0,false],[\"schedule\",0,false],[\"location\",0.7,true],[\"budget\",0,false]],[],\"partial\"]",
+        "[49,[[\"needs\",0.5,false],[\"category\",0,false],[\"schedule\",1,true],[\"location\",0.3,false],[\"budget\",1,true]],[\"schedule\",\"budget\"],\"partial\"]",
+        "[42,[[\"needs\",0.5,false],[\"category\",0.4,false],[\"schedule\",0,false],[\"location\",0.3,false],[\"budget\",1,true]],[],\"partial\"]",
+        "[65,[[\"needs\",0.6666666666666666,false],[\"category\",1,true],[\"schedule\",0.6666666666666666,false],[\"location\",0.3,false],[\"budget\",0.6,false]],[\"category\"],\"good\"]",
+        "[61,[[\"needs\",0.5,false],[\"category\",0.6,true],[\"schedule\",1,true],[\"location\",0.3,false],[\"budget\",1,true]],[\"schedule\"],\"partial\"]",
+        "[55,[[\"needs\",0.42857142857142855,false],[\"category\",0,false],[\"schedule\",0.6666666666666666,false],[\"location\",1,true],[\"budget\",1,true]],[\"location\",\"budget\"],\"partial\"]",
+        "[54,[[\"needs\",0.5,false],[\"category\",1,true],[\"schedule\",0.5,false],[\"location\",0.3,false],[\"budget\",0.3,false]],[\"category\"],\"partial\"]",
+        "[58,[[\"needs\",0.6666666666666666,false],[\"category\",1,true],[\"schedule\",0.6,true],[\"location\",0.3,false],[\"budget\",0,false]],[\"category\"],\"partial\"]",
+        "[46,[[\"needs\",0.4,false],[\"category\",1,true],[\"schedule\",0.375,false],[\"location\",0.3,false],[\"budget\",0,false]],[\"category\"],\"partial\"]",
+        "[40,[[\"needs\",0.3333333333333333,false],[\"category\",0,false],[\"schedule\",0.8,false],[\"location\",0.3,false],[\"budget\",1,true]],[],\"partial\"]",
+        "[65,[[\"needs\",0.2857142857142857,false],[\"category\",1,true],[\"schedule\",1,true],[\"location\",1,true],[\"budget\",0,false]],[\"category\",\"schedule\",\"location\"],\"good\"]",
+        "[50,[[\"needs\",0.4,false],[\"category\",0.6,true],[\"schedule\",0,false],[\"location\",0.7,true],[\"budget\",1,true]],[\"budget\"],\"partial\"]",
+        "[54,[[\"needs\",0.4444444444444444,false],[\"category\",0.6,true],[\"schedule\",0.6666666666666666,false],[\"location\",0.3,false],[\"budget\",1,true]],[\"budget\"],\"partial\"]",
+        "[42,[[\"needs\",0.6,false],[\"category\",0,false],[\"schedule\",0.3333333333333333,false],[\"location\",0.3,false],[\"budget\",1,true]],[],\"partial\"]",
+        "[61,[[\"needs\",0.42857142857142855,false],[\"category\",1,true],[\"schedule\",0.6666666666666666,false],[\"location\",0.3,false],[\"budget\",1,true]],[\"category\",\"budget\"],\"partial\"]",
+        "[57,[[\"needs\",0.42857142857142855,false],[\"category\",0.6,true],[\"schedule\",0,false],[\"location\",1,true],[\"budget\",1,true]],[\"location\",\"budget\"],\"partial\"]",
+        "[47,[[\"needs\",0.5,false],[\"category\",0.4,false],[\"schedule\",0.3333333333333333,false],[\"location\",0.3,false],[\"budget\",1,true]],[\"budget\"],\"partial\"]",
+        "[39,[[\"needs\",0.5,false],[\"category\",0,false],[\"schedule\",0.6,true],[\"location\",0.3,false],[\"budget\",0.6,false]],[],\"partial\"]",
+        "[56,[[\"needs\",0.5,false],[\"category\",0.4,false],[\"schedule\",0.5,false],[\"location\",1,true],[\"budget\",0.3,false]],[\"location\"],\"partial\"]",
+        "[25,[[\"needs\",0,false],[\"category\",0,false],[\"schedule\",0.6,true],[\"location\",0.3,false],[\"budget\",1,true]],[],\"partial\"]",
+        "[33,[[\"needs\",0.3333333333333333,false],[\"category\",0.6,true],[\"schedule\",0,false],[\"location\",0.3,false],[\"budget\",0.3,false]],[],\"partial\"]",
+        "[29,[[\"needs\",0.375,false],[\"category\",0,false],[\"schedule\",0,false],[\"location\",0.3,false],[\"budget\",1,true]],[\"budget\"],\"partial\"]"
+    ],
+    "sha256": "df3ee07f5abc01de592c0c4de35dc490fada226f1989c1106de5d2dd9aaf3a9b",
+    "bookings": [
+        {
+            "rate": 90000,
+            "hours": 4,
+            "days": 5,
+            "weeks": 12,
+            "estCost": 21600000
+        },
+        {
+            "rate": 70000,
+            "hours": 4,
+            "days": 6,
+            "weeks": 8,
+            "estCost": 13440000
+        },
+        {
+            "rate": 90000,
+            "hours": 3,
+            "days": 2,
+            "weeks": 4,
+            "estCost": 2160000
+        },
+        {
+            "rate": 75000,
+            "hours": 5,
+            "days": 5,
+            "weeks": 6,
+            "estCost": 11250000
+        },
+        {
+            "rate": 100000,
+            "hours": 3,
+            "days": 3,
+            "weeks": 6,
+            "estCost": 5400000
+        },
+        {
+            "rate": 105000,
+            "hours": 3,
+            "days": 4,
+            "weeks": 8,
+            "estCost": 10080000
+        },
+        {
+            "rate": 85000,
+            "hours": 4,
+            "days": 2,
+            "weeks": 4,
+            "estCost": 2720000
+        },
+        {
+            "rate": 110000,
+            "hours": 4,
+            "days": 5,
+            "weeks": 3,
+            "estCost": 6600000
+        }
+    ]
+}

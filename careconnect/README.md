@@ -41,7 +41,7 @@ vendor/bin/pint --test
 npm run check && npm run types:check && npm test && npm run build
 ```
 
-`npm test` membandingkan skor kecocokan dengan kode lama di `../js`, jadi folder itu masih dibutuhkan.
+`npm test` membandingkan skor kecocokan dengan hasil prototipe lama di `test/data/prototype-scores.json`.
 
 ## Sambungkan ke Supabase
 
@@ -51,7 +51,7 @@ Untuk foto laporan, buat S3 access key di **Storage > S3**, lalu isi blok `AWS_*
 
 ## Railway (paket gratis, 0,5 GB RAM)
 
-Satu service saja. Belum pernah dideploy, jadi langkah ini belum diuji di Railway.
+Satu service saja.
 
 1. Service dari repo GitHub ini, **Root Directory** `careconnect`.
 2. **Healthcheck Path** `/up`.
