@@ -49,7 +49,7 @@ return [
         'start_date' => 'tanggal mulai', 'start_time' => 'jam mulai', 'days' => 'hari', 'shift' => 'waktu', 'shifts' => 'waktu', 'hours' => 'jam per hari', 'weeks' => 'jumlah minggu',
         'notes' => 'catatan', 'note' => 'catatan', 'relation' => 'hubungan', 'needs' => 'kebutuhan', 'recovery_other' => 'kebutuhan pemulihan lainnya', 'budget_max' => 'anggaran',
         'status' => 'status', 'method' => 'metode pembayaran', 'body' => 'isi pesan', 'goals' => 'tujuan perawatan', 'goals.*' => 'tujuan perawatan', 'version' => 'versi',
-        'report_date' => 'tanggal laporan', 'visit_type' => 'jenis kunjungan', 'mood' => 'suasana hati', 'activities' => 'kegiatan', 'incident_severity' => 'tingkat insiden', 'incident_text' => 'cerita insiden',
+        'report_date' => 'tanggal laporan', 'mood' => 'suasana hati', 'activities' => 'kegiatan', 'incident_severity' => 'tingkat insiden', 'incident_text' => 'cerita insiden',
         'to_caregiver_id' => 'pendamping penerima', 'reason' => 'alasan', 'rhythm' => 'ritme harian', 'punctuality' => 'ketepatan waktu', 'communication' => 'komunikasi', 'care' => 'kualitas perawatan', 'compatibility' => 'kecocokan',
         'accuracy' => 'ketepatan skor', 'comment' => 'komentar', 'category' => 'kategori', 'severity' => 'tingkat masalah', 'resolution' => 'penyelesaian', 'approve' => 'keputusan',
         'suspended' => 'status akun', 'hidden' => 'status ulasan', 'language' => 'bahasa', 'item' => 'daftar periksa', 'done' => 'status', 'name_id' => 'nama Indonesia', 'name_en' => 'nama Inggris',

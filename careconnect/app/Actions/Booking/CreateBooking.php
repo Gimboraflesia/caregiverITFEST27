@@ -23,10 +23,10 @@ class CreateBooking
         return DB::transaction(function () use ($seeker, $caregiver, $data): Booking {
             $assessment = $seeker->assessmentForBooking(lock: true) ?? Refuse::because('assessment_required');
 
-            // Orang dan jadwalnya diambil dari isian kebutuhan. Tarif dan biaya dihitung di server, bukan dari form.
+            // Orang, jadwal, dan alamatnya diambil dari isian kebutuhan. Tarif dan biaya dihitung di server, bukan dari form.
             $booking = Booking::create([
                 ...$data,
-                ...$assessment->only(['recipient_name', 'recipient_age', 'needs', 'recovery_other', 'days', 'start_date', 'start_time', 'hours', 'weeks']),
+                ...$assessment->only(['recipient_name', 'recipient_age', 'needs', 'recovery_other', 'days', 'start_date', 'start_time', 'hours', 'weeks', 'area_id', 'address']),
                 'shift' => Shift::at((string) $assessment->start_time),
                 'notes' => $data['notes'] ?? '',
                 'seeker_id' => $seeker->id,

@@ -216,7 +216,7 @@ export const pagesId: Record<keyof typeof pagesEn, string> = {
     'assess.step.who': 'Orang',
     'assess.step.needs': 'Kebutuhan',
     'assess.step.schedule': 'Jadwal',
-    'assess.step.budget': 'Area dan anggaran',
+    'assess.step.budget': 'Lokasi dan anggaran',
     'assess.step.review': 'Periksa',
     'assess.category': 'Perawatan seperti apa?',
     'assess.name': 'Nama orang yang didampingi',
@@ -273,6 +273,7 @@ export const pagesId: Record<keyof typeof pagesEn, string> = {
     'assess.submitBook': 'Simpan dan lanjut memesan',
     'book.edit': 'Ubah',
     'book.editSchedule': 'Ubah jadwal',
+    'book.editLocation': 'Ubah lokasi',
     'book.days': 'Hari',
     'book.otherService':
         '{name} tidak melayani {service}. Pilih layanan lain di bawah, atau cari pendamping lain.',
@@ -287,7 +288,7 @@ export const pagesId: Record<keyof typeof pagesEn, string> = {
     'book.startTime': 'Jam mulai',
     'book.shift': 'Waktu',
     'book.address': 'Alamat',
-    'book.addressHint': 'Hanya dibagikan ke pendamping ini.',
+    'book.addressHint': 'Hanya dibagikan ke pendamping yang Anda pesan.',
     'book.phone': 'Nomor telepon Anda',
     'book.notes': 'Catatan',
     'book.summary': 'Ringkasan',
@@ -295,9 +296,7 @@ export const pagesId: Record<keyof typeof pagesEn, string> = {
     'book.total': 'Perkiraan total',
     'book.unavailable':
         '{name} belum mencantumkan {days} di waktu ini. Anda tetap bisa bertanya.',
-    'book.demo':
-        'Ini demo. Tidak ada uang yang berpindah dan tidak ada kontrak.',
-    'book.consent': 'Saya paham pemesanan ini hanya simulasi.',
+    'book.consent': 'Saya paham dan setuju.',
     'book.submit': 'Kirim permintaan',
     'book.closed': '{name} sedang tidak menerima pemesanan',
     'book.closedText': 'Cari pendamping lain dengan layanan yang sama.',
@@ -411,7 +410,6 @@ export const pagesId: Record<keyof typeof pagesEn, string> = {
     'mood.title': 'Suasana hati dari waktu ke waktu',
     'mood.chart':
         'Suasana hati 1 sampai 5 di {count} laporan terakhir. Yang terbaru: {last}.',
-    'visit.care': 'Kunjungan perawatan',
     'visit.appointment': 'Kontrol ke dokter',
     'visit.other': 'Lainnya',
     'incident.none': 'Tidak ada kejadian',
@@ -452,7 +450,6 @@ export const pagesId: Record<keyof typeof pagesEn, string> = {
     'plan.acknowledge': 'Sudah saya baca',
     'report.new': 'Laporan harian baru',
     'report.date': 'Tanggal kunjungan',
-    'report.type': 'Jenis kunjungan',
     'report.mood': 'Bagaimana suasana hati {name} hari ini?',
     'report.activities': 'Kegiatan hari ini',
     'report.note': 'Catatan untuk keluarga',

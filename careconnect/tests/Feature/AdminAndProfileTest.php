@@ -87,7 +87,7 @@ class AdminAndProfileTest extends TestCase
     public function test_assessment_contacts_and_safety(): void
     {
         $user = User::factory()->createOne();
-        $input = ['category_id' => 'recovery', 'recipient_name' => 'Oma', 'relation' => 'Parent', 'needs' => ['other'], 'days' => ['tue', 'mon'], 'start_time' => '07:00', 'hours' => 4, 'weeks' => 2, 'start_date' => Jakarta::today()->addDay()->toDateString(), 'budget_max' => 0];
+        $input = ['category_id' => 'recovery', 'recipient_name' => 'Oma', 'relation' => 'Parent', 'needs' => ['other'], 'days' => ['tue', 'mon'], 'start_time' => '07:00', 'hours' => 4, 'weeks' => 2, 'start_date' => Jakarta::today()->addDay()->toDateString(), 'address' => 'Jl. Contoh 1', 'budget_max' => 0];
         $this->actingAs($user)->put('/assessment', $input)->assertSessionHasErrors('recovery_other');
         $this->put('/assessment', [...$input, 'recovery_other' => 'Terapi bicara'])->assertSessionHasNoErrors();
         $this->put('/assessment', [...$input, 'recovery_other' => 'Terapi bicara', 'hours' => 6])->assertSessionHasNoErrors();

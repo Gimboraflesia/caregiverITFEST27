@@ -9,19 +9,18 @@ import { ReportItem } from '@/components/care/report-item';
 import { Empty, Notice, Panel } from '@/components/care/ui';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
+import { useReference } from '@/hooks/use-reference';
 import { useI18n } from '@/i18n';
 import { todayInJakarta } from '@/lib/booking';
 import { store } from '@/routes/bookings/reports';
 
-const VISITS = ['care', 'appointment', 'other'] as const;
-
 function ReportForm({ booking }: Pick<CareProps, 'booking'>) {
     const { t } = useI18n();
+    const { categoryName } = useReference();
     const today = todayInJakarta();
     const [formKey, setFormKey] = useState(0);
     const form = useForm({
         report_date: today,
-        visit_type: 'care',
         mood: 4,
         activities: '',
         note: '',
@@ -59,17 +58,12 @@ function ReportForm({ booking }: Pick<CareProps, 'booking'>) {
                         required
                         error={errors.report_date}
                     />
-                    <SelectField
-                        name="visit_type"
-                        label={t('report.type')}
-                        value={data.visit_type}
-                        onChange={(e) => setData('visit_type', e.target.value)}
-                        options={VISITS.map((v) => ({
-                            value: v,
-                            label: t(`visit.${v}`),
-                        }))}
-                        error={errors.visit_type}
-                    />
+                    <dl className="grid content-start gap-2 text-sm">
+                        <dt className="font-medium">{t('factor.category')}</dt>
+                        <dd className="flex min-h-11 items-center text-base font-bold">
+                            {categoryName(booking.category_id)}
+                        </dd>
+                    </dl>
                 </div>
                 <MoodInput
                     name="mood"
@@ -182,7 +176,11 @@ export function ReportsTab({ booking, related, can }: CareProps) {
             ) : (
                 <div className="grid grid-cols-[minmax(0,1fr)] gap-3">
                     {[...reports].reverse().map((r) => (
-                        <ReportItem key={r.id} report={r} />
+                        <ReportItem
+                            key={r.id}
+                            report={r}
+                            category={booking.category_id}
+                        />
                     ))}
                 </div>
             )}

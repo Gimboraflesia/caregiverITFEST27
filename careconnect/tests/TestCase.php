@@ -45,7 +45,7 @@ abstract class TestCase extends BaseTestCase
         $user->assessment()->create([
             'category_id' => 'elderly', 'recipient_name' => $recipient, 'recipient_age' => 78, 'relation' => 'parent', 'needs' => ['meals'],
             'days' => ['mon', 'wed'], 'shifts' => ['morning'], 'start_time' => '07:30', 'hours' => 4, 'weeks' => 3,
-            'start_date' => Jakarta::today()->addDay()->toDateString(), 'budget_max' => 0,
+            'start_date' => Jakarta::today()->addDay()->toDateString(), 'area_id' => 'tebet', 'address' => 'Jl. Contoh 1', 'budget_max' => 0,
         ]);
 
         return $user;

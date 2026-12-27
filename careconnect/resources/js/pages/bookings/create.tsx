@@ -24,7 +24,8 @@ export default function BookCaregiver({
     assessment: Assessment | null;
 }) {
     const { t, money, list, date } = useI18n();
-    const { activeCategories, areas, categoryName, needName } = useReference();
+    const { activeCategories, areaName, categoryName, needName } =
+        useReference();
     const user = usePage().props.auth.user!;
     const [agreed, setAgreed] = useState(false);
     const services = activeCategories.filter((a) =>
@@ -35,8 +36,6 @@ export default function BookCaregiver({
             services.find((s) => s.id === assessment?.category_id)?.id ??
             services[0]?.id ??
             '',
-        area_id: assessment?.area_id ?? user.area_id ?? '',
-        address: '',
         seeker_phone: user.phone,
         notes: assessment?.notes ?? '',
     });
@@ -74,8 +73,6 @@ export default function BookCaregiver({
     const visits = plan.days.length * plan.weeks;
     const weekLabel = (n: number) =>
         n === 1 ? t('unit.week') : t('unit.weeks', { count: n });
-    const pair =
-        'grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-2 [&>*]:min-w-0';
 
     return (
         <Page
@@ -212,48 +209,46 @@ export default function BookCaregiver({
                             )}
                         </div>
                     </Panel>
-                    <Panel title={t('book.where')}>
+                    <Panel
+                        title={t('book.where')}
+                        aside={
+                            <Button asChild variant="outline">
+                                <Link
+                                    href={edit({
+                                        query: {
+                                            caregiver: c.id,
+                                            step: 'location',
+                                        },
+                                    })}
+                                    aria-label={t('book.editLocation')}
+                                >
+                                    {t('book.edit')}
+                                </Link>
+                            </Button>
+                        }
+                    >
                         <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
-                            <div className={pair}>
-                                <SelectField
-                                    name="area_id"
-                                    label={t('factor.location')}
-                                    placeholder={t('field.choose')}
-                                    value={data.area_id}
-                                    onChange={(e) =>
-                                        setData('area_id', e.target.value)
-                                    }
-                                    options={areas.map((a) => ({
-                                        value: a.id,
-                                        label: a.name,
-                                    }))}
-                                    error={errors.area_id}
-                                />
-                                <TextField
-                                    name="seeker_phone"
-                                    type="tel"
-                                    label={t('book.phone')}
-                                    value={data.seeker_phone}
-                                    onChange={(e) =>
-                                        setData('seeker_phone', e.target.value)
-                                    }
-                                    autoComplete="tel"
-                                    required
-                                    error={errors.seeker_phone}
-                                />
-                            </div>
+                            <Facts
+                                rows={[
+                                    [
+                                        t('factor.location'),
+                                        areaName(assessment.area_id) ||
+                                            t('form.any'),
+                                    ],
+                                    [t('book.address'), assessment.address],
+                                ]}
+                            />
                             <TextField
-                                name="address"
-                                label={t('book.address')}
-                                hint={t('book.addressHint')}
-                                value={data.address}
+                                name="seeker_phone"
+                                type="tel"
+                                label={t('book.phone')}
+                                value={data.seeker_phone}
                                 onChange={(e) =>
-                                    setData('address', e.target.value)
+                                    setData('seeker_phone', e.target.value)
                                 }
-                                autoComplete="street-address"
-                                maxLength={500}
+                                autoComplete="tel"
                                 required
-                                error={errors.address}
+                                error={errors.seeker_phone}
                             />
                             <AreaField
                                 name="notes"
@@ -308,9 +303,6 @@ export default function BookCaregiver({
                                 }),
                             )}
                         </span>
-                    </p>
-                    <p className="mb-3 text-sm text-muted-foreground">
-                        {t('book.demo')}
                     </p>
                     <p className="mb-3 text-sm text-muted-foreground">
                         {t('booking.shareNote')}

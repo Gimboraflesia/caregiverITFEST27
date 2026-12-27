@@ -15,7 +15,7 @@ use Illuminate\Support\Carbon;
  * @property string|null $incident_severity
  * @property-read Booking $booking
  */
-#[Fillable(['report_date', 'visit_type', 'mood', 'activities', 'note', 'photo_path', 'incident_severity', 'incident_text'])]
+#[Fillable(['report_date', 'mood', 'activities', 'note', 'photo_path', 'incident_severity', 'incident_text'])]
 class DailyReport extends Model
 {
     /** @return array<string, string> */

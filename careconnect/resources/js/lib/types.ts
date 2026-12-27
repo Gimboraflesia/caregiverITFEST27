@@ -112,6 +112,7 @@ export interface Assessment {
     weeks: number | null;
     start_date: string | null;
     area_id: string | null;
+    address: string | null;
     budget_max: number;
     notes: string;
 }
@@ -180,6 +181,7 @@ export interface BookingEvent {
 export interface Report {
     id: number;
     report_date: string;
+    /** Laporan baru selalu 'care'. Pilihan lain hanya ada di laporan lama. */
     visit_type: 'care' | 'appointment' | 'other';
     mood: number;
     activities: string;

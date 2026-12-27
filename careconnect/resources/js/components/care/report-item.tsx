@@ -1,12 +1,21 @@
 import { TriangleAlert } from 'lucide-react';
 import { Badge } from '@/components/care/ui';
 import { Mood } from '@/components/care/mood-face';
+import { useReference } from '@/hooks/use-reference';
 import { useI18n } from '@/i18n';
 import type { Report } from '@/lib/types';
 import { photo } from '@/routes/reports';
 
-export function ReportItem({ report: r }: { report: Report }) {
+export function ReportItem({
+    report: r,
+    category,
+}: {
+    report: Report;
+    /** Jenis perawatan dari pemesanannya. */
+    category: string;
+}) {
     const { t, date, weekday } = useI18n();
+    const { categoryName } = useReference();
     return (
         <article className="grid gap-3 rounded-3xl bg-card p-5 shadow-card md:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -15,11 +24,12 @@ export function ReportItem({ report: r }: { report: Report }) {
                 </h3>
                 <Mood value={r.mood} />
             </div>
-            {r.visit_type !== 'care' && (
-                <div>
+            <div className="flex flex-wrap gap-2">
+                <Badge>{categoryName(category)}</Badge>
+                {r.visit_type !== 'care' && (
                     <Badge>{t(`visit.${r.visit_type}`)}</Badge>
-                </div>
-            )}
+                )}
+            </div>
             {r.activities && (
                 <p className="[overflow-wrap:anywhere]">{r.activities}</p>
             )}

@@ -22,7 +22,6 @@ class DailyReportController extends Controller
         Gate::authorize('report', $booking);
         $data = $request->validate([
             'report_date' => ['required', 'date_format:Y-m-d', 'before_or_equal:'.Jakarta::today()->toDateString()],
-            'visit_type' => ['required', Rule::in(['care', 'appointment', 'other'])],
             'mood' => ['required', 'integer', 'between:1,5'],
             'activities' => ['nullable', 'required_without:note', 'string', 'max:2000'],
             'note' => ['nullable', 'string', 'max:2000'],

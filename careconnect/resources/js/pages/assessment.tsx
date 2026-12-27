@@ -44,6 +44,8 @@ const BUDGET = { min: 50_000, max: 200_000, step: 5_000 };
 
 /** Langkah jadwal, dibuka langsung dari tombol ubah jadwal di form pesan. */
 const SCHEDULE = 2;
+/** Langkah area dan alamat, dibuka dari tombol ubah lokasi. */
+const LOCATION = 3;
 
 type Wanted = { id: number; display_name: string };
 
@@ -57,9 +59,13 @@ export default function AssessmentPage({
 }) {
     const { t } = useI18n();
     const { url } = usePage();
-    const editSchedule = url.includes('step=schedule');
+    const editStep = url.includes('step=schedule')
+        ? SCHEDULE
+        : url.includes('step=location')
+          ? LOCATION
+          : null;
     const [who, setWho] = useState<'same' | 'new' | null>(
-        !saved ? 'new' : editSchedule ? 'same' : null,
+        !saved ? 'new' : editStep ? 'same' : null,
     );
 
     return (
@@ -78,7 +84,7 @@ export default function AssessmentPage({
                 <AssessmentForm
                     saved={who === 'same' ? saved : null}
                     caregiver={caregiver}
-                    editSchedule={editSchedule}
+                    editStep={editStep}
                 />
             )}
         </Page>
@@ -137,11 +143,11 @@ function WhoIsItFor({
 function AssessmentForm({
     saved,
     caregiver,
-    editSchedule,
+    editStep,
 }: {
     saved: Assessment | null;
     caregiver: Wanted | null;
-    editSchedule: boolean;
+    editStep: number | null;
 }) {
     const { t, money, list, date } = useI18n();
     const { activeCategories, areas, categoryName, needName, areaName } =
@@ -174,6 +180,7 @@ function AssessmentForm({
                     ? saved.start_date
                     : '',
             area_id: saved?.area_id ?? page.props.auth.user?.area_id ?? '',
+            address: saved?.address ?? '',
             budget_max: saved?.budget_max ?? 100000,
             notes: saved?.notes ?? '',
         });
@@ -417,7 +424,8 @@ function AssessmentForm({
         },
         {
             title: t('assess.step.budget'),
-            fields: ['area_id', 'budget_max', 'notes'],
+            fields: ['area_id', 'address', 'budget_max', 'notes'],
+            check: () => ({ address: check.filled(data.address) }),
             content: (
                 <>
                     <SelectField
@@ -431,6 +439,17 @@ function AssessmentForm({
                             label: a.name,
                         }))}
                         error={errors.area_id}
+                    />
+                    <TextField
+                        name="address"
+                        label={t('book.address')}
+                        hint={t('book.addressHint')}
+                        value={data.address}
+                        onChange={(e) => setData('address', e.target.value)}
+                        autoComplete="street-address"
+                        maxLength={500}
+                        required
+                        error={errors.address}
                     />
                     <div className="grid gap-3">
                         <RangeField
@@ -513,6 +532,9 @@ function AssessmentForm({
                     <ReviewRow label={t('factor.location')}>
                         {areaName(data.area_id) || t('form.any')}
                     </ReviewRow>
+                    <ReviewRow label={t('book.address')}>
+                        {data.address}
+                    </ReviewRow>
                     <ReviewRow label={t('assess.budget')}>
                         {data.budget_max
                             ? money(data.budget_max)
@@ -561,9 +583,12 @@ function AssessmentForm({
             start={
                 !saved || wanted
                     ? 0
-                    : editSchedule || !scheduleIsReady
-                      ? SCHEDULE
-                      : steps.length - 1
+                    : (editStep ??
+                      (!scheduleIsReady
+                          ? SCHEDULE
+                          : !saved.address
+                            ? LOCATION
+                            : steps.length - 1))
             }
             submitLabel={t(caregiver ? 'assess.submitBook' : 'assess.submit')}
             processing={processing}

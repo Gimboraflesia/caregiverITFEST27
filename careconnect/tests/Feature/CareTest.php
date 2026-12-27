@@ -17,7 +17,7 @@ class CareTest extends TestCase
     /** @return array<string, mixed> */
     private function report(): array
     {
-        return ['report_date' => Jakarta::today()->toDateString(), 'visit_type' => 'care', 'mood' => 4, 'activities' => 'Jalan pagi'];
+        return ['report_date' => Jakarta::today()->toDateString(), 'mood' => 4, 'activities' => 'Jalan pagi'];
     }
 
     public function test_a_new_plan_version_needs_a_new_acknowledgement(): void

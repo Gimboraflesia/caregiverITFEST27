@@ -162,7 +162,10 @@ export default function FamilyDashboard({
                             </Button>
                         </div>
                         {latest ? (
-                            <ReportItem report={latest} />
+                            <ReportItem
+                                report={latest}
+                                category={current.category_id}
+                            />
                         ) : (
                             <Empty
                                 icon={NotebookPen}

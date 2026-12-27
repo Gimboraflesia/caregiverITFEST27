@@ -75,9 +75,7 @@ class BookingController extends Controller
 
         $data = $request->validate([
             'seeker_phone' => ['required', 'string', 'max:30', 'regex:/^\+?[0-9 ()\-]{8,}$/'],
-            'address' => ['required', 'string', 'max:500'],
             'category_id' => ['required', Rule::exists('categories', 'id')->where('active', true)],
-            'area_id' => ['nullable', 'exists:areas,id'],
             'notes' => ['nullable', 'string', 'max:2000'],
         ]);
 

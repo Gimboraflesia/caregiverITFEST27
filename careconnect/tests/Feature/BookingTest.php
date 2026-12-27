@@ -15,7 +15,7 @@ class BookingTest extends TestCase
     private function input(): array
     {
         return [
-            'seeker_phone' => '081255500142', 'address' => 'Jl. Contoh 1', 'category_id' => 'elderly', 'area_id' => 'tebet',
+            'seeker_phone' => '081255500142', 'category_id' => 'elderly',
         ];
     }
 
@@ -27,7 +27,7 @@ class BookingTest extends TestCase
     {
         return [
             'category_id' => 'elderly', 'recipient_name' => 'Pak Hartono', 'recipient_age' => 78, 'relation' => 'parent', 'needs' => ['meals'],
-            'days' => ['wed', 'mon'], 'start_time' => '07:30', 'hours' => 4, 'weeks' => 3, 'start_date' => Jakarta::today()->addDays(2)->toDateString(), 'budget_max' => 0,
+            'days' => ['wed', 'mon'], 'start_time' => '07:30', 'hours' => 4, 'weeks' => 3, 'start_date' => Jakarta::today()->addDays(2)->toDateString(), 'area_id' => 'tebet', 'address' => 'Jl. Contoh 1', 'budget_max' => 0,
             ...$changes,
         ];
     }
@@ -36,11 +36,12 @@ class BookingTest extends TestCase
     {
         $caregiver = $this->caregiver();
         $this->actingAs($seeker = $this->familyWithNeeds())
-            ->post("/caregivers/{$caregiver->id}/bookings", [...$this->input(), 'rate' => 1, 'est_cost' => 1, 'status' => 'completed', 'hours' => 1, 'weeks' => 1])->assertSessionHasNoErrors();
+            ->post("/caregivers/{$caregiver->id}/bookings", [...$this->input(), 'rate' => 1, 'est_cost' => 1, 'status' => 'completed', 'hours' => 1, 'weeks' => 1, 'address' => 'Alamat lain', 'area_id' => null])->assertSessionHasNoErrors();
 
         $booking = Booking::query()->sole();
         $this->assertEquals([80000, 80000 * 4 * 2 * 3, BookingStatus::Pending, ['mon', 'wed'], $seeker->id], [$booking->rate, $booking->est_cost, $booking->status, $booking->days, $booking->seeker_id]);
         $this->assertSame(['07:30', 'morning', 78, ['meals']], [$booking->start_time, $booking->shift, $booking->recipient_age, $booking->needs]);
+        $this->assertSame(['Jl. Contoh 1', 'tebet'], [$booking->address, $booking->area_id]);
         $this->actingAs($caregiver->user()->firstOrFail())->get("/bookings/{$booking->id}")
             ->assertInertia(fn ($page) => $page->where('booking.recipient_age', 78)->where('booking.needs', ['meals'])->where('booking.hours', 4));
         $this->assertSame('booking_requested', $caregiver->user?->notifications()->sole()->data['kind']);
@@ -50,20 +51,21 @@ class BookingTest extends TestCase
     {
         $this->travelTo('2026-12-26 18:00:00'); // sudah 27 Desember di Jakarta
         $this->actingAs($this->familyWithNeeds())->put('/assessment', $this->needs(['start_date' => '2026-12-27']))->assertSessionHasErrors('start_date');
+        $this->put('/assessment', $this->needs(['address' => '']))->assertSessionHasErrors('address');
         $this->put('/assessment', $this->needs(['start_date' => '2026-12-28']))->assertSessionHasNoErrors();
     }
 
-    public function test_a_schedule_that_is_incomplete_or_has_passed_must_be_filled_in_again(): void
+    public function test_needs_that_are_incomplete_or_have_passed_must_be_filled_in_again(): void
     {
         $caregiver = $this->caregiver();
         $seeker = $this->familyWithNeeds();
         $book = fn () => $this->actingAs($seeker)->get("/caregivers/{$caregiver->id}/book");
         $book()->assertOk();
-        foreach ([['start_time' => null], ['weeks' => null], ['start_date' => null], ['start_date' => Jakarta::today()->toDateString()]] as $missing) {
+        foreach ([['address' => null], ['start_time' => null], ['weeks' => null], ['start_date' => null], ['start_date' => Jakarta::today()->toDateString()]] as $missing) {
             $before = $seeker->assessment()->firstOrFail();
             $seeker->assessment()->update($missing);
             $book()->assertRedirect("/assessment?caregiver={$caregiver->id}");
-            $seeker->assessment()->update(['start_time' => $before->start_time, 'weeks' => $before->weeks, 'start_date' => $before->start_date?->toDateString()]);
+            $seeker->assessment()->update(['address' => $before->address, 'start_time' => $before->start_time, 'weeks' => $before->weeks, 'start_date' => $before->start_date?->toDateString()]);
         }
         $book()->assertOk();
     }
@@ -218,7 +220,7 @@ class BookingTest extends TestCase
         $url = "/bookings/{$booking->id}";
         $caregiver = $this->caregiverOf($booking);
         $plan = ['recipient_name' => 'Pak Hartono', 'goals' => ['Jalan pagi']];
-        $report = ['report_date' => Jakarta::today()->toDateString(), 'visit_type' => 'care', 'mood' => 4, 'activities' => 'Jalan pagi'];
+        $report = ['report_date' => Jakarta::today()->toDateString(), 'mood' => 4, 'activities' => 'Jalan pagi'];
         $locked = function () use ($url, $caregiver, $booking, $plan, $report): void {
             foreach ([$caregiver, User::factory()->admin()->createOne()] as $user) {
                 $this->actingAs($user)->patch("$url/status", ['status' => 'active'])->assertSessionHasErrors(['booking' => __('care.payment_required')]);

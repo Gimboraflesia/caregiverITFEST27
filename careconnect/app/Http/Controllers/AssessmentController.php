@@ -39,6 +39,7 @@ class AssessmentController extends Controller
             'weeks' => ['required', 'integer', 'between:1,12'],
             'start_date' => ['required', 'date_format:Y-m-d', 'after:'.Jakarta::today()->toDateString()],
             'area_id' => ['nullable', 'exists:areas,id'],
+            'address' => ['required', 'string', 'max:500'],
             'budget_max' => ['required', 'integer', 'between:0,1000000'],
             'notes' => ['nullable', 'string', 'max:2000'],
         ]);
