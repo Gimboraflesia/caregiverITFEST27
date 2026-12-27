@@ -2,6 +2,7 @@
 
 namespace App\Actions\Booking;
 
+use App\Actions\Care\ReplaceCaregiver;
 use App\Enums\BookingStatus;
 use App\Enums\PaymentStatus;
 use App\Enums\Role;
@@ -13,6 +14,8 @@ use Illuminate\Support\Facades\DB;
 
 class ChangeBookingStatus
 {
+    public function __construct(private ReplaceCaregiver $replace) {}
+
     public function __invoke(User $actor, Booking $booking, BookingStatus $next, string $note = ''): void
     {
         DB::transaction(function () use ($actor, $booking, $next, $note): void {
@@ -25,6 +28,11 @@ class ChangeBookingStatus
 
             if ($booking->status->startsCare($next) && $booking->payment->status !== PaymentStatus::Paid) {
                 Refuse::because('payment_required');
+            }
+
+            // Dibaca sebelum statusnya berubah, selagi pemesanan ini masih dihitung sebagai pengganti.
+            if ($next === BookingStatus::Cancelled && $booking->status === BookingStatus::Confirmed && $booking->careIsOpen()) {
+                $this->replace->cancelled($booking);
             }
 
             $booking->update(['status' => $next]);

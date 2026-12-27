@@ -6,7 +6,7 @@ import { HistoryTab } from '@/components/care/history-tab';
 import { PlanTab } from '@/components/care/plan-tab';
 import { ReportsTab } from '@/components/care/reports-tab';
 import { StatusBadge } from '@/components/care/status';
-import { LinkTabs, Page } from '@/components/care/ui';
+import { LinkTabs, Notice, Page } from '@/components/care/ui';
 import { useI18n } from '@/i18n';
 import { care } from '@/routes/bookings';
 
@@ -23,8 +23,11 @@ export default function Care(props: CareProps) {
     const { url, props: shared } = usePage();
     const { booking: b, bookings } = props;
     const isFamily = shared.auth.user!.role === 'seeker';
-    const wanted = new URLSearchParams(url.split('?')[1]).get('tab') ?? 'plan';
-    const active: Key = Object.hasOwn(TABS, wanted) ? (wanted as Key) : 'plan';
+    const tabs: Key[] = props.preview
+        ? ['history', 'handover']
+        : ['plan', 'reports', 'history', 'handover'];
+    const wanted = new URLSearchParams(url.split('?')[1]).get('tab') as Key;
+    const active = tabs.includes(wanted) ? wanted : tabs[0]!;
     const Tab = TABS[active];
 
     return (
@@ -41,6 +44,7 @@ export default function Care(props: CareProps) {
                 </span>
             }
             actions={
+                !props.preview &&
                 bookings.length > 1 && (
                     <div className="col-span-2 sm:w-72">
                         <SelectField
@@ -63,10 +67,15 @@ export default function Care(props: CareProps) {
                 )
             }
         >
+            {props.preview && (
+                <div className="mb-6">
+                    <Notice>{t('care.preview')}</Notice>
+                </div>
+            )}
             <LinkTabs
                 label={t('booking.care')}
                 active={active}
-                tabs={(Object.keys(TABS) as Key[]).map((key) => ({
+                tabs={tabs.map((key) => ({
                     key,
                     label: t(`care.tab.${key}`),
                     href: care(b.id, { query: { tab: key } }),

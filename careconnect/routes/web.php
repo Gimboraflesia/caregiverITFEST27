@@ -58,6 +58,7 @@ Route::middleware('auth')->group(function () {
         Route::post('complaints', [ComplaintController::class, 'store'])->name('complaints.store');
     });
     Route::get('reports/{report}/photo', [DailyReportController::class, 'photo'])->name('reports.photo');
+    Route::patch('handovers/{handover}', [HandoverController::class, 'assign'])->name('handovers.assign');
     Route::post('handovers/{handover}/acknowledge', [HandoverController::class, 'acknowledge'])->name('handovers.acknowledge');
 
     Route::middleware('role:seeker')->group(function () {

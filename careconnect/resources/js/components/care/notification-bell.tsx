@@ -6,7 +6,7 @@ import { Modal } from '@/components/care/modal';
 import { Button } from '@/components/ui/button';
 import { useI18n, type TextKey } from '@/i18n';
 import { dashboard } from '@/routes';
-import { chat, show } from '@/routes/bookings';
+import { care, chat, show } from '@/routes/bookings';
 import { application, profile } from '@/routes/caregiver';
 import { read } from '@/routes/notifications';
 
@@ -20,7 +20,7 @@ type Notice = ReturnType<
 
 /** Menyusun kalimat dari jenis dan parameternya, jadi ikut bahasa pembaca. */
 function useNoticeText() {
-    const { t } = useI18n();
+    const { t, date } = useI18n();
     return ({ kind, params }: Notice): string => {
         const text = Object.fromEntries(
             Object.entries(params).map(([key, value]) => [
@@ -30,6 +30,7 @@ function useNoticeText() {
         );
         if (kind === 'booking_status')
             text.status = t(`status.${text.status}` as TextKey);
+        if (text.date) text.date = date(text.date);
         if (kind === 'check_reviewed') {
             text.check = t(`check.${text.check}` as TextKey);
             return t(params.ok ? 'notice.check_ok' : 'notice.check_no', text);
@@ -43,9 +44,20 @@ function useNoticeText() {
     };
 }
 
+/** Kabar yang isinya ada di tab Serah terima. */
+const HANDOVER_KINDS = [
+    'next_caregiver',
+    'next_chosen',
+    'next_cancelled',
+    'handover_ready',
+    'handover_written',
+];
+
 const target = ({ kind, booking_id }: Notice) =>
     booking_id
-        ? show(booking_id)
+        ? HANDOVER_KINDS.includes(kind)
+            ? care(booking_id, { query: { tab: 'handover' } })
+            : show(booking_id)
         : kind === 'check_reviewed'
           ? profile({ query: { tab: 'checks' } })
           : kind === 'application_reviewed'

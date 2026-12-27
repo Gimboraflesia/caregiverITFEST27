@@ -64,6 +64,16 @@ export const pagesId: Record<keyof typeof pagesEn, string> = {
         'Pembayaran tunai untuk {recipient} sudah dikonfirmasi.',
     'notice.serious_incident':
         '{caregiver} melaporkan kejadian serius pada {recipient}.',
+    'notice.next_caregiver':
+        '{caregiver} akan mendampingi {recipient} mulai {date}. Siapkan catatan serah terima.',
+    'notice.next_chosen':
+        '{caregiver} dipilih sebagai pendamping berikutnya untuk {recipient}.',
+    'notice.next_cancelled':
+        '{caregiver} batal mendampingi {recipient}. Pendamping berikutnya belum ditentukan.',
+    'notice.handover_ready':
+        'Ada catatan serah terima {recipient} dari {caregiver} untuk Anda.',
+    'notice.handover_written':
+        '{caregiver} menulis catatan serah terima untuk {recipient}.',
     'notice.application_ok':
         'Pendaftaran Anda disetujui. Profil Anda sudah tampil.',
     'notice.application_no': 'Pendaftaran Anda perlu diperbaiki: {note}',
@@ -490,6 +500,31 @@ export const pagesId: Record<keyof typeof pagesEn, string> = {
     'handover.draft': 'Isi dari catatan',
     'handover.draftHint':
         'Isi minimal satu bagian. Hari yang baik, kejadian, dan tujuan bisa disalin dari catatan, lalu diubah.',
+    'handover.next.known': '{name} akan mendampingi {recipient} mulai {date}.',
+    'handover.next.chosen':
+        '{name} dipilih sebagai pendamping berikutnya untuk {recipient}. Tanggal mulainya muncul setelah pemesanannya lunas.',
+    'handover.nonePreview':
+        'Pendamping sebelumnya belum menulis catatan untuk orang ini.',
+    'care.preview':
+        'Anda bisa membaca laporan dan serah terima sebelumnya sejak dipesan. Rencana dan laporan Anda sendiri terbuka setelah pemesanan lunas.',
+    'care.previous': 'Baca catatan sebelumnya',
+    'history.by': 'Ditulis {name}',
+    'booking.shareNote':
+        'Pendamping yang Anda pesan bisa membaca laporan harian dan serah terima sebelumnya untuk orang ini.',
+    'handover.next.finish':
+        'Tulis serah terima sebelum hari itu, lalu tandai pemesanan Anda selesai setelah tugas terakhir.',
+    'handover.next.unknown':
+        'Pendamping berikutnya belum ditentukan. Catatan tetap bisa ditulis sekarang.',
+    'handover.next.how':
+        'Untuk mengganti pendamping, pesan pendamping baru untuk orang yang sama dengan tanggal mulai yang Anda inginkan. Pendamping sekarang tidak perlu selesai dulu.',
+    'handover.next.find': 'Cari pengganti',
+    'handover.waiting':
+        'Penerimanya belum ditentukan. Catatan ini otomatis sampai ke pendamping berikutnya setelah pemesanannya lunas, atau pilih sekarang.',
+    'handover.notYet':
+        '{name} bisa membacanya setelah dipesan untuk orang yang sama.',
+    'handover.choose': 'Pilih penerima',
+    'handover.change': 'Ganti penerima',
+    'handover.saveTo': 'Simpan penerima',
     'handover.save': 'Simpan serah terima',
     'handover.none': 'Belum ada catatan serah terima',
     'handover.noneText':

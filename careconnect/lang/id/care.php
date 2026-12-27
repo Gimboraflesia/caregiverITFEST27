@@ -12,6 +12,7 @@ return [
     'feedback_already_sent' => 'Masukan untuk pemesanan ini sudah dikirim.',
     'nothing_to_review' => 'Data ini sudah ditinjau atau belum dikirim.',
     'nothing_to_resubmit' => 'Pendaftaran Anda tidak sedang menunggu perbaikan.',
+    'handover_already_read' => 'Catatan ini sudah dibaca penerimanya, jadi penerimanya tidak bisa diganti lagi.',
     'check_already_sent' => 'Verifikasi ini sudah dikirim atau sudah disetujui.',
 
     'done' => [
@@ -25,6 +26,7 @@ return [
         'plan_acknowledged' => 'Rencana perawatan disetujui.',
         'report_saved' => 'Laporan harian disimpan.',
         'handover_saved' => 'Catatan serah terima disimpan.',
+        'handover_assigned' => 'Pendamping berikutnya disimpan.',
         'handover_acknowledged' => 'Catatan serah terima sudah dibaca.',
         'feedback_sent' => 'Terima kasih, masukan Anda dikirim.',
         'complaint_sent' => 'Laporan masalah dikirim ke tim CareConnect.',

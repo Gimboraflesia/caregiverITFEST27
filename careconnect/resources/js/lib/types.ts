@@ -161,7 +161,12 @@ export interface BookingDetail extends Booking {
     };
     events: BookingEvent[];
     can: Record<
-        'message' | 'pay' | 'confirmCash' | 'readCare' | 'giveFeedback',
+        | 'message'
+        | 'pay'
+        | 'confirmCash'
+        | 'readCare'
+        | 'previewCare'
+        | 'giveFeedback',
         boolean
     >;
 }

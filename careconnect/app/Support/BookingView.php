@@ -38,6 +38,7 @@ class BookingView
                 'pay' => $gate->allows('pay', $booking),
                 'confirmCash' => $gate->allows('confirmCash', $booking),
                 'readCare' => $gate->allows('readCare', $booking) && $booking->careIsOpen(),
+                'previewCare' => $gate->allows('previewCare', $booking),
                 'giveFeedback' => $gate->allows('giveFeedback', $booking) && $booking->feedback()->doesntExist(),
             ],
         ];

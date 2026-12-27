@@ -30,11 +30,13 @@ class CareController extends Controller
     public function show(Request $request, Booking $booking): Response|RedirectResponse
     {
         Gate::authorize('readCare', $booking);
-        abort_unless($booking->status->isOpen(), 404);
-        if ($booking->awaitsPayment()) {
+        $user = $request->user();
+        // Pendamping yang baru dipesan sudah boleh membaca catatan sebelumnya. Yang lain menunggu lunas.
+        $preview = $user->can('previewCare', $booking);
+        abort_unless($preview || $booking->status->isOpen(), 404);
+        if (! $preview && $booking->awaitsPayment()) {
             return redirect()->route('bookings.show', $booking);
         }
-        $user = $request->user();
 
         return Inertia::render('care/show', [
             'booking' => BookingView::summary($booking),
@@ -42,12 +44,14 @@ class CareController extends Controller
                 ...$b->only(['id', 'recipient_name', 'status', 'seeker_name']), 'caregiver' => $b->caregiver->display_name,
             ]),
             ...CareRecord::for($booking, $user),
+            'preview' => $preview,
             'can' => [
+                'handOver' => $user->can('handOver', $booking),
                 'editPlan' => $user->can('editPlan', $booking),
                 'acknowledgePlan' => $user->can('acknowledgePlan', $booking),
                 'report' => $user->can('report', $booking),
             ],
-            'recipients' => Caregiver::query()->listed()->whereKeyNot($booking->caregiver_id)->orderBy('display_name')->get(['id', 'display_name']),
+            'recipients' => Caregiver::query()->listed()->orderBy('display_name')->get(['id', 'display_name']),
         ]);
     }
 

@@ -52,7 +52,7 @@ class LanguageTest extends TestCase
     {
         $this->seed(DemoSeeder::class);
         $this->seed(DemoSeeder::class);
-        $this->assertSame([10, 3, 4], [Caregiver::query()->count(), Booking::query()->count(), User::query()->count()]);
+        $this->assertSame([10, 3, 5], [Caregiver::query()->count(), Booking::query()->count(), User::query()->count()]);
         $this->post('/login', ['email' => 'pendamping@careconnect.test', 'password' => 'demo-password'])->assertRedirect('/dashboard');
         $this->get('/dashboard')->assertInertia(fn ($page) => $page->has('bookings', 2));
     }

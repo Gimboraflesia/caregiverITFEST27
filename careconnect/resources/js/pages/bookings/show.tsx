@@ -223,6 +223,14 @@ export default function BookingPage({
                         </Link>
                     </Button>
                 )}
+                {b.can.previewCare && (
+                    <Button asChild variant="outline">
+                        <Link href={care(b.id)}>
+                            <NotebookPen aria-hidden />
+                            {t('care.previous')}
+                        </Link>
+                    </Button>
+                )}
                 {b.can.giveFeedback && (
                     <Button asChild variant="outline">
                         <Link href={feedback({ query: { booking: b.id } })}>

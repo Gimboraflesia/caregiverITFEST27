@@ -60,7 +60,13 @@ export function HistoryTab({ booking, related, handovers }: CareProps) {
                     : t('history.report', {
                           mood: t(`mood.${r.mood}` as TextKey),
                       }),
-                detail: [r.incident_text, r.activities, r.note]
+                detail: [
+                    b.id !== booking.id &&
+                        t('history.by', { name: b.caregiver }),
+                    r.incident_text,
+                    r.activities,
+                    r.note,
+                ]
                     .filter(Boolean)
                     .join('\n'),
             })),

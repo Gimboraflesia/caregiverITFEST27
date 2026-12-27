@@ -70,14 +70,15 @@ class PageTest extends TestCase
         $this->get('/care')->assertInertia(fn ($page) => $page->component('care/empty'));
     }
 
-    public function test_a_caregiver_does_not_see_care_from_the_previous_caregiver(): void
+    public function test_only_the_next_caregiver_sees_earlier_care(): void
     {
         $old = $this->booking(BookingStatus::Completed);
         $new = $this->booking(BookingStatus::Active);
         $new->update(['seeker_id' => $old->seeker_id, 'recipient_name' => ' '.strtoupper($old->recipient_name)]);
 
         $this->actingAs($old->seeker)->get("/bookings/{$new->id}/care")->assertInertia(fn ($page) => $page->has('related', 2));
-        $this->actingAs($this->caregiverOf($new))->get("/bookings/{$new->id}/care")->assertInertia(fn ($page) => $page->has('related', 1));
+        $this->actingAs($this->caregiverOf($new))->get("/bookings/{$new->id}/care")->assertInertia(fn ($page) => $page->has('related', 2));
+        $this->actingAs($this->caregiverOf($old))->get("/bookings/{$old->id}/care")->assertInertia(fn ($page) => $page->has('related', 1));
     }
 
     public function test_public_profiles_leave_out_contact_details(): void

@@ -15,7 +15,7 @@ composer dev
 
 `composer install` butuh ekstensi `pdo_pgsql`. Kalau belum aktif di php.ini: `composer install --ignore-platform-req=ext-pdo_pgsql`.
 
-Akun demo: `keluarga@careconnect.test`, `pendamping@careconnect.test`, `admin@careconnect.test`. Kata sandinya isi `DEMO_PASSWORD`.
+Akun demo: `keluarga@careconnect.test`, `pendamping@careconnect.test` (Ratna), `maya@careconnect.test` (Maya, untuk mencoba ganti pendamping), `admin@careconnect.test`. Kata sandinya isi `DEMO_PASSWORD`.
 
 Di Windows bisa juga klik dua kali `jalankan.cmd`. File itu menyalakan web, dan kalau `.env` masih memakai sqlite menawarkan pindah ke Supabase (`php artisan supabase:connect`).
 

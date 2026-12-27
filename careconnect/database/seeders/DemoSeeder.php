@@ -44,6 +44,9 @@ class DemoSeeder extends Seeder
             $ratna = $caregivers['cg-02'];
             $ratna->user()->associate($this->user(Role::Caregiver, $ratna->display_name, 'pendamping@careconnect.test', 'tebet'))->save();
 
+            $maya = $caregivers['cg-05'];
+            $maya->user()->associate($this->user(Role::Caregiver, $maya->display_name, 'maya@careconnect.test', 'tebet'))->save();
+
             $this->bookings($dewi, $hendra, $caregivers);
         });
     }

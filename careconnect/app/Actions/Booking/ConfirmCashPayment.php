@@ -2,6 +2,8 @@
 
 namespace App\Actions\Booking;
 
+use App\Actions\Care\ReplaceCaregiver;
+use App\Enums\BookingStatus;
 use App\Enums\PaymentStatus;
 use App\Models\Booking;
 use App\Notifications\CareNotice;
@@ -10,6 +12,8 @@ use Illuminate\Support\Facades\DB;
 
 class ConfirmCashPayment
 {
+    public function __construct(private ReplaceCaregiver $replace) {}
+
     public function __invoke(Booking $booking): void
     {
         DB::transaction(function () use ($booking): void {
@@ -21,6 +25,10 @@ class ConfirmCashPayment
             }
 
             $booking->seeker->notify(new CareNotice('cash_confirmed', ['recipient' => $booking->recipient_name], $booking));
+
+            if ($booking->status === BookingStatus::Confirmed) {
+                $this->replace->settled($booking->refresh());
+            }
         });
     }
 }

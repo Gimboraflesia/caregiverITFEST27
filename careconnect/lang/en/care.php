@@ -12,6 +12,7 @@ return [
     'feedback_already_sent' => 'Feedback for this booking has already been sent.',
     'nothing_to_review' => 'This item was already reviewed or has not been submitted.',
     'nothing_to_resubmit' => 'Your application is not waiting for changes.',
+    'handover_already_read' => 'The recipient has already read this note, so it can no longer go to someone else.',
     'check_already_sent' => 'This verification was already submitted or approved.',
 
     'done' => [
@@ -25,6 +26,7 @@ return [
         'plan_acknowledged' => 'Care plan acknowledged.',
         'report_saved' => 'Daily report saved.',
         'handover_saved' => 'Handover note saved.',
+        'handover_assigned' => 'Next caregiver saved.',
         'handover_acknowledged' => 'Handover note marked as read.',
         'feedback_sent' => 'Thank you, your feedback was sent.',
         'complaint_sent' => 'Your report was sent to the CareConnect team.',

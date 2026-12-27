@@ -59,6 +59,16 @@ export const pagesEn = {
     'notice.cash_confirmed': 'The cash payment for {recipient} was confirmed.',
     'notice.serious_incident':
         '{caregiver} reported a serious incident for {recipient}.',
+    'notice.next_caregiver':
+        '{caregiver} will care for {recipient} from {date}. Please prepare the handover note.',
+    'notice.next_chosen':
+        '{caregiver} was chosen as the next caregiver for {recipient}.',
+    'notice.next_cancelled':
+        '{caregiver} will no longer care for {recipient}. The next caregiver is not decided yet.',
+    'notice.handover_ready':
+        'There is a handover note about {recipient} from {caregiver} for you.',
+    'notice.handover_written':
+        '{caregiver} wrote a handover note for {recipient}.',
     'notice.application_ok':
         'Your application was approved. Your profile is live.',
     'notice.application_no': 'Your application needs changes: {note}',
@@ -473,6 +483,30 @@ export const pagesEn = {
     'handover.draft': 'Fill from care notes',
     'handover.draftHint':
         'Fill at least one part. You can copy good days, incidents, and goals from the notes, then edit them.',
+    'handover.next.known': '{name} will care for {recipient} from {date}.',
+    'handover.next.chosen':
+        '{name} was chosen as the next caregiver for {recipient}. The start date shows up once their booking is paid.',
+    'handover.nonePreview':
+        'The previous caregiver has not written a note for this person yet.',
+    'care.preview':
+        'You can read earlier reports and handovers from the moment you are booked. The plan and your own reports open once the booking is paid.',
+    'care.previous': 'Read earlier notes',
+    'history.by': 'Written by {name}',
+    'booking.shareNote':
+        'The caregiver you book can read earlier daily reports and handovers for this person.',
+    'handover.next.finish':
+        'Write the handover before that day, then mark your booking as completed after your last visit.',
+    'handover.next.unknown':
+        'The next caregiver is not decided yet. You can still write the note now.',
+    'handover.next.how':
+        'To change caregivers, book the new one for the same person with the start date you want. The current caregiver does not have to finish first.',
+    'handover.next.find': 'Find a replacement',
+    'handover.waiting':
+        'No recipient yet. This note reaches the next caregiver automatically once their booking is paid, or choose one now.',
+    'handover.notYet': '{name} can read this once booked for the same person.',
+    'handover.choose': 'Choose recipient',
+    'handover.change': 'Change recipient',
+    'handover.saveTo': 'Save recipient',
     'handover.save': 'Save handover',
     'handover.none': 'No handover notes',
     'handover.noneText':

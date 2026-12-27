@@ -11,9 +11,12 @@ use Illuminate\Support\Carbon;
  * @property int $id
  * @property int $booking_id
  * @property int $created_by
+ * @property int $from_caregiver_id
  * @property int|null $to_caregiver_id
  * @property Carbon|null $acknowledged_at
  * @property-read Booking $booking
+ * @property-read Caregiver $fromCaregiver
+ * @property-read Caregiver|null $toCaregiver
  */
 #[Fillable(['from_caregiver_id', 'to_caregiver_id', 'created_by', 'reason', 'rhythm', 'works', 'avoid', 'health', 'family', 'open_items', 'acknowledged_at'])]
 class Handover extends Model

@@ -6,6 +6,7 @@ use App\Enums\BookingStatus;
 use App\Enums\Role;
 use App\Models\Booking;
 use App\Models\User;
+use App\Support\SamePerson;
 
 class BookingPolicy
 {
@@ -24,6 +25,14 @@ class BookingPolicy
     public function readCare(User $user, Booking $booking): bool
     {
         return $booking->sideOf($user) !== null;
+    }
+
+    /** Laporan dan serah terima sebelumnya, untuk pendamping yang sudah dipesan tetapi perawatannya belum terbuka. */
+    public function previewCare(User $user, Booking $booking): bool
+    {
+        return $booking->sideOf($user) === Role::Caregiver
+            && ($booking->status === BookingStatus::Pending || $booking->awaitsPayment())
+            && SamePerson::before($booking)->isNotEmpty();
     }
 
     public function message(User $user, Booking $booking): bool

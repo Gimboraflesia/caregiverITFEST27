@@ -312,6 +312,9 @@ export default function BookCaregiver({
                     <p className="mb-3 text-sm text-muted-foreground">
                         {t('book.demo')}
                     </p>
+                    <p className="mb-3 text-sm text-muted-foreground">
+                        {t('booking.shareNote')}
+                    </p>
                     <div className="mb-4 flex min-h-11 items-center gap-3">
                         <Checkbox
                             id="agree"
