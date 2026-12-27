@@ -194,7 +194,6 @@ export const pagesId: Record<keyof typeof pagesEn, string> = {
     'passport.unlisted': 'Profil ini sedang tidak menerima pemesanan.',
     'passport.accuracy':
         '{count} persen keluarga bilang skor kecocokannya tepat.',
-    'passport.demo': 'Profil contoh: nama, foto, dan ulasannya fiktif.',
     'language.Indonesian': 'Indonesia',
     'language.English': 'Inggris',
     'language.Javanese': 'Jawa',
@@ -324,7 +323,7 @@ export const pagesId: Record<keyof typeof pagesEn, string> = {
     'booking.by': 'oleh {name}',
     'booking.firstReport': 'Dimulai lewat laporan harian pertama.',
     'booking.noAccount':
-        'Pendamping contoh ini tidak punya akun, jadi permintaannya harus dijawab lewat akun admin.',
+        'Tim CareConnect akan membantu menjawab permintaan ini.',
     'booking.do.confirmed': 'Terima',
     'booking.do.declined': 'Tolak',
     'booking.do.active': 'Mulai perawatan',
@@ -349,7 +348,7 @@ export const pagesId: Record<keyof typeof pagesEn, string> = {
     'booking.waiting':
         'Setelah pendamping menerima, Anda bisa membayar. Chat dan rencana perawatan terbuka setelah lunas.',
     'pay.title': 'Pembayaran',
-    'pay.simulated': 'Hanya simulasi. Tidak perlu data kartu atau bank.',
+    'pay.noDetails': 'Tidak perlu data kartu atau bank.',
     'pay.rateRow': '{rate} x {hours} jam x {visits} kunjungan',
     'pay.status.unpaid': 'Belum dibayar',
     'pay.status.cash_due': 'Tunai, menunggu konfirmasi',
@@ -358,7 +357,7 @@ export const pagesId: Record<keyof typeof pagesEn, string> = {
     'pay.method.transfer': 'Transfer bank',
     'pay.method.ewallet': 'Dompet digital',
     'pay.method.cash': 'Tunai',
-    'pay.submit': 'Bayar sekarang (simulasi)',
+    'pay.submit': 'Bayar sekarang',
     'pay.submitCash': 'Pilih bayar tunai',
     'pay.change': 'Ganti cara bayar',
     'pay.stage': 'Tahap pembayaran',
@@ -397,8 +396,7 @@ export const pagesId: Record<keyof typeof pagesEn, string> = {
     'auth.reviewText': 'Periksa datanya sebelum akun dibuat.',
     'auth.caregiverNext':
         'Admin meninjau pendaftaran Anda sebelum profil ditampilkan.',
-    'auth.checksHint':
-        'Di demo ini tidak ada berkas yang diunggah. Pilih yang bisa Anda tunjukkan.',
+    'auth.checksHint': 'Pilih yang bisa Anda tunjukkan.',
     'auth.availabilityHint': 'Ketuk waktu yang bisa Anda ambil.',
     'booking.caregiver': 'Pendamping',
     'booking.family': 'Keluarga',
@@ -582,7 +580,7 @@ export const pagesId: Record<keyof typeof pagesEn, string> = {
     'safety.progress': '{done} dari {total} selesai',
     'safety.checks': 'Arti tiap verifikasi',
     'safety.checksText':
-        'Terverifikasi berarti identitas dan latar belakang disetujui. Terverifikasi lengkap berarti keempatnya. Di demo ini verifikasinya simulasi.',
+        'Terverifikasi berarti identitas dan latar belakang disetujui. Terverifikasi lengkap berarti keempatnya.',
     'problem.booking': 'Pemesanan yang mana?',
     'problem.category': 'Tentang apa?',
     'problem.punctuality': 'Ketepatan waktu',
@@ -692,7 +690,7 @@ export const pagesId: Record<keyof typeof pagesEn, string> = {
     'profile.refText': 'Kata mereka',
     'profile.save': 'Simpan profil',
     'profile.checksText':
-        'Di demo ini tidak ada berkas yang diunggah. Mengirim verifikasi berarti meminta admin meninjaunya.',
+        'Mengirim verifikasi berarti meminta admin meninjaunya.',
     'profile.sendCheck': 'Kirim untuk ditinjau',
     'role.seeker': 'Keluarga',
     'role.caregiver': 'Pendamping',

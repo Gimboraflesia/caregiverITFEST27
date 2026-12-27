@@ -185,7 +185,6 @@ export const pagesEn = {
     'passport.unlisted': 'This profile is not taking bookings right now.',
     'passport.accuracy':
         '{count} percent of families say the match score was close.',
-    'passport.demo': 'Demo profile: names, photos, and reviews are fictional.',
     'language.Indonesian': 'Indonesian',
     'language.English': 'English',
     'language.Javanese': 'Javanese',
@@ -312,8 +311,7 @@ export const pagesEn = {
     'booking.history': 'Status history',
     'booking.by': 'by {name}',
     'booking.firstReport': 'Started with the first daily report.',
-    'booking.noAccount':
-        'This demo caregiver has no login, so an admin account has to answer the request.',
+    'booking.noAccount': 'The CareConnect team will help answer this request.',
     'booking.do.confirmed': 'Accept',
     'booking.do.declined': 'Decline',
     'booking.do.active': 'Start care',
@@ -338,7 +336,7 @@ export const pagesEn = {
     'booking.waiting':
         'You can pay once the caregiver accepts. Chat and the care plan open after payment.',
     'pay.title': 'Payment',
-    'pay.simulated': 'Simulation only. No card or bank details are needed.',
+    'pay.noDetails': 'No card or bank details are needed.',
     'pay.rateRow': '{rate} x {hours} hours x {visits} visits',
     'pay.status.unpaid': 'Not paid',
     'pay.status.cash_due': 'Cash, waiting for confirmation',
@@ -347,7 +345,7 @@ export const pagesEn = {
     'pay.method.transfer': 'Bank transfer',
     'pay.method.ewallet': 'E-wallet',
     'pay.method.cash': 'Cash',
-    'pay.submit': 'Pay now (simulation)',
+    'pay.submit': 'Pay now',
     'pay.submitCash': 'Choose cash',
     'pay.change': 'Change payment method',
     'pay.stage': 'Payment step',
@@ -383,8 +381,7 @@ export const pagesEn = {
     'auth.reviewText': 'Check the details before you create the account.',
     'auth.caregiverNext':
         'An admin reviews your application before your profile goes live.',
-    'auth.checksHint':
-        'No files are uploaded in this demo. Choose what you could show.',
+    'auth.checksHint': 'Choose what you could show.',
     'auth.availabilityHint': 'Tap the times you can work.',
     'booking.caregiver': 'Caregiver',
     'booking.family': 'Family',
@@ -562,7 +559,7 @@ export const pagesEn = {
     'safety.progress': '{done} of {total} done',
     'safety.checks': 'What the checks mean',
     'safety.checksText':
-        'Verified means identity and background are approved. Fully verified means all four are. In this demo the checks are simulated.',
+        'Verified means identity and background are approved. Fully verified means all four are.',
     'problem.booking': 'Which booking?',
     'problem.category': 'What is it about?',
     'problem.punctuality': 'Punctuality',
@@ -667,8 +664,7 @@ export const pagesEn = {
     'profile.refWho': 'From whom',
     'profile.refText': 'What they said',
     'profile.save': 'Save profile',
-    'profile.checksText':
-        'No files are uploaded in this demo. Sending a check asks an admin to review it.',
+    'profile.checksText': 'Sending a check asks an admin to review it.',
     'profile.sendCheck': 'Send for review',
     'role.seeker': 'Family',
     'role.caregiver': 'Caregiver',

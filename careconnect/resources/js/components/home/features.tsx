@@ -115,7 +115,7 @@ export function Features({ start }: { start: RouteDefinition<'get'> }) {
                                     Ratna Wulandari
                                 </p>
                                 <p className="text-muted-foreground">
-                                    {t('home.passport.sample')}
+                                    {t('home.score.person')}
                                 </p>
                             </div>
                             <span className="flex items-center gap-1.5 rounded-full bg-leaf-soft px-3 py-1.5 text-sm font-bold sm:ml-auto">

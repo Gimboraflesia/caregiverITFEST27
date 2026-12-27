@@ -44,9 +44,9 @@ class DailyReportController extends Controller
     public function photo(DailyReport $report): StreamedResponse
     {
         Gate::authorize('readCare', $report->booking);
-        abort_if($report->photo_path === null, 404);
+        $disk = Storage::disk(config('filesystems.report_photos'));
+        abort_if($report->photo_path === null || ! $disk->exists($report->photo_path), 404);
 
-        return Storage::disk(config('filesystems.report_photos'))
-            ->response($report->photo_path, headers: ['Cache-Control' => 'private, max-age=3600']);
+        return $disk->response($report->photo_path, headers: ['Cache-Control' => 'private, max-age=3600']);
     }
 }

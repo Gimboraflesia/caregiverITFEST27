@@ -333,11 +333,6 @@ export default function BookCaregiver({
                         {form.processing && <Spinner />}
                         {t('book.submit')}
                     </Button>
-                    {!c.has_account && (
-                        <p className="mt-3 text-sm text-muted-foreground">
-                            {t('booking.noAccount')}
-                        </p>
-                    )}
                 </Panel>
             </form>
         </Page>

@@ -149,7 +149,7 @@ function Payment({ booking: b }: { booking: BookingDetail }) {
                     </div>
                 )}
                 <p className="mt-4 text-sm text-muted-foreground">
-                    {t('pay.simulated')}
+                    {t('pay.noDetails')}
                 </p>
             </Panel>
         </div>

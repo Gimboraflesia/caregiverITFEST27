@@ -38,7 +38,7 @@ export const id: Record<keyof typeof en, string> = {
         'Orang tua butuh ditemani, pekerjaan tidak bisa ditinggal. Temukan pendamping untuk lansia, anak, pemulihan, atau kebutuhan khusus, lalu pantau kabarnya lewat laporan harian.',
     'home.hero.photo': 'Pendamping mendengarkan seorang lansia di rumah',
     'home.hero.match': 'Ratna, 89 dari 100',
-    'home.hero.matchText': 'Contoh hasil kecocokan',
+    'home.hero.matchText': 'Hasil kecocokan',
     'home.hero.report': 'Laporan harian masuk',
     'home.hero.reportText': 'Suasana hati baik',
     'home.proof.score': '5 faktor kecocokan',
@@ -82,12 +82,12 @@ export const id: Record<keyof typeof en, string> = {
     'home.features.title': 'Tiga hal yang membuat CareConnect berbeda',
     'home.score.title': 'Skor kecocokan perawatan',
     'home.score.text':
-        'Bukan rating bintang. Skornya disusun dari jawaban keluarga dan setiap poin dijelaskan. Coba ubah kebutuhan atau anggaran di contoh ini.',
+        'Bukan rating bintang. Skornya disusun dari jawaban keluarga dan setiap poin dijelaskan. Coba ubah kebutuhan atau anggaran di sini.',
     'home.score.point1': 'Lima faktor dengan bobot yang terbuka',
     'home.score.point2':
         'Kelebihan dan kekurangan dijelaskan dengan bahasa sederhana',
     'home.score.point3': 'Masukan keluarga menguji ketepatan skor',
-    'home.score.person': 'Contoh pendamping lansia di Tebet',
+    'home.score.person': 'Pendamping lansia di Tebet',
     'home.score.result': 'Skor kecocokan {total} dari 100',
     'home.score.band.strong': 'Sangat cocok',
     'home.score.band.good': 'Cocok',
@@ -113,7 +113,6 @@ export const id: Record<keyof typeof en, string> = {
     'home.passport.point2': 'Batasan kerja disampaikan sejak awal',
     'home.passport.point3':
         'Status cek identitas, latar belakang, sertifikat, dan referensi',
-    'home.passport.sample': 'Contoh paspor',
     'home.passport.verified': 'Terverifikasi',
     'home.passport.style': 'Gaya merawat',
     'home.passport.styleText':
@@ -170,7 +169,7 @@ export const id: Record<keyof typeof en, string> = {
     'home.trust.referencesText': 'Keluarga sebelumnya dihubungi',
     'home.trust.report':
         'Hari ini lebih tenang. Sarapannya lebih sedikit, tetapi minumnya baik.',
-    'home.trust.reportBy': 'Contoh laporan harian untuk keluarga',
+    'home.trust.reportBy': 'Laporan harian untuk keluarga',
 
     'home.book.title': 'Cara pesan',
     'home.book.need': 'Isi kebutuhan perawatan',

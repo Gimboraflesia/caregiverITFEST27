@@ -20,7 +20,7 @@ return [
         'password_saved' => 'Kata sandi diganti.',
         'booking_sent' => 'Permintaan pemesanan dikirim.',
         'status_updated' => 'Status pemesanan diperbarui.',
-        'payment_recorded' => 'Pembayaran simulasi dicatat.',
+        'payment_recorded' => 'Pembayaran dicatat.',
         'cash_confirmed' => 'Pembayaran tunai dikonfirmasi.',
         'plan_saved' => 'Rencana perawatan disimpan.',
         'plan_acknowledged' => 'Rencana perawatan disetujui.',

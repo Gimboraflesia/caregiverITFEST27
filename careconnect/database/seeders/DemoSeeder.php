@@ -136,7 +136,7 @@ class DemoSeeder extends Seeder
     private function booking(User $seeker, Caregiver $caregiver, string $recipient, int $startsIn, array $days, int $weeks, BookingStatus $status, string $notes): Booking
     {
         $booking = Booking::create([
-            'seeker_id' => $seeker->id, 'seeker_name' => $seeker->name, 'seeker_phone' => $seeker->phone, 'address' => 'Jl. Contoh No. 1, Jakarta (fiktif)',
+            'seeker_id' => $seeker->id, 'seeker_name' => $seeker->name, 'seeker_phone' => $seeker->phone, 'address' => 'Tebet, Jakarta Selatan',
             'caregiver_id' => $caregiver->id, 'category_id' => 'elderly', 'recipient_name' => $recipient, 'start_date' => Jakarta::today()->addDays($startsIn),
             'days' => $days, 'shift' => 'morning', 'start_time' => '07:00', 'hours' => 4, 'weeks' => $weeks, 'area_id' => $seeker->area_id, 'notes' => $notes,
             'rate' => $caregiver->rate, 'est_cost' => $caregiver->rate * 4 * count($days) * $weeks, 'status' => $status,
@@ -152,7 +152,7 @@ class DemoSeeder extends Seeder
         }
 
         $booking->payment()->create($status === BookingStatus::Pending ? [] : [
-            'status' => PaymentStatus::Paid, 'method' => PaymentMethod::Transfer, 'reference' => 'CC-DEMO-'.(1000 + $booking->id), 'recorded_at' => now(), 'paid_at' => now(),
+            'status' => PaymentStatus::Paid, 'method' => PaymentMethod::Transfer, 'reference' => 'CC-'.(1000 + $booking->id), 'recorded_at' => now(), 'paid_at' => now(),
         ]);
 
         return $booking;

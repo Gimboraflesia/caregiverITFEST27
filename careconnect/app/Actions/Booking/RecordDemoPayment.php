@@ -25,7 +25,7 @@ class RecordDemoPayment
             $updated = $booking->payment()->whereIn('status', $from)->update([
                 'status' => $cash ? PaymentStatus::CashDue : PaymentStatus::Paid,
                 'method' => $method,
-                'reference' => 'CC-DEMO-'.(1000 + $booking->id),
+                'reference' => 'CC-'.(1000 + $booking->id),
                 'recorded_at' => now(),
                 'paid_at' => $cash ? null : now(),
             ]);

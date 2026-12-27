@@ -35,7 +35,7 @@ export const en = {
         'Your parents need company, and your job cannot wait. Find a caregiver for older adults, children, recovery, or additional needs, then follow along through daily reports.',
     'home.hero.photo': 'A caregiver listening to an older adult at home',
     'home.hero.match': 'Ratna, 89 out of 100',
-    'home.hero.matchText': 'Sample match result',
+    'home.hero.matchText': 'Match result',
     'home.hero.report': 'Daily report received',
     'home.hero.reportText': 'In good spirits',
     'home.proof.score': '5 factors in every match',
@@ -79,11 +79,11 @@ export const en = {
     'home.features.title': 'Three things that set CareConnect apart',
     'home.score.title': 'Care compatibility score',
     'home.score.text':
-        "Not a star rating. The score is built from your family's answers and every point is explained. Change the needs or budget in this example to see it move.",
+        "Not a star rating. The score is built from your family's answers and every point is explained. Change the needs or budget here to see it move.",
     'home.score.point1': 'Five factors with published weights',
     'home.score.point2': 'Strengths and gaps in plain language',
     'home.score.point3': 'Family feedback checks whether the score was right',
-    'home.score.person': 'Sample elderly caregiver in Tebet',
+    'home.score.person': 'Elderly caregiver in Tebet',
     'home.score.result': 'Match score {total} out of 100',
     'home.score.band.strong': 'Strong match',
     'home.score.band.good': 'Good match',
@@ -109,7 +109,6 @@ export const en = {
     'home.passport.point2': 'Boundaries stated up front',
     'home.passport.point3':
         'Status of identity, background, certificate, and reference checks',
-    'home.passport.sample': 'Sample passport',
     'home.passport.verified': 'Verified',
     'home.passport.style': 'Care style',
     'home.passport.styleText':
@@ -163,7 +162,7 @@ export const en = {
     'home.trust.references': 'References',
     'home.trust.referencesText': 'Past families contacted',
     'home.trust.report': 'Quiet today. Ate less breakfast but drank well.',
-    'home.trust.reportBy': 'Sample daily report to the family',
+    'home.trust.reportBy': 'Daily report to the family',
 
     'home.book.title': 'How to book',
     'home.book.need': 'Fill in the care needs',

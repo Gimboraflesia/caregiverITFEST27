@@ -81,6 +81,10 @@ class CareTest extends TestCase
         $this->actingAs($booking->seeker)->get($url)->assertOk();
         $this->actingAs(User::factory()->createOne())->get($url)->assertForbidden();
         $this->actingAs(User::factory()->admin()->createOne())->get($url)->assertForbidden();
+
+        // Berkas yang hilang dari penyimpanan bukan galat server.
+        Storage::disk('local')->delete(Storage::disk('local')->allFiles());
+        $this->actingAs($booking->seeker)->get($url)->assertNotFound();
     }
 
     public function test_who_can_read_a_handover(): void

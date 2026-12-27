@@ -1,4 +1,5 @@
 import { TriangleAlert } from 'lucide-react';
+import { useState } from 'react';
 import { Badge } from '@/components/care/ui';
 import { Mood } from '@/components/care/mood-face';
 import { useReference } from '@/hooks/use-reference';
@@ -16,6 +17,8 @@ export function ReportItem({
 }) {
     const { t, date, weekday } = useI18n();
     const { categoryName } = useReference();
+    // Berkasnya bisa sudah tidak ada di penyimpanan.
+    const [photoFailed, setPhotoFailed] = useState(false);
     return (
         <article className="grid gap-3 rounded-3xl bg-card p-5 shadow-card md:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -51,11 +54,12 @@ export function ReportItem({
                     </p>
                 </div>
             )}
-            {r.has_photo && (
+            {r.has_photo && !photoFailed && (
                 <img
                     src={photo.url(r.id)}
                     alt={t('report.photoAlt', { date: date(r.report_date) })}
                     loading="lazy"
+                    onError={() => setPhotoFailed(true)}
                     className="max-h-80 w-full rounded-xl bg-muted object-contain"
                 />
             )}

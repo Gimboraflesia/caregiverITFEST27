@@ -20,7 +20,7 @@ return [
         'password_saved' => 'Password changed.',
         'booking_sent' => 'Booking request sent.',
         'status_updated' => 'Booking status updated.',
-        'payment_recorded' => 'Simulated payment recorded.',
+        'payment_recorded' => 'Payment recorded.',
         'cash_confirmed' => 'Cash payment confirmed.',
         'plan_saved' => 'Care plan saved.',
         'plan_acknowledged' => 'Care plan acknowledged.',

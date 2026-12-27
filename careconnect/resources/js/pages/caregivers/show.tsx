@@ -272,11 +272,6 @@ export default function CaregiverPassport({ caregiver: c, assessment }: Props) {
                     )}
                 </div>
             </div>
-            {!c.has_account && (
-                <p className="text-sm text-muted-foreground">
-                    {t('passport.demo')}
-                </p>
-            )}
             {actions && <div aria-hidden className="h-12 lg:hidden" />}
             {actions && (
                 <div className="fixed inset-x-4 bottom-26 z-30 mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl bg-card p-2.5 pl-4 shadow-float lg:hidden print:hidden">
