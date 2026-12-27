@@ -6,14 +6,19 @@ import {
     SelectField,
     TextField,
 } from '@/components/care/form';
+import { NeedChoices } from '@/components/care/need-choices';
 import { ReviewRow, Wizard, type Step } from '@/components/care/wizard';
 import { Field } from '@/components/field';
 import InputError from '@/components/input-error';
 import PasswordInput from '@/components/password-input';
+import { PasswordMeter } from '@/components/password-meter';
 import TextLink from '@/components/text-link';
 import { useChecks } from '@/hooks/use-checks';
+import { useEmailCheck } from '@/hooks/use-email-check';
+import { useLiveErrors } from '@/hooks/use-live-errors';
 import { useReference } from '@/hooks/use-reference';
 import { useI18n } from '@/i18n';
+import { passwordLevel } from '@/lib/password';
 import { CHECK_KINDS, type Availability, type CheckKind } from '@/lib/types';
 import { login } from '@/routes';
 import { store } from '@/routes/register';
@@ -22,7 +27,7 @@ const ROLES = ['seeker', 'caregiver'] as const;
 
 export default function Register({ passwordRules }: { passwordRules: string }) {
     const { t, money, list } = useI18n();
-    const { areas, needs, activeCategories, areaName, needName, categoryName } =
+    const { areas, activeCategories, areaName, needName, categoryName } =
         useReference();
     const check = useChecks();
     const form = useForm({
@@ -43,8 +48,49 @@ export default function Register({ passwordRules }: { passwordRules: string }) {
         availability: {} as Availability,
         checks: [] as CheckKind[],
     });
-    const { data, setData, errors } = form;
+    const { data, setData } = form;
     const isCaregiver = data.role === 'caregiver';
+    const emailProblem = check.email(data.email);
+    const registered = useEmailCheck(data.email.trim(), !emailProblem);
+    const accountErrors = {
+        name: check.filled(data.name),
+        email: emailProblem ?? registered.message,
+        password:
+            passwordLevel(data.password) === 'good'
+                ? undefined
+                : t('password.incomplete'),
+        password_confirmation:
+            data.password !== data.password_confirmation
+                ? t('form.passwordMatch')
+                : undefined,
+    };
+    const contactErrors = {
+        phone: check.phone(data.phone),
+        area_id: check.filled(data.area_id),
+    };
+    const profileErrors = {
+        phone: check.phone(data.phone),
+        headline: check.filled(data.headline),
+        bio: check.minText(data.bio, 20),
+        years_exp: check.between(data.years_exp, 0, 50),
+        rate: check.between(data.rate, 30000, 300000),
+    };
+    const { errorOf, typing, left } = useLiveErrors(
+        {
+            ...accountErrors,
+            ...(isCaregiver ? profileErrors : contactErrors),
+        },
+        form.errors,
+    );
+    /** Menyimpan isian dan menilainya lagi. Pesan dari pemeriksaan sebelumnya sudah tidak berlaku. */
+    const change = <K extends keyof typeof data>(
+        name: K,
+        value: (typeof data)[K],
+    ) => {
+        typing(name);
+        form.clearErrors(name);
+        setData((current) => ({ ...current, [name]: value }));
+    };
     const areaOptions = areas.map((a) => ({ value: a.id, label: a.name }));
     const text = (
         name:
@@ -59,39 +105,39 @@ export default function Register({ passwordRules }: { passwordRules: string }) {
         name,
         value: data[name],
         onChange: (e: { target: { value: string } }) =>
-            setData(name, e.target.value),
-        error: errors[name],
+            change(name, e.target.value),
+        onBlur: () => left(name, data[name]),
+        error: errorOf(name),
     });
     const password = (
         name: 'password' | 'password_confirmation',
         label: string,
     ) => (
-        <Field name={name} label={label} error={errors[name]}>
+        <Field name={name} label={label} error={errorOf(name)}>
             <PasswordInput
                 name={name}
                 autoComplete="new-password"
                 passwordrules={passwordRules}
                 className="h-11 rounded-xl pr-11"
-                aria-invalid={Boolean(errors[name])}
+                aria-invalid={Boolean(errorOf(name))}
+                aria-describedby={
+                    name === 'password' ? 'password-meter' : undefined
+                }
                 value={data[name]}
-                onChange={(e) => setData(name, e.target.value)}
+                onChange={(e) => change(name, e.target.value)}
+                onBlur={() => left(name, data[name])}
             />
+            {name === 'password' && (
+                <PasswordMeter id="password-meter" value={data.password} />
+            )}
         </Field>
     );
 
     const account: Step = {
         title: t('auth.step.account'),
         fields: ['role', 'name', 'email', 'password'],
-        check: () => ({
-            name: check.filled(data.name),
-            email: check.email(data.email),
-            password:
-                data.password.length < 8 ? t('form.passwordShort') : undefined,
-            password_confirmation:
-                data.password !== data.password_confirmation
-                    ? t('form.passwordMatch')
-                    : undefined,
-        }),
+        check: () => accountErrors,
+        verify: async () => ({ email: await registered.verify() }),
         content: (
             <>
                 <fieldset>
@@ -149,21 +195,18 @@ export default function Register({ passwordRules }: { passwordRules: string }) {
     const contact: Step = {
         title: t('auth.step.contact'),
         fields: ['phone', 'area_id'],
-        check: () => ({
-            phone: check.phone(data.phone),
-            area_id: check.filled(data.area_id),
-        }),
+        check: () => contactErrors,
         content: (
             <>
                 {phone}
                 <SelectField
                     name="area_id"
                     label={t('field.area')}
-                    empty={t('field.choose')}
+                    placeholder={t('field.choose')}
                     options={areaOptions}
                     value={data.area_id}
-                    onChange={(e) => setData('area_id', e.target.value)}
-                    error={errors.area_id}
+                    onChange={(e) => change('area_id', e.target.value)}
+                    error={errorOf('area_id')}
                 />
             </>
         ),
@@ -171,13 +214,7 @@ export default function Register({ passwordRules }: { passwordRules: string }) {
     const profile: Step = {
         title: t('auth.step.profile'),
         fields: ['phone', 'headline', 'bio', 'years_exp', 'rate'],
-        check: () => ({
-            phone: check.phone(data.phone),
-            headline: check.filled(data.headline),
-            bio: check.minText(data.bio, 20),
-            years_exp: check.between(data.years_exp, 0, 50),
-            rate: check.between(data.rate, 30000, 300000),
-        }),
+        check: () => profileErrors,
         content: (
             <>
                 {phone}
@@ -232,27 +269,23 @@ export default function Register({ passwordRules }: { passwordRules: string }) {
                         label: categoryName(c.id),
                     }))}
                     value={data.categories}
-                    onChange={(value) => setData('categories', value)}
-                    error={errors.categories}
+                    onChange={(value) => change('categories', value)}
+                    error={errorOf('categories')}
                 />
-                <Choices
+                <NeedChoices
                     name="skills"
                     label={t('field.skills')}
-                    options={needs.map((n) => ({
-                        value: n.id,
-                        label: needName(n.id),
-                    }))}
                     value={data.skills}
-                    onChange={(value) => setData('skills', value)}
-                    error={errors.skills}
+                    onChange={(value) => change('skills', value)}
+                    error={errorOf('skills')}
                 />
                 <Choices
                     name="areas"
                     label={t('field.areas')}
                     options={areaOptions}
                     value={data.areas}
-                    onChange={(value) => setData('areas', value)}
-                    error={errors.areas}
+                    onChange={(value) => change('areas', value)}
+                    error={errorOf('areas')}
                 />
                 <div className="grid gap-2">
                     <p className="text-sm font-medium">
@@ -263,11 +296,11 @@ export default function Register({ passwordRules }: { passwordRules: string }) {
                     </p>
                     <AvailabilityGrid
                         value={data.availability}
-                        onChange={(value) => setData('availability', value)}
+                        onChange={(value) => change('availability', value)}
                     />
                     <InputError
                         role="alert"
-                        message={errors.availability as string | undefined}
+                        message={errorOf('availability')}
                     />
                 </div>
                 <Choices
@@ -279,8 +312,8 @@ export default function Register({ passwordRules }: { passwordRules: string }) {
                         label: t(`check.${kind}`),
                     }))}
                     value={data.checks}
-                    onChange={(value) => setData('checks', value)}
-                    error={errors.checks}
+                    onChange={(value) => change('checks', value)}
+                    error={errorOf('checks')}
                 />
             </>
         ),

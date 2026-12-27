@@ -3,7 +3,9 @@
 return [
     'account_suspended' => 'This account is suspended. Contact the CareConnect team for help.',
     'caregiver_unavailable' => 'This caregiver is not taking bookings right now.',
+    'assessment_required' => 'Fill in or confirm the care needs of the person first, then book again.',
     'transition_not_allowed' => 'The booking status has changed or cannot move to that option. Reload and try again.',
+    'payment_required' => 'This booking is not paid yet. Care can start once the payment is complete.',
     'payment_already_recorded' => 'A payment is already recorded for this booking.',
     'no_cash_due' => 'There is no cash payment waiting for confirmation.',
     'plan_changed' => 'The care plan has changed. Read the latest version first, then acknowledge it.',

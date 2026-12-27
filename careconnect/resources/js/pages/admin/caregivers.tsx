@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { FileCheck } from 'lucide-react';
+import { ChevronDown, FileCheck } from 'lucide-react';
 import { ActionDialog } from '@/components/care/action-dialog';
 import { AvailabilityGrid } from '@/components/care/availability-grid';
 import { CheckBadge, VerifyBadge } from '@/components/care/status';
@@ -15,6 +15,7 @@ import {
 } from '@/components/care/ui';
 import { Button } from '@/components/ui/button';
 import { useReference } from '@/hooks/use-reference';
+import { cn } from '@/lib/utils';
 import { useI18n } from '@/i18n';
 import { CHECK_KINDS, type Caregiver, type Paginated } from '@/lib/types';
 import { caregivers as index } from '@/routes/admin';
@@ -39,7 +40,7 @@ function CaregiverPanel({ c, tab }: { c: Row; tab: Tab }) {
     const pending = c.application_status === 'pending';
 
     return (
-        <Panel className="grid grid-cols-[minmax(0,1fr)] gap-5">
+        <Panel className="grid grid-cols-[minmax(0,1fr)] gap-4">
             <div className="flex flex-wrap items-center gap-4">
                 <Photo
                     name={c.display_name}
@@ -71,8 +72,12 @@ function CaregiverPanel({ c, tab }: { c: Row; tab: Tab }) {
                 </div>
             </div>
             <details className="group" open={tab === 'applications'}>
-                <summary className="min-h-11 cursor-pointer content-center font-semibold text-primary">
+                <summary className="-my-2 inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-md text-sm font-semibold text-primary focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none">
                     {t('booking.details')}
+                    <ChevronDown
+                        className="size-4 transition-transform group-open:rotate-180"
+                        aria-hidden
+                    />
                 </summary>
                 <div className="grid grid-cols-[minmax(0,1fr)] gap-6 pt-3 lg:grid-cols-[minmax(0,1fr)_20rem]">
                     <Facts
@@ -107,22 +112,26 @@ function CaregiverPanel({ c, tab }: { c: Row; tab: Tab }) {
                     <AvailabilityGrid value={c.availability} />
                 </div>
             </details>
-            <ul className="grid gap-3">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-3 border-t pt-4 lg:grid-cols-4">
                 {CHECK_KINDS.map((kind) => {
                     const status = c.checks[kind] ?? 'none';
                     return (
                         <li
                             key={kind}
-                            className="flex min-h-11 flex-wrap items-center justify-between gap-2"
+                            className={cn(
+                                'flex flex-wrap items-center justify-between gap-2',
+                                status === 'pending' &&
+                                    'col-span-2 rounded-2xl bg-amber-50/60 p-3',
+                            )}
                         >
-                            <span className="flex flex-wrap items-center gap-2">
-                                <span className="font-semibold">
+                            <span className="flex flex-wrap items-center gap-x-2 gap-y-1 max-sm:grid max-sm:justify-items-start">
+                                <span className="text-sm font-semibold">
                                     {t(`check.${kind}`)}
                                 </span>
                                 <CheckBadge status={status} />
                             </span>
                             {status === 'pending' && (
-                                <span className="flex flex-wrap gap-2">
+                                <span className="button-row max-sm:w-full">
                                     <ActionDialog
                                         label={t('adminCare.approve')}
                                         title={t('adminCare.approveCheck', {
@@ -156,7 +165,7 @@ function CaregiverPanel({ c, tab }: { c: Row; tab: Tab }) {
                     );
                 })}
             </ul>
-            <div className="flex flex-wrap gap-2 border-t pt-5">
+            <div className="button-row border-t pt-4">
                 {pending && (
                     <>
                         <ActionDialog

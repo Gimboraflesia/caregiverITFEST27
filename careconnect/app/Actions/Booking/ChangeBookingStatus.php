@@ -3,6 +3,7 @@
 namespace App\Actions\Booking;
 
 use App\Enums\BookingStatus;
+use App\Enums\PaymentStatus;
 use App\Enums\Role;
 use App\Models\Booking;
 use App\Models\User;
@@ -20,6 +21,10 @@ class ChangeBookingStatus
 
             if ($side === null || ! $booking->status->canMoveTo($next, $side)) {
                 Refuse::because('transition_not_allowed');
+            }
+
+            if ($booking->status->startsCare($next) && $booking->payment->status !== PaymentStatus::Paid) {
+                Refuse::because('payment_required');
             }
 
             $booking->update(['status' => $next]);

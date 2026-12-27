@@ -2,7 +2,8 @@ import { router, useForm } from '@inertiajs/react';
 import { Plus } from 'lucide-react';
 import { useState } from 'react';
 import { CATEGORY_ICONS, CategoryIcon } from '@/components/care/category-icon';
-import { Choices, TextField } from '@/components/care/form';
+import { TextField } from '@/components/care/form';
+import { NeedChoices } from '@/components/care/need-choices';
 import { Modal } from '@/components/care/modal';
 import { Badge, Page } from '@/components/care/ui';
 import { Button } from '@/components/ui/button';
@@ -37,7 +38,6 @@ function CategoryForm({
     onDone: () => void;
 }) {
     const { t } = useI18n();
-    const { needs, needName } = useReference();
     const form = useForm(category);
     const { data, setData, errors } = form;
     const text = (name: 'name_en' | 'name_id' | 'blurb_en' | 'blurb_id') => ({
@@ -91,13 +91,9 @@ function CategoryForm({
                     ))}
                 </div>
             </fieldset>
-            <Choices
+            <NeedChoices
                 name="needs"
                 label={t('category.needs')}
-                options={needs.map((n) => ({
-                    value: n.id,
-                    label: needName(n.id),
-                }))}
                 value={data.needs}
                 onChange={(value) => setData('needs', value)}
                 error={errors.needs}

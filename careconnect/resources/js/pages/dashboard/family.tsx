@@ -7,18 +7,19 @@ import { ReportItem } from '@/components/care/report-item';
 import { Empty, Notice, Page, Panel } from '@/components/care/ui';
 import { Button } from '@/components/ui/button';
 import { useI18n } from '@/i18n';
-import { isOpen } from '@/lib/booking';
+import { careIsOpen } from '@/lib/booking';
 import { rank } from '@/lib/matching';
 import type { Assessment, Booking, Caregiver, Report } from '@/lib/types';
 import { care, feedback, matches } from '@/routes';
 import { edit } from '@/routes/assessment';
-import { care as careOf, index as bookings } from '@/routes/bookings';
+import { care as careOf, index as bookings, show } from '@/routes/bookings';
 import { index as caregiversIndex } from '@/routes/caregivers';
 
 const STEPS = [
     'assessment',
     'booking',
     'confirmed',
+    'paid',
     'plan',
     'report',
     'feedback',
@@ -26,12 +27,14 @@ const STEPS = [
 
 export default function FamilyDashboard({
     current,
+    toPay,
     reports,
     steps,
     assessment,
     caregivers,
 }: {
     current: Booking | null;
+    toPay: Pick<Booking, 'id' | 'recipient_name'>[];
     reports: Report[];
     counts: { live: number; contacts: number };
     steps: Record<(typeof STEPS)[number], boolean>;
@@ -45,6 +48,7 @@ export default function FamilyDashboard({
         assessment: edit(),
         booking: assessment ? matches() : caregiversIndex(),
         confirmed: bookings(),
+        paid: toPay[0] ? show(toPay[0].id) : bookings(),
         plan: care({ query: { tab: 'plan' } }),
         report: care({ query: { tab: 'reports' } }),
         feedback: feedback(),
@@ -63,9 +67,22 @@ export default function FamilyDashboard({
                 </Button>
             }
         >
+            {toPay.map((b) => (
+                <Notice
+                    key={b.id}
+                    tone="warn"
+                    action={
+                        <Button asChild>
+                            <Link href={show(b.id)}>{t('dash.pay')}</Link>
+                        </Button>
+                    }
+                >
+                    {t('dash.toPay', { name: b.recipient_name })}
+                </Notice>
+            ))}
             {next && (
                 <Panel title={t('dash.steps')}>
-                    <div aria-hidden className="mb-5 grid grid-cols-6 gap-1.5">
+                    <div aria-hidden className="mb-5 grid grid-cols-7 gap-1.5">
                         {STEPS.map((step, i) => (
                             <span
                                 key={step}
@@ -127,7 +144,7 @@ export default function FamilyDashboard({
                     <BookingRow booking={current} />
                 </section>
             )}
-            {current && isOpen(current.status) && (
+            {current && careIsOpen(current) && (
                 <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-2">
                     <section className="grid grid-cols-[minmax(0,1fr)] gap-3">
                         <div className="flex min-h-9 items-center justify-between gap-2">

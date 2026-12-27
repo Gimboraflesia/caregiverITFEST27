@@ -5,13 +5,10 @@ namespace App\Http\Controllers;
 use App\Actions\Booking\ChangeBookingStatus;
 use App\Actions\Booking\CreateBooking;
 use App\Enums\BookingStatus;
-use App\Enums\Shift;
-use App\Enums\Weekday;
 use App\Models\Booking;
 use App\Models\Caregiver;
 use App\Support\BookingView;
 use App\Support\CaregiverView;
-use App\Support\Jakarta;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -36,21 +33,30 @@ class BookingController extends Controller
         $group = $request->string('status')->toString();
         $group = isset(self::GROUPS[$group]) ? $group : 'all';
 
+        $byStatus = $visible->clone()->toBase()->selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status');
+        $count = fn (array $statuses): int => (int) $byStatus->only(array_column($statuses, 'value'))->sum();
+
         return Inertia::render('bookings/index', [
             'group' => $group,
-            'counts' => ['all' => $visible->count(), ...array_map(fn (array $statuses): int => $visible->clone()->whereIn('status', $statuses)->count(), self::GROUPS)],
+            'counts' => ['all' => (int) $byStatus->sum(), ...array_map($count, self::GROUPS)],
             'bookings' => $visible->clone()->when($group !== 'all', fn (Builder $q) => $q->whereIn('status', self::GROUPS[$group] ?? []))
-                ->with('caregiver')->latest('id')->paginate(15)->withQueryString()->through(BookingView::summary(...)),
+                ->with(['caregiver', 'payment'])->latest('id')->paginate(15)->withQueryString()->through(BookingView::summary(...)),
         ]);
     }
 
-    public function create(Request $request, Caregiver $caregiver): Response
+    /** Tiap pemesanan dimulai dari kebutuhan orang yang akan didampingi. */
+    public function create(Request $request, Caregiver $caregiver): Response|RedirectResponse
     {
         Gate::authorize('view', $caregiver);
+        $assessment = $request->user()->assessmentForBooking();
+
+        if ($assessment === null && $caregiver->isListed()) {
+            return redirect()->route('assessment.edit', ['caregiver' => $caregiver->id]);
+        }
 
         return Inertia::render('bookings/create', [
             'caregiver' => CaregiverView::card($caregiver),
-            'assessment' => $request->user()->assessment,
+            'assessment' => $assessment,
         ]);
     }
 
@@ -63,18 +69,14 @@ class BookingController extends Controller
 
     public function store(Request $request, Caregiver $caregiver, CreateBooking $create): RedirectResponse
     {
+        if ($caregiver->isListed() && $request->user()->assessmentForBooking() === null) {
+            return redirect()->route('assessment.edit', ['caregiver' => $caregiver->id]);
+        }
+
         $data = $request->validate([
             'seeker_phone' => ['required', 'string', 'max:30', 'regex:/^\+?[0-9 ()\-]{8,}$/'],
             'address' => ['required', 'string', 'max:500'],
             'category_id' => ['required', Rule::exists('categories', 'id')->where('active', true)],
-            'recipient_name' => ['required', 'string', 'max:120'],
-            'start_date' => ['required', 'date_format:Y-m-d', 'after:'.Jakarta::today()->toDateString()],
-            'days' => ['required', 'array', 'min:1'],
-            'days.*' => ['distinct', Rule::enum(Weekday::class)],
-            'shift' => ['required', Rule::enum(Shift::class)],
-            'start_time' => ['required', 'date_format:H:i'],
-            'hours' => ['required', 'integer', 'between:1,12'],
-            'weeks' => ['required', 'integer', 'between:1,12'],
             'area_id' => ['nullable', 'exists:areas,id'],
             'notes' => ['nullable', 'string', 'max:2000'],
         ]);

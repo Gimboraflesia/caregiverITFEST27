@@ -7,12 +7,15 @@ import {
     Clock,
     Flag,
     ShieldAlert,
+    Wallet,
     type LucideIcon,
 } from 'lucide-react';
 import { Badge, type Tone } from '@/components/care/ui';
 import { useI18n } from '@/i18n';
+import { awaitsPayment } from '@/lib/booking';
 import {
     CHECK_KINDS,
+    type Booking,
     type BookingStatus,
     type Caregiver,
     type CheckStatus,
@@ -29,8 +32,19 @@ const STATUS: Record<BookingStatus, [Tone, LucideIcon]> = {
 
 export const statusIcon = (status: BookingStatus) => STATUS[status][1];
 
-export function StatusBadge({ status }: { status: BookingStatus }) {
+export function StatusBadge({
+    booking,
+}: {
+    booking: Pick<Booking, 'status' | 'payment_status'>;
+}) {
     const { t } = useI18n();
+    if (awaitsPayment(booking))
+        return (
+            <Badge tone="warn" icon={Wallet}>
+                {t('pay.waiting')}
+            </Badge>
+        );
+    const { status } = booking;
     const [tone, icon] = STATUS[status];
     return (
         <Badge tone={tone} icon={icon}>

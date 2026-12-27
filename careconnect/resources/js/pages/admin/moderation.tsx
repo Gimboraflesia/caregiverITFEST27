@@ -114,7 +114,7 @@ function ComplaintPanel({ c }: { c: Complaint }) {
                 />
                 <Button
                     type="submit"
-                    className="justify-self-start"
+                    className="sm:justify-self-start"
                     disabled={form.processing}
                 >
                     {form.processing && <Spinner />}

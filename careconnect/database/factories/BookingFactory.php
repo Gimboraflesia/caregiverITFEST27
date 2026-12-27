@@ -21,6 +21,8 @@ class BookingFactory extends Factory
             'caregiver_id' => fn () => User::factory()->caregiver()->create()->caregiver?->id,
             'category_id' => 'elderly',
             'recipient_name' => 'Pak Hartono',
+            'recipient_age' => 78,
+            'needs' => ['meals'],
             'start_date' => now()->addDays(3)->toDateString(),
             'days' => ['mon', 'wed'],
             'shift' => 'morning',

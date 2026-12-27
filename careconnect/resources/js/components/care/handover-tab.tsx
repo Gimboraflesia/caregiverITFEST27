@@ -104,7 +104,7 @@ function HandoverForm({
                         error={errors[part]}
                     />
                 ))}
-                <div className="flex flex-wrap gap-2 md:col-span-2">
+                <div className="button-row md:col-span-2">
                     <Button type="submit" disabled={form.processing}>
                         {form.processing && <Spinner />}
                         {t('handover.save')}
@@ -122,7 +122,11 @@ export function HandoverTab(props: CareProps) {
     const { t, date } = useI18n();
     const [writing, setWriting] = useState(false);
     const start = (
-        <Button size="lg" onClick={() => setWriting(true)}>
+        <Button
+            size="lg"
+            className="max-sm:w-full"
+            onClick={() => setWriting(true)}
+        >
             {t('handover.new')}
         </Button>
     );
@@ -173,7 +177,7 @@ export function HandoverTab(props: CareProps) {
                     />
                     {h.can_acknowledge && !h.acknowledged_at && (
                         <Button
-                            className="mt-5"
+                            className="mt-5 max-sm:w-full"
                             onClick={() =>
                                 router.visit(acknowledge(h.id), {
                                     preserveScroll: true,

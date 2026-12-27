@@ -17,6 +17,7 @@ class MessageController extends Controller
     public function index(Request $request, Booking $booking): Response
     {
         Gate::authorize('message', $booking);
+        $booking->messages()->whereNull('read_at')->where('sender_id', '!=', $request->user()->id)->update(['read_at' => now()]);
 
         return Inertia::render('bookings/chat', [
             'booking' => BookingView::summary($booking),

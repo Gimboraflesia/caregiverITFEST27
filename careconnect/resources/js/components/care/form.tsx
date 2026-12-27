@@ -1,10 +1,10 @@
+import type { LucideIcon } from 'lucide-react';
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
+import { Select, type Option } from '@/components/care/select';
 import InputError from '@/components/input-error';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
-
-export type Option = { value: string; label: string };
 
 const CONTROL =
     'w-full min-w-0 rounded-xl border border-input bg-background px-3 text-base transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50 aria-invalid:border-destructive md:text-sm';
@@ -59,7 +59,12 @@ export function TextField({
         <Shell {...common}>
             <Input
                 {...describe(common)}
-                className={cn('h-11 rounded-xl bg-background', className)}
+                className={cn(
+                    'h-11 rounded-xl bg-background',
+                    // Isinya selebar kolom, jadi ikon kalendernya ada di ujung kanan.
+                    props.type === 'date' && 'block',
+                    className,
+                )}
                 {...props}
             />
         </Shell>
@@ -87,6 +92,7 @@ export function AreaField({
     );
 }
 
+/** Dropdown. `onChange` menerima bentuk yang sama dengan isian lain: `event.target.value`. */
 export function SelectField({
     label,
     hint,
@@ -94,28 +100,33 @@ export function SelectField({
     name,
     options,
     empty,
-    ...props
-}: Common &
-    ComponentProps<'select'> & {
-        options: Option[];
-        /** Teks pilihan kosong, misalnya "Semua". */
-        empty?: string;
-    }) {
+    placeholder,
+    value,
+    onChange,
+}: Common & {
+    options: Option[];
+    value: string | number;
+    onChange: (event: { target: { value: string } }) => void;
+    /** Teks pilihan kosong, misalnya "Semua". */
+    empty?: string;
+    /** Ajakan memilih selama belum ada pilihan. Tidak ikut di dalam daftar. */
+    placeholder?: string;
+}) {
     const common = { name, label, hint, error };
     return (
         <Shell {...common}>
-            <select
+            <Select
                 {...describe(common)}
-                className={cn(CONTROL, 'h-11')}
-                {...props}
-            >
-                {empty !== undefined && <option value="">{empty}</option>}
-                {options.map((option) => (
-                    <option key={option.value} value={option.value}>
-                        {option.label}
-                    </option>
-                ))}
-            </select>
+                label={label}
+                placeholder={placeholder}
+                value={String(value)}
+                onChange={(next) => onChange({ target: { value: next } })}
+                options={
+                    empty === undefined
+                        ? options
+                        : [{ value: '', label: empty }, ...options]
+                }
+            />
         </Shell>
     );
 }
@@ -169,15 +180,15 @@ export function RangeField({
 const LAYOUT = {
     chips: [
         'flex flex-wrap gap-2',
-        'inline-flex min-h-11 items-center rounded-full px-4',
+        'inline-flex min-h-11 items-center rounded-full px-3.5 py-1.5 leading-tight sm:px-4',
     ],
     tiles: [
-        'grid grid-cols-2 gap-3 sm:grid-cols-3',
+        'grid grid-cols-2 gap-3 max-sm:*:last:nth-[odd]:col-span-2 sm:grid-cols-3',
         'grid min-h-28 content-between gap-3 rounded-2xl p-4 text-left',
     ],
     row: [
-        'grid grid-cols-4 gap-2 sm:gap-3',
-        'grid min-h-24 content-center justify-items-center gap-2 rounded-2xl p-1 text-center',
+        'grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3',
+        'grid min-h-28 content-center justify-items-center gap-1 rounded-2xl p-1 text-center',
     ],
     week: [
         'grid grid-cols-7 gap-1.5 sm:max-w-lg sm:gap-2',
@@ -185,24 +196,37 @@ const LAYOUT = {
     ],
 } as const;
 
+type Choice<T> = {
+    value: T;
+    label: string;
+    /** Keterangan kecil di bawah labelnya. */
+    detail?: string;
+    icon?: ReactNode;
+    /** Warna saat dipilih, menggantikan warna merek. */
+    checkedClass?: string;
+};
+
 /** Pilihan berbentuk tombol. `multiple` menentukan kotak centang atau pilihan tunggal. */
 export function Choices<T extends string>({
     name,
     label,
     hint,
     error,
-    options,
+    options = [],
+    groups,
     value,
     onChange,
     multiple = true,
     layout = 'chips',
 }: Common & {
-    options: {
-        value: T;
+    options?: Choice<T>[];
+    /** Pengganti `options`: pilihan yang sama, dibagi ke dalam kotak per kategori. */
+    groups?: {
+        key: string;
         label: string;
-        icon?: ReactNode;
-        /** Warna saat dipilih, menggantikan warna merek. */
-        checkedClass?: string;
+        icon: LucideIcon;
+        tone: string;
+        options: Choice<T>[];
     }[];
     value: T[];
     onChange: (value: T[]) => void;
@@ -210,6 +234,44 @@ export function Choices<T extends string>({
     layout?: keyof typeof LAYOUT;
 }) {
     const [group, item] = LAYOUT[layout];
+    const choice = (option: Choice<T>) => (
+        <label
+            key={option.value}
+            className={cn(
+                'cursor-pointer border bg-background text-sm font-semibold transition-[color,background-color,scale,box-shadow] duration-300 ease-spring select-none hover:border-primary/50 active:scale-95 has-focus-visible:ring-[3px] has-focus-visible:ring-ring',
+                item,
+                value.includes(option.value) &&
+                    cn(
+                        'border-transparent bg-brand text-primary-foreground shadow-brand hover:border-transparent',
+                        option.checkedClass,
+                    ),
+            )}
+        >
+            <input
+                type={multiple ? 'checkbox' : 'radio'}
+                name={name}
+                value={option.value}
+                checked={value.includes(option.value)}
+                onChange={(e) =>
+                    onChange(
+                        !multiple
+                            ? [option.value]
+                            : e.target.checked
+                              ? [...value, option.value]
+                              : value.filter((v) => v !== option.value),
+                    )
+                }
+                className="sr-only"
+            />
+            {option.icon}
+            {option.label}
+            {option.detail && (
+                <span className="text-xs font-medium tabular-nums">
+                    {option.detail}
+                </span>
+            )}
+        </label>
+    );
     return (
         <fieldset
             className="min-w-0"
@@ -219,43 +281,59 @@ export function Choices<T extends string>({
             {hint && (
                 <p className="mb-2 text-sm text-muted-foreground">{hint}</p>
             )}
-            <div className={group}>
-                {options.map((option) => (
-                    <label
-                        key={option.value}
-                        className={cn(
-                            'cursor-pointer border bg-background text-sm font-semibold transition-[color,background-color,scale,box-shadow] duration-300 ease-spring select-none hover:border-primary/50 active:scale-95 has-focus-visible:ring-[3px] has-focus-visible:ring-ring',
-                            item,
-                            value.includes(option.value) &&
-                                cn(
-                                    'border-transparent bg-brand text-primary-foreground shadow-brand hover:border-transparent',
-                                    option.checkedClass,
-                                ),
-                        )}
-                    >
-                        <input
-                            type={multiple ? 'checkbox' : 'radio'}
-                            name={name}
-                            value={option.value}
-                            checked={value.includes(option.value)}
-                            onChange={(e) =>
-                                onChange(
-                                    !multiple
-                                        ? [option.value]
-                                        : e.target.checked
-                                          ? [...value, option.value]
-                                          : value.filter(
-                                                (v) => v !== option.value,
-                                            ),
-                                )
-                            }
-                            className="sr-only"
-                        />
-                        {option.icon}
-                        {option.label}
-                    </label>
-                ))}
-            </div>
+            {groups ? (
+                <div className="@container">
+                    <div className="grid gap-3 @xl:grid-cols-2">
+                        {groups.map(({ key, icon: Icon, ...g }) => {
+                            const count = g.options.filter((o) =>
+                                value.includes(o.value),
+                            ).length;
+                            return (
+                                <div
+                                    key={key}
+                                    role="group"
+                                    aria-labelledby={`${name}-${key}`}
+                                    className="rounded-2xl bg-muted p-3 sm:p-4 @xl:last:odd:col-span-2"
+                                >
+                                    <div className="mb-3 flex items-center gap-3">
+                                        <span
+                                            className={cn(
+                                                'grid size-10 shrink-0 place-items-center rounded-xl shadow-tile',
+                                                g.tone,
+                                            )}
+                                        >
+                                            <Icon
+                                                className="size-5"
+                                                aria-hidden
+                                            />
+                                        </span>
+                                        <span
+                                            id={`${name}-${key}`}
+                                            className="min-w-0 flex-1 leading-tight font-bold"
+                                        >
+                                            {g.label}
+                                        </span>
+                                        {count > 0 && (
+                                            <span
+                                                key={count}
+                                                aria-hidden
+                                                className="grid size-7 shrink-0 animate-pop place-items-center rounded-full bg-primary text-sm font-bold text-primary-foreground tabular-nums"
+                                            >
+                                                {count}
+                                            </span>
+                                        )}
+                                    </div>
+                                    <div className={group}>
+                                        {g.options.map(choice)}
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
+            ) : (
+                <div className={group}>{options.map(choice)}</div>
+            )}
             <InputError
                 id={`${name}-error`}
                 message={error}

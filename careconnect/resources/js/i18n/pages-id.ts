@@ -15,7 +15,6 @@ export const pagesId: Record<keyof typeof pagesEn, string> = {
     'form.email': 'Isi alamat email yang benar.',
     'form.phone': 'Isi nomor telepon minimal 8 angka.',
     'form.passwordMatch': 'Kedua kata sandi belum sama.',
-    'form.passwordShort': 'Pakai minimal 8 karakter.',
     'form.minText': 'Tulis minimal {count} karakter.',
     'form.between': 'Isi angka {min} sampai {max}.',
     'pager.label': 'Halaman',
@@ -53,6 +52,9 @@ export const pagesId: Record<keyof typeof pagesEn, string> = {
     'notice.empty':
         'Belum ada yang baru. Kabar pemesanan dan perawatan muncul di sini.',
     'notice.readAll': 'Tandai semua dibaca',
+    'notice.chat': 'Pesan baru dari {sender}.',
+    'notice.chats': '{count} pesan baru dari {sender}.',
+    'notice.openChat': 'Buka',
     'notice.booking_requested':
         '{seeker} ingin memesan Anda untuk {recipient}.',
     'notice.booking_status': 'Pemesanan untuk {recipient} sekarang: {status}.',
@@ -219,12 +221,23 @@ export const pagesId: Record<keyof typeof pagesEn, string> = {
     'relation.other': 'Lainnya',
     'assess.needs': 'Bantuan apa yang dibutuhkan?',
     'assess.needsHint':
-        'Kebutuhan yang umum untuk jenis perawatan ini ada di urutan depan.',
+        'Pilih dari kategori mana saja. Yang umum untuk jenis perawatan ini ada di depan.',
+    'needGroup.daily': 'Kegiatan sehari-hari',
+    'needGroup.health': 'Kesehatan dan pemulihan',
+    'needGroup.mind': 'Daya ingat dan dukungan khusus',
+    'needGroup.child': 'Bayi dan anak',
+    'needGroup.home': 'Teman dan jaga malam',
     'assess.other': 'Jelaskan kebutuhan lainnya',
     'assess.days': 'Hari apa saja?',
     'assess.shifts': 'Waktunya kapan?',
     'assess.hours': 'Jam per kunjungan',
-    'assess.start': 'Tanggal mulai yang diinginkan',
+    'assess.shiftRange': '{from}–{to}',
+    'assess.visitTime': 'Tiap kunjungan {time} sampai {end}.',
+    'assess.weeks': 'Butuh pendamping berapa minggu?',
+    'assess.weeksHint': 'Untuk menghitung tanggal selesai dan perkiraan biaya.',
+    'assess.weeksUntil':
+        'Sampai {date}. Dipakai untuk menghitung perkiraan biaya.',
+    'assess.period': 'Periode',
     'assess.budget': 'Anggaran tertinggi per jam',
     'assess.noLimit': 'Tanpa batas',
     'assess.weekly': 'Sekitar {cost} per minggu dengan tarif ini.',
@@ -237,6 +250,22 @@ export const pagesId: Record<keyof typeof pagesEn, string> = {
     'matches.rest': 'Pilihan lainnya',
     'schedule.strip': 'Kunjungan 14 hari ke depan',
     'assess.submit': 'Simpan dan lihat hasilnya',
+    'assess.again': 'Siapa yang akan didampingi?',
+    'assess.againText':
+        'Tiap pemesanan baru dimulai dari orang yang akan dibantu.',
+    'assess.same': '{name} lagi',
+    'assess.sameText':
+        'Data sebelumnya sudah terisi. Periksa lagi dan ubah bila perlu.',
+    'assess.new': 'Orang lain',
+    'assess.newText': 'Isi nama, usia, dan kebutuhannya dari awal.',
+    'assess.forBooking':
+        'Isi atau periksa dulu kebutuhan orang yang akan didampingi. Setelah itu Anda kembali memesan {name}.',
+    'assess.submitBook': 'Simpan dan lanjut memesan',
+    'book.edit': 'Ubah',
+    'book.editSchedule': 'Ubah jadwal',
+    'book.days': 'Hari',
+    'book.otherService':
+        '{name} tidak melayani {service}. Pilih layanan lain di bawah, atau cari pendamping lain.',
     'book.short': 'Pesan',
     'book.title': 'Pesan {name}',
     'book.text':
@@ -247,7 +276,6 @@ export const pagesId: Record<keyof typeof pagesEn, string> = {
     'book.startDate': 'Tanggal mulai',
     'book.startTime': 'Jam mulai',
     'book.shift': 'Waktu',
-    'book.weeks': 'Berapa lama',
     'book.address': 'Alamat',
     'book.addressHint': 'Hanya dibagikan ke pendamping ini.',
     'book.phone': 'Nomor telepon Anda',
@@ -281,7 +309,7 @@ export const pagesId: Record<keyof typeof pagesEn, string> = {
     'booking.from': 'Keluarga: {name}',
     'booking.schedule': 'Jadwal',
     'booking.range': '{start} sampai {end}',
-    'booking.time': '{time}, {hours} jam',
+    'booking.time': '{time} sampai {end} ({hours} jam)',
     'booking.details': 'Rincian',
     'booking.history': 'Riwayat status',
     'booking.by': 'oleh {name}',
@@ -304,11 +332,13 @@ export const pagesId: Record<keyof typeof pagesEn, string> = {
     'booking.note': 'Catatan',
     'booking.status': 'Ubah status',
     'booking.chat': 'Chat',
+    'booking.chatLocked': 'Chat terbuka setelah pembayaran lunas.',
+    'booking.age': 'Usia',
     'booking.care': 'Catatan perawatan',
     'booking.review': 'Beri ulasan',
     'booking.problem': 'Laporkan masalah',
     'booking.waiting':
-        'Chat, pembayaran, dan rencana perawatan terbuka setelah pendamping menerima.',
+        'Setelah pendamping menerima, Anda bisa membayar. Chat dan rencana perawatan terbuka setelah lunas.',
     'pay.title': 'Pembayaran',
     'pay.simulated': 'Hanya simulasi. Tidak perlu data kartu atau bank.',
     'pay.rateRow': '{rate} x {hours} jam x {visits} kunjungan',
@@ -319,7 +349,22 @@ export const pagesId: Record<keyof typeof pagesEn, string> = {
     'pay.method.transfer': 'Transfer bank',
     'pay.method.ewallet': 'Dompet digital',
     'pay.method.cash': 'Tunai',
-    'pay.submit': 'Catat pembayaran demo',
+    'pay.submit': 'Bayar sekarang (simulasi)',
+    'pay.submitCash': 'Pilih bayar tunai',
+    'pay.change': 'Ganti cara bayar',
+    'pay.stage': 'Tahap pembayaran',
+    'pay.waiting': 'Menunggu pembayaran',
+    'pay.next.seeker.unpaid':
+        '{name} sudah menerima. Selesaikan pembayaran supaya chat dan rencana perawatan terbuka, lalu perawatan bisa dimulai.',
+    'pay.next.seeker.cash_due':
+        'Serahkan uang tunai ke {name}. Perawatan bisa dimulai setelah uangnya dikonfirmasi.',
+    'pay.next.caregiver.unpaid':
+        'Menunggu keluarga membayar. Chat terbuka dan perawatan bisa dimulai setelah lunas.',
+    'pay.next.caregiver.cash_due':
+        'Keluarga memilih bayar tunai. Konfirmasi setelah uangnya Anda terima, lalu perawatan bisa dimulai.',
+    'pay.next.admin.unpaid':
+        'Menunggu keluarga membayar. Perawatan bisa dimulai setelah lunas.',
+    'pay.next.admin.cash_due': 'Menunggu {name} mengonfirmasi uang tunai.',
     'pay.confirmCash': 'Konfirmasi uang diterima',
     'pay.reference': 'Nomor referensi',
     'pay.paidAt': 'Dibayar pada',
@@ -370,9 +415,9 @@ export const pagesId: Record<keyof typeof pagesEn, string> = {
     'care.tab.handover': 'Serah terima',
     'care.none': 'Belum ada perawatan berjalan',
     'care.noneFamily':
-        'Rencana dan laporan harian terbuka setelah pendamping menerima pemesanan Anda.',
+        'Rencana dan laporan harian terbuka setelah pendamping menerima dan pembayarannya lunas.',
     'care.noneCaregiver':
-        'Rencana dan laporan harian terbuka setelah Anda menerima pemesanan.',
+        'Rencana dan laporan harian terbuka setelah Anda menerima pemesanan dan keluarga melunasinya.',
     'plan.title': 'Rencana untuk {name}',
     'plan.version': 'Versi {version}',
     'plan.goals': 'Tujuan',
@@ -534,6 +579,13 @@ export const pagesId: Record<keyof typeof pagesEn, string> = {
     'dash.step.assessment': 'Isi kebutuhan perawatan',
     'dash.step.booking': 'Kirim permintaan pemesanan',
     'dash.step.confirmed': 'Pendamping menerima',
+    'dash.step.paid': 'Bayar pemesanan',
+    'dash.pay': 'Bayar',
+    'dash.toPay':
+        'Pemesanan untuk {name} sudah diterima. Bayar dulu supaya perawatan bisa dimulai.',
+    'dash.confirmCash': 'Konfirmasi',
+    'dash.cashDue':
+        '{name} memilih bayar tunai. Konfirmasi setelah uangnya Anda terima.',
     'dash.step.plan': 'Tulis rencana perawatan',
     'dash.step.report': 'Terima laporan pertama',
     'dash.step.feedback': 'Beri ulasan',

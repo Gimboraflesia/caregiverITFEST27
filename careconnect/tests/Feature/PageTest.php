@@ -86,7 +86,7 @@ class PageTest extends TestCase
         $user = User::query()->findOrFail($caregiver->user_id);
         $user->update(['phone' => '+62 899 7777 0001']);
         foreach (['/caregivers', "/caregivers/{$caregiver->id}", "/caregivers/{$caregiver->id}/book", "/compare?ids={$caregiver->id}"] as $url) {
-            $this->actingAs(User::factory()->createOne())->get($url)->assertOk()->assertSee($caregiver->display_name)
+            $this->actingAs($this->familyWithNeeds())->get($url)->assertOk()->assertSee($caregiver->display_name)
                 ->assertDontSee($user->email)->assertDontSee($user->phone);
         }
     }

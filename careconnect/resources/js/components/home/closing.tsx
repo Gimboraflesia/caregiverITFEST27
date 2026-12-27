@@ -1,6 +1,5 @@
 import { Link } from '@inertiajs/react';
 import { ClipboardCheck, HandHeart } from 'lucide-react';
-import { SparkDoodle } from '@/components/doodles';
 import { buttonVariants } from '@/components/ui/button';
 import { useInView } from '@/hooks/use-in-view';
 import { useI18n } from '@/i18n';
@@ -31,7 +30,6 @@ export function Closing({ start }: { start: RouteDefinition<'get'> }) {
                 />
                 <div className="grid min-w-0 gap-8 p-6 sm:p-10 xl:grid-cols-[1.1fr_1fr_1fr] xl:items-center xl:gap-0">
                     <div className="relative xl:pr-8">
-                        <SparkDoodle className="absolute top-1 -left-8 hidden w-5 text-sunny xl:block" />
                         <h2 className="text-3xl leading-tight font-extrabold">
                             {t('home.closing.title')}
                         </h2>

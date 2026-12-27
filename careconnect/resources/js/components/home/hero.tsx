@@ -1,29 +1,29 @@
 import { Link } from '@inertiajs/react';
 import {
+    CalendarCheck,
     ClipboardList,
+    ListChecks,
     NotebookPen,
     Play,
     Search,
     ShieldCheck,
-    Star,
 } from 'lucide-react';
 import type { CSSProperties } from 'react';
-import {
-    CloudDoodle,
-    HeartDoodle,
-    SparkDoodle,
-    StarDoodle,
-    Swoosh,
-} from '@/components/doodles';
+import { Swoosh } from '@/components/doodles';
 import { Button } from '@/components/ui/button';
 import { useI18n } from '@/i18n';
+import { SHOW_DEMO } from '@/lib/site';
 import { cn } from '@/lib/utils';
 import type { RouteDefinition } from '@/wayfinder';
 
 const delay = (ms: number) => ({ '--delay': `${ms}ms` }) as CSSProperties;
 
 const PROOFS = [
-    { key: 'home.proof.score', icon: Star, tone: 'bg-primary text-white' },
+    {
+        key: 'home.proof.score',
+        icon: ListChecks,
+        tone: 'bg-primary text-white',
+    },
     { key: 'home.proof.checks', icon: ShieldCheck, tone: 'bg-sunny' },
     { key: 'home.proof.record', icon: ClipboardList, tone: 'bg-coral' },
 ] as const;
@@ -41,7 +41,7 @@ export function Hero({ start }: { start: RouteDefinition<'get'> }) {
                     <path d="M.32 0C.14.13.1.5 0 1H1V0Z" />
                 </clipPath>
             </svg>
-            <div className="mx-auto max-w-7xl px-4 pt-28 pb-12 sm:px-6 lg:px-8 lg:pt-40 lg:pb-28">
+            <div className="mx-auto max-w-7xl px-4 pt-28 pb-10 sm:px-6 lg:px-8 lg:pt-40 lg:pb-28">
                 <div className="relative lg:w-[52%]">
                     <h1 className="animate-rise text-[2.6rem] leading-[1.08] font-extrabold tracking-tight sm:text-6xl">
                         {t('home.hero.line1')}
@@ -53,10 +53,6 @@ export function Hero({ start }: { start: RouteDefinition<'get'> }) {
                             />
                         </span>
                     </h1>
-                    <HeartDoodle
-                        className="absolute top-20 right-0 hidden w-10 rotate-12 xl:block"
-                        style={delay(900)}
-                    />
                     <p
                         className="mt-9 max-w-lg animate-rise text-lg text-pretty sm:text-xl"
                         style={delay(120)}
@@ -87,7 +83,7 @@ export function Hero({ start }: { start: RouteDefinition<'get'> }) {
                         ))}
                     </ul>
                     <div
-                        className="mt-9 flex animate-rise flex-wrap gap-3"
+                        className="mt-9 grid animate-rise gap-3 sm:flex sm:flex-wrap"
                         style={delay(320)}
                     >
                         <Button asChild size="lg">
@@ -97,23 +93,21 @@ export function Hero({ start }: { start: RouteDefinition<'get'> }) {
                             </Link>
                         </Button>
                         <Button asChild size="lg" variant="outline">
-                            <a href="#demo">
-                                <Play aria-hidden />
-                                {t('home.cta.demo')}
-                            </a>
+                            {SHOW_DEMO ? (
+                                <a href="#demo">
+                                    <Play aria-hidden />
+                                    {t('home.cta.demo')}
+                                </a>
+                            ) : (
+                                <a href="#booking">
+                                    <CalendarCheck aria-hidden />
+                                    {t('home.book.title')}
+                                </a>
+                            )}
                         </Button>
                     </div>
                 </div>
             </div>
-            <CloudDoodle
-                className="absolute top-28 left-[45%] hidden w-28 animate-drift lg:block"
-                style={delay(700)}
-            />
-            <StarDoodle className="absolute top-72 left-[51%] hidden w-9 -rotate-6 lg:block" />
-            <SparkDoodle
-                className="absolute bottom-40 left-[49%] hidden w-7 lg:block"
-                style={delay(1000)}
-            />
             <div className="relative lg:absolute lg:inset-y-0 lg:right-0 lg:-z-10 lg:w-[52%]">
                 <img
                     src="/images/home/listening.webp"

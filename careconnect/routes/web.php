@@ -11,6 +11,7 @@ use App\Http\Controllers\CarePlanController;
 use App\Http\Controllers\ComplaintController;
 use App\Http\Controllers\DailyReportController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EmailCheckController;
 use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\HandoverController;
 use App\Http\Controllers\LanguageController;
@@ -23,6 +24,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
 Route::put('language', [LanguageController::class, 'update'])->name('language.update');
+Route::post('register/email', EmailCheckController::class)->middleware(['guest', 'throttle:30,1'])->name('register.email');
 
 Route::middleware('auth')->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');

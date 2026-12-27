@@ -58,6 +58,9 @@
        Varian -soft untuk latar. Teks di atasnya tetap foreground. */
     --color-mist: var(--mist);
     --color-shell: var(--shell);
+    --color-bone: var(--bone);
+    --color-teal: var(--teal);
+    --color-teal-soft: var(--teal-soft);
     --color-sky: var(--sky);
     --color-sunny: var(--sunny);
     --color-sunny-soft: var(--sunny-soft);
@@ -72,59 +75,62 @@
 
     /* Kedalaman bertingkat: card diam, lift saat disentuh, float untuk navbar dan dialog. */
     --shadow-card:
-        0 0 0 1px rgb(6 95 91 / 0.05), 0 2px 4px rgb(12 27 58 / 0.04),
-        0 14px 32px -14px rgb(6 95 91 / 0.22);
+        0 0 0 1px rgb(122 62 20 / 0.05), 0 2px 4px rgb(58 32 16 / 0.04),
+        0 14px 32px -14px rgb(122 62 20 / 0.22);
     --shadow-lift:
-        0 0 0 1px rgb(6 95 91 / 0.08), 0 6px 12px -4px rgb(12 27 58 / 0.08),
-        0 28px 48px -18px rgb(6 95 91 / 0.36);
+        0 0 0 1px rgb(122 62 20 / 0.08), 0 6px 12px -4px rgb(58 32 16 / 0.08),
+        0 28px 48px -18px rgb(122 62 20 / 0.36);
     --shadow-float:
-        0 0 0 1px rgb(6 95 91 / 0.06), 0 4px 10px -2px rgb(12 27 58 / 0.08),
-        0 24px 48px -12px rgb(6 78 75 / 0.32);
+        0 0 0 1px rgb(122 62 20 / 0.06), 0 4px 10px -2px rgb(58 32 16 / 0.08),
+        0 24px 48px -12px rgb(104 50 14 / 0.32);
     --shadow-brand:
         inset 0 1px 0 rgb(255 255 255 / 0.28),
-        inset 0 -2px 0 rgb(3 62 58 / 0.28),
-        0 10px 20px -8px rgb(4 127 120 / 0.6);
+        inset 0 -2px 0 rgb(84 34 4 / 0.28),
+        0 10px 20px -8px rgb(156 68 13 / 0.6);
     --shadow-tile:
         inset 0 1px 0 rgb(255 255 255 / 0.9),
-        0 8px 16px -8px rgb(12 27 58 / 0.24);
+        0 8px 16px -8px rgb(58 32 16 / 0.24);
 
     --ease-spring: cubic-bezier(0.34, 1.45, 0.5, 1);
 }
 
 :root {
-    --background: #ffffff;
-    --foreground: #0c1b3a;
+    --background: #fffdfa;
+    --foreground: #2e1c14;
     --card: #ffffff;
-    --card-foreground: #0c1b3a;
+    --card-foreground: #2e1c14;
     --popover: #ffffff;
-    --popover-foreground: #0c1b3a;
-    --primary: #047f78;
+    --popover-foreground: #2e1c14;
+    --primary: #9c440d;
     --primary-foreground: #ffffff;
-    --secondary: #e3f4f2;
-    --secondary-foreground: #04625d;
-    --muted: #f1f8fa;
-    --muted-foreground: #4d5b76;
-    --accent: #e3f4f2;
-    --accent-foreground: #04625d;
-    --destructive: #c8323f;
-    --destructive-foreground: #c8323f;
-    --border: #dbe7ea;
-    --input: #b9cdd2;
-    --ring: #047f78;
-    --chart-1: #047f78;
+    --secondary: #fbe9d9;
+    --secondary-foreground: #7d350a;
+    --muted: #fbf4ec;
+    --muted-foreground: #6d574b;
+    --accent: #fbe9d9;
+    --accent-foreground: #7d350a;
+    --destructive: #b91c3c;
+    --destructive-foreground: #b91c3c;
+    --border: #eee0d3;
+    --input: #d9c3b1;
+    --ring: #9c440d;
+    --chart-1: #0f7f78;
     --chart-2: #f2b705;
     --chart-3: #f4727e;
     --chart-4: #9a72dd;
     --chart-5: #ee7f22;
     --radius: 0.625rem;
 
-    --mist: #f1f8fb;
-    --shell: #fdf9f5;
+    --mist: #fdf5ec;
+    --bone: #f1e2d3;
+    --shell: #fff8ef;
+    --teal: #0b625d;
+    --teal-soft: #e2f2ef;
     --sky: #b5e0ef;
     --sunny: #fcc81a;
     --sunny-soft: #fff4cf;
-    --coral: #ff8590;
-    --coral-soft: #ffe7e9;
+    --coral: #f48a7c;
+    --coral-soft: #ffe8e2;
     --lilac: #a883e4;
     --lilac-soft: #f0e9fc;
     --tangerine: #f58a2b;
@@ -141,6 +147,13 @@
     html {
         scroll-behavior: smooth;
         scroll-padding-top: 5.5rem;
+    }
+
+    /* Halaman di belakang lembar pilihan tidak ikut bergeser di HP. */
+    html:has(.select-popup:popover-open) {
+        @variant max-sm {
+            overflow: hidden;
+        }
     }
 
     body {
@@ -214,6 +227,170 @@
     animation-delay: var(--delay, 0ms);
 }
 
+/* Kerangka loading: bentuknya krem, satu kilau menyapu semuanya bersamaan. */
+@utility bone {
+    background-color: var(--bone);
+}
+
+@utility bone-sweep {
+    position: relative;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0 -20%;
+        background: linear-gradient(
+            100deg,
+            transparent 35%,
+            rgb(255 255 255 / 0.65) 50%,
+            transparent 65%
+        );
+        animation: sweep 1.5s ease-in-out infinite;
+    }
+}
+
+@keyframes sweep {
+    from {
+        transform: translateX(-75%);
+    }
+    to {
+        transform: translateX(75%);
+    }
+}
+
+#app:not(:empty) ~ #boot {
+    display: none;
+}
+
+/* Deretan tombol: dua kolom rata di HP, berjajar seperlunya di layar lebar. */
+@utility button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    @variant max-sm {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        & > * {
+            min-width: 0;
+        }
+
+        & > :is(a, button) {
+            width: 100%;
+            gap: 0.375rem;
+            padding-inline: 0.25rem;
+            line-height: 1.2;
+            white-space: normal;
+        }
+
+        & > :last-child:nth-child(odd) {
+            grid-column: span 2;
+        }
+    }
+}
+
+/* Deretan tab: satu baris yang bisa digeser sampai tepi layar di HP. Jarak atas bawahnya untuk bayangan. */
+@utility swipe-row {
+    display: flex;
+    gap: 0.5rem;
+
+    @variant sm {
+        flex-wrap: wrap;
+    }
+
+    @variant max-sm {
+        margin: -0.75rem -1rem -1.25rem;
+        padding: 0.75rem 1rem 1.25rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+}
+
+/* Daftar pilihan: menempel di bawah tombolnya, atau menjadi lembar bawah di HP. */
+@utility select-popup {
+    position: fixed;
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: min(75dvh, 34rem);
+    margin: 0;
+    border: 0;
+    border-radius: 1.75rem 1.75rem 0 0;
+    background: var(--popover);
+    color: var(--popover-foreground);
+    padding: 1rem 0.75rem max(1rem, env(safe-area-inset-bottom));
+    box-shadow: var(--shadow-float);
+    overflow: hidden;
+    opacity: 0;
+    translate: 0 100%;
+    transition:
+        opacity 0.2s ease,
+        translate 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
+        scale 0.2s ease,
+        display 0.32s allow-discrete,
+        overlay 0.32s allow-discrete;
+
+    &:popover-open {
+        display: flex;
+        flex-direction: column;
+        opacity: 1;
+        translate: 0 0;
+
+        @starting-style {
+            opacity: 0;
+            translate: 0 100%;
+        }
+    }
+
+    &::backdrop {
+        background: rgb(58 32 16 / 0);
+        transition:
+            background-color 0.25s ease,
+            display 0.25s allow-discrete,
+            overlay 0.25s allow-discrete;
+    }
+
+    &:popover-open::backdrop {
+        background: rgb(58 32 16 / 0.45);
+
+        @starting-style {
+            background: rgb(58 32 16 / 0);
+        }
+    }
+
+    @variant sm {
+        inset: var(--top) auto var(--bottom) var(--left);
+        width: max-content;
+        min-width: var(--width);
+        max-width: min(24rem, calc(100vw - var(--left) - 1rem));
+        max-height: var(--room);
+        border-radius: 1rem;
+        padding: 0.375rem;
+        translate: 0 -0.5rem;
+        scale: 0.98;
+        transition-duration: 0.16s;
+
+        &:popover-open {
+            translate: 0 0;
+            scale: 1;
+
+            @starting-style {
+                translate: 0 -0.5rem;
+                scale: 0.98;
+            }
+        }
+
+        &:popover-open::backdrop {
+            background: none;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
 /* Struk: tepi bawah bergerigi seperti kertas sobek. */
 @utility receipt-edge {
     --tooth: 0.5rem;
@@ -280,13 +457,13 @@
 /* Warna merek dengan cahaya dari atas. */
 @utility bg-brand {
     background-color: var(--primary);
-    background-image: linear-gradient(180deg, #0a8f86, #04736d);
+    background-image: linear-gradient(180deg, #a94c12, #8f3c0a);
 }
 
 /* Latar halaman dalam: dua cahaya lembut di balik kartu. */
 @utility bg-app {
     background:
-        radial-gradient(48rem 32rem at 100% -6rem, #d5efec, transparent 70%),
+        radial-gradient(48rem 32rem at 100% -6rem, #fde3cb, transparent 70%),
         radial-gradient(40rem 28rem at -10% 40rem, #fff3dc, transparent 70%),
         var(--mist);
 }
@@ -312,19 +489,19 @@
 /* Isi halaman dalam masuk berurutan. Bar yang menempel di layar tidak ikut. */
 @utility page-enter {
     & > :not(.fixed) {
-        animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+        animation: rise 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
     }
 
     & > :nth-child(2) {
-        animation-delay: 60ms;
+        animation-delay: 40ms;
     }
 
     & > :nth-child(3) {
-        animation-delay: 120ms;
+        animation-delay: 80ms;
     }
 
     & > :nth-child(n + 4) {
-        animation-delay: 180ms;
+        animation-delay: 110ms;
     }
 }
 
@@ -346,7 +523,7 @@
 
 /* Pindah halaman: foto pendamping bergerak dari kartu ke profilnya. */
 ::view-transition-group(*) {
-    animation-duration: 0.45s;
+    animation-duration: 0.3s;
     animation-timing-function: cubic-bezier(0.3, 0.8, 0.2, 1);
 }
 

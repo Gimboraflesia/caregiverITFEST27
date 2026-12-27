@@ -122,7 +122,7 @@ function PlanForm({
                         <Button
                             type="button"
                             variant="outline"
-                            className="justify-self-start"
+                            className="sm:justify-self-start"
                             onClick={() =>
                                 setData('goals', [...data.goals, ''])
                             }
@@ -143,7 +143,7 @@ function PlanForm({
                         error={errors.note}
                     />
                 )}
-                <div className="flex flex-wrap gap-2">
+                <div className="button-row">
                     <Button type="submit" disabled={form.processing}>
                         {form.processing && <Spinner />}
                         {t('plan.save')}
@@ -250,7 +250,7 @@ export function PlanTab({ booking, plan, related, can }: CareProps) {
                         )}
                     </Notice>
                 )}
-                <div className="mt-5 flex flex-wrap gap-2 print:hidden">
+                <div className="button-row mt-5 print:hidden">
                     {can.editPlan && (
                         <Button onClick={() => setEditing(true)}>
                             {t('plan.edit')}

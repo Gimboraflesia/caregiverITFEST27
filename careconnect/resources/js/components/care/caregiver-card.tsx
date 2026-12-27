@@ -18,7 +18,14 @@ import { compare } from '@/routes';
 import { create } from '@/routes/bookings';
 import { show } from '@/routes/caregivers';
 
-export function CompareButton({ id }: { id: number }) {
+export function CompareButton({
+    id,
+    compact = false,
+}: {
+    id: number;
+    /** Hanya ikon di HP, supaya sebaris dengan tombol lain. */
+    compact?: boolean;
+}) {
     const { t } = useI18n();
     const { selected, full, toggle } = useCompare();
     const on = selected.includes(id);
@@ -29,11 +36,16 @@ export function CompareButton({ id }: { id: number }) {
             variant={on ? 'secondary' : 'outline'}
             aria-pressed={on}
             disabled={full && !on}
-            title={full && !on ? t('compare.full') : undefined}
+            title={t(
+                on ? 'compare.added' : full ? 'compare.full' : 'compare.add',
+            )}
             onClick={() => toggle(id)}
+            className={compact ? 'max-sm:size-11 max-sm:p-0' : undefined}
         >
             <Icon aria-hidden />
-            {t(on ? 'compare.added' : 'compare.add')}
+            <span className={compact ? 'max-sm:sr-only' : undefined}>
+                {t(on ? 'compare.added' : 'compare.add')}
+            </span>
         </Button>
     );
 }
@@ -66,7 +78,7 @@ export function CaregiverPortrait({
                 <ScoreBloom
                     match={match}
                     className={cn(
-                        'absolute drop-shadow-[0_4px_8px_rgb(12_27_58/0.25)]',
+                        'absolute drop-shadow-[0_4px_8px_rgb(58_32_16/0.25)]',
                         bloomClass,
                     )}
                 />
@@ -87,10 +99,15 @@ export function CaregiverCard({
     const isFamily = usePage().props.auth.user?.role === 'seeker';
 
     return (
-        <article className="group/card flex min-w-0 card-lift flex-col gap-4 rounded-3xl bg-card p-5 shadow-card">
-            <div className="flex items-start gap-5">
-                <CaregiverPortrait caregiver={c} match={match} />
-                <div className="grid min-w-0 flex-1 gap-2">
+        <article className="group/card flex min-w-0 card-lift flex-col gap-3 rounded-3xl bg-card p-4 shadow-card sm:gap-4 sm:p-5">
+            <div className="flex items-start gap-4 sm:gap-5">
+                <CaregiverPortrait
+                    caregiver={c}
+                    match={match}
+                    className="max-sm:h-27 max-sm:w-22"
+                    bloomClass="-right-4 -bottom-4 max-sm:-right-3 max-sm:-bottom-3 max-sm:size-16"
+                />
+                <div className="grid min-w-0 flex-1 gap-1.5 sm:gap-2">
                     <h2 className="text-xl leading-tight font-extrabold tracking-tight">
                         <Link
                             href={show(c.id)}
@@ -101,12 +118,12 @@ export function CaregiverCard({
                         </Link>
                     </h2>
                     <Stars value={c.rating} reviews={c.reviews} />
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-muted-foreground max-sm:line-clamp-2">
                         {c.headline}
                     </p>
                 </div>
             </div>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-1.5 max-sm:mt-1">
                 {match && (
                     <Badge
                         tone={match.band === 'partial' ? 'neutral' : 'brand'}
@@ -116,11 +133,13 @@ export function CaregiverCard({
                 )}
                 <VerifyBadge caregiver={c} />
                 {c.categories.map((id) => (
-                    <Badge key={id}>{categoryName(id)}</Badge>
+                    <span key={id} className="max-sm:hidden">
+                        <Badge>{categoryName(id)}</Badge>
+                    </span>
                 ))}
             </div>
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <p>
+            <div className="flex items-baseline justify-between gap-x-4 gap-y-1 sm:flex-wrap">
+                <p className="shrink-0">
                     <span className="text-lg font-extrabold tabular-nums">
                         {money(c.rate)}
                     </span>
@@ -129,9 +148,11 @@ export function CaregiverCard({
                         {t('unit.perHour')}
                     </span>
                 </p>
-                <p className="flex items-center gap-1 text-sm text-muted-foreground">
+                <p className="flex min-w-0 items-center gap-1 text-sm text-muted-foreground">
                     <MapPin className="size-4 shrink-0" aria-hidden />
-                    {list(c.areas.map(areaName))}
+                    <span className="max-sm:truncate">
+                        {list(c.areas.map(areaName))}
+                    </span>
                 </p>
             </div>
             {match && (
@@ -151,60 +172,67 @@ export function CaregiverCard({
                     </details>
                 </>
             )}
-            <div className="mt-auto flex flex-wrap gap-2">
+            <div className="mt-auto flex gap-2 sm:flex-wrap">
                 {isFamily && (
-                    <Button asChild>
+                    <Button asChild className="max-sm:flex-1">
                         <Link href={create(c.id)}>{t('book.short')}</Link>
                     </Button>
                 )}
-                <Button asChild variant="outline">
+                <Button asChild variant="outline" className="max-sm:flex-1">
                     <Link href={show(c.id)} viewTransition>
                         {t('passport.open')}
                     </Link>
                 </Button>
-                {isFamily && <CompareButton id={c.id} />}
+                {isFamily && <CompareButton id={c.id} compact />}
             </div>
         </article>
     );
 }
 
-/** Menempel di bawah layar selama ada pendamping yang dipilih. */
-export function CompareBar() {
+/** Menempel di bawah layar selama ada pendamping yang dipilih. `raised` memberi tempat untuk bilah lain di HP. */
+export function CompareBar({ raised = false }: { raised?: boolean }) {
     const { t } = useI18n();
     const { selected, clear } = useCompare();
     const isFamily = usePage().props.auth.user?.role === 'seeker';
     if (!isFamily || selected.length === 0) return null;
 
     return (
-        <div
-            role="region"
-            aria-label={t('compare.title')}
-            className="fixed inset-x-4 bottom-26 z-30 mx-auto flex max-w-md animate-in flex-wrap items-center justify-between gap-2 rounded-2xl bg-foreground p-3 pl-5 text-background shadow-float duration-300 slide-in-from-bottom-8 motion-reduce:animate-none lg:bottom-6 print:hidden"
-        >
-            <p className="text-sm font-semibold" aria-live="polite">
-                {t('compare.count', { count: selected.length })}
-            </p>
-            <div className="flex gap-2">
-                <Button
-                    type="button"
-                    variant="ghost"
-                    onClick={clear}
-                    className="text-background hover:bg-background/15 hover:text-background"
-                >
-                    {t('compare.clear')}
-                </Button>
-                {selected.length > 1 && (
-                    <Button asChild>
-                        <Link
-                            href={compare({
-                                query: { ids: selected.join(',') },
-                            })}
-                        >
-                            {t('compare.open')}
-                        </Link>
-                    </Button>
+        <>
+            {/* Ruang supaya isi terakhir tidak tertutup bilahnya. */}
+            <div aria-hidden className="h-12 lg:hidden" />
+            <div
+                role="region"
+                aria-label={t('compare.title')}
+                className={cn(
+                    'fixed inset-x-4 z-30 mx-auto flex max-w-md animate-in items-center justify-between gap-2 rounded-2xl bg-foreground p-3 pl-4 text-background shadow-float duration-300 slide-in-from-bottom-8 motion-reduce:animate-none lg:bottom-6 lg:left-72 print:hidden',
+                    raised ? 'bottom-46' : 'bottom-26',
                 )}
+            >
+                <p className="text-sm font-semibold" aria-live="polite">
+                    {t('compare.count', { count: selected.length })}
+                </p>
+                <div className="flex gap-2">
+                    <Button
+                        type="button"
+                        variant="ghost"
+                        onClick={clear}
+                        className="text-background hover:bg-background/15 hover:text-background"
+                    >
+                        {t('compare.clear')}
+                    </Button>
+                    {selected.length > 1 && (
+                        <Button asChild>
+                            <Link
+                                href={compare({
+                                    query: { ids: selected.join(',') },
+                                })}
+                            >
+                                {t('compare.open')}
+                            </Link>
+                        </Button>
+                    )}
+                </div>
             </div>
-        </div>
+        </>
     );
 }

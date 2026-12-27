@@ -64,6 +64,15 @@ void test('aturan status booking', () => {
         'declined',
     ]);
     assert.equal(nextStatuses('admin', 'completed').length, 5);
+    // Belum lunas: perawatan belum bisa dimulai, tetapi yang sudah berjalan tidak terkunci.
+    assert.deepEqual(nextStatuses('caregiver', 'confirmed', false), []);
+    assert.deepEqual(nextStatuses('caregiver', 'confirmed'), ['active']);
+    assert.deepEqual(nextStatuses('caregiver', 'active', false), ['completed']);
+    assert.deepEqual(nextStatuses('admin', 'confirmed', false), [
+        'pending',
+        'declined',
+        'cancelled',
+    ]);
 });
 
 void test('tanggal mengikuti WIB, bukan UTC', () => {

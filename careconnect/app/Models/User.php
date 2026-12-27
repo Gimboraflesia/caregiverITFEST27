@@ -57,6 +57,20 @@ class User extends Authenticatable
         return $this->hasOne(Assessment::class);
     }
 
+    /**
+     * Satu isian kebutuhan berlaku untuk satu pemesanan. Setelah dipakai memesan, isian itu harus
+     * dikonfirmasi atau diganti dulu, karena pemesanan berikutnya bisa untuk orang lain.
+     */
+    public function assessmentForBooking(bool $lock = false): ?Assessment
+    {
+        $assessment = $lock ? $this->assessment()->lockForUpdate()->first() : $this->assessment()->first();
+        $lastBooking = $this->bookings()->latest('id')->first(['id', 'created_at']);
+
+        $isFresh = $lastBooking === null || $assessment?->updated_at?->gt($lastBooking->created_at);
+
+        return $isFresh && $assessment?->isBookable() ? $assessment : null;
+    }
+
     /** @return HasMany<Booking, $this> */
     public function bookings(): HasMany
     {

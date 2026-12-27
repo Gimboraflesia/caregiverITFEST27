@@ -1,44 +1,20 @@
 import { Link, useForm, usePage } from '@inertiajs/react';
 import { CalendarX } from 'lucide-react';
 import { useState } from 'react';
-import {
-    AreaField,
-    Choices,
-    SelectField,
-    TextField,
-} from '@/components/care/form';
-import { Empty, Notice, Page, Panel, Photo } from '@/components/care/ui';
+import { AreaField, SelectField, TextField } from '@/components/care/form';
+import { Empty, Facts, Notice, Page, Panel, Photo } from '@/components/care/ui';
 import { Button } from '@/components/ui/button';
-import { SHIFT_SKY, ShiftIcon } from '@/components/care/shift';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { useReference } from '@/hooks/use-reference';
-import { useI18n } from '@/i18n';
-import { addDays, estimateCost, todayInJakarta } from '@/lib/booking';
-import {
-    SHIFTS,
-    WEEKDAYS,
-    type Assessment,
-    type Caregiver,
-    type Shift,
-    type Weekday,
-} from '@/lib/types';
+import { useI18n, type TextKey } from '@/i18n';
+import { addDays, estimateCost } from '@/lib/booking';
+import { shiftOf, visitTime } from '@/lib/schedule';
+import type { Assessment, Caregiver } from '@/lib/types';
 import { store } from '@/routes/bookings';
+import { edit } from '@/routes/assessment';
 import { index } from '@/routes/caregivers';
-
-const START: Record<Shift, string> = {
-    morning: '07:00',
-    afternoon: '13:00',
-    evening: '18:00',
-    night: '22:00',
-};
-const TIMES = Array.from(
-    { length: 17 },
-    (_, i) => `${String(i + 6).padStart(2, '0')}:00`,
-);
-const HOURS = [2, 3, 4, 5, 6, 8, 10, 12];
-const WEEKS = [1, 2, 4, 8, 12];
 
 export default function BookCaregiver({
     caregiver: c,
@@ -48,39 +24,27 @@ export default function BookCaregiver({
     assessment: Assessment | null;
 }) {
     const { t, money, list, date } = useI18n();
-    const { activeCategories, areas, categoryName } = useReference();
+    const { activeCategories, areas, categoryName, needName } = useReference();
     const user = usePage().props.auth.user!;
-    const tomorrow = addDays(todayInJakarta(), 1);
     const [agreed, setAgreed] = useState(false);
     const services = activeCategories.filter((a) =>
         c.categories.includes(a.id),
     );
-    const shift = assessment?.shifts[0] ?? 'morning';
     const form = useForm({
-        recipient_name: assessment?.recipient_name ?? '',
         category_id:
             services.find((s) => s.id === assessment?.category_id)?.id ??
             services[0]?.id ??
             '',
-        start_date:
-            assessment?.start_date && assessment.start_date >= tomorrow
-                ? assessment.start_date
-                : tomorrow,
-        days:
-            assessment?.days ??
-            WEEKDAYS.filter((d) => c.availability[d]?.length).slice(0, 5),
-        shift,
-        start_time: START[shift],
-        hours: assessment?.hours ?? 4,
-        weeks: 4,
         area_id: assessment?.area_id ?? user.area_id ?? '',
         address: '',
         seeker_phone: user.phone,
         notes: assessment?.notes ?? '',
     });
     const { data, setData, errors } = form;
+    // Penolakan server yang tidak menunjuk satu isian, misalnya pendamping baru saja tutup.
+    const refused = (errors as Record<string, string | undefined>).booking;
 
-    if (!c.listed)
+    if (!c.listed || !assessment)
         return (
             <Page title={t('book.title', { name: c.display_name })}>
                 <Empty
@@ -96,10 +60,18 @@ export default function BookCaregiver({
             </Page>
         );
 
-    const missing = data.days.filter(
-        (d) => !c.availability[d]?.includes(data.shift),
+    // Server hanya membuka form ini kalau jadwalnya sudah lengkap.
+    const plan = {
+        days: assessment.days,
+        start_date: assessment.start_date ?? '',
+        start_time: assessment.start_time ?? '',
+        hours: assessment.hours,
+        weeks: assessment.weeks ?? 1,
+    };
+    const missing = plan.days.filter(
+        (d) => !c.availability[d]?.includes(shiftOf(plan.start_time)),
     );
-    const visits = data.days.length * data.weeks;
+    const visits = plan.days.length * plan.weeks;
     const weekLabel = (n: number) =>
         n === 1 ? t('unit.week') : t('unit.weeks', { count: n });
     const pair =
@@ -118,19 +90,56 @@ export default function BookCaregiver({
                 }}
             >
                 <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
-                    <Panel title={t('book.who')}>
-                        <div className={pair}>
-                            <TextField
-                                name="recipient_name"
-                                label={t('assess.name')}
-                                value={data.recipient_name}
-                                onChange={(e) =>
-                                    setData('recipient_name', e.target.value)
-                                }
-                                maxLength={120}
-                                required
-                                error={errors.recipient_name}
-                            />
+                    <Panel
+                        title={t('book.who')}
+                        aside={
+                            <Button asChild variant="outline">
+                                <Link
+                                    href={edit({ query: { caregiver: c.id } })}
+                                >
+                                    {t('book.edit')}
+                                </Link>
+                            </Button>
+                        }
+                    >
+                        <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
+                            <div className="grid gap-1 [overflow-wrap:anywhere]">
+                                <p className="text-xl font-bold">
+                                    {assessment.recipient_name}
+                                </p>
+                                <p className="text-sm text-muted-foreground">
+                                    {[
+                                        assessment.recipient_age !== null &&
+                                            t('unit.years', {
+                                                count: assessment.recipient_age,
+                                            }),
+                                        t(
+                                            `relation.${assessment.relation}` as TextKey,
+                                        ),
+                                    ]
+                                        .filter(Boolean)
+                                        .join(', ')}
+                                </p>
+                                <p>
+                                    {list(
+                                        assessment.needs.map((id) =>
+                                            id === 'other'
+                                                ? assessment.recovery_other
+                                                : needName(id),
+                                        ),
+                                    )}
+                                </p>
+                            </div>
+                            {!c.categories.includes(assessment.category_id) && (
+                                <Notice tone="warn">
+                                    {t('book.otherService', {
+                                        name: c.display_name,
+                                        service: categoryName(
+                                            assessment.category_id,
+                                        ),
+                                    })}
+                                </Notice>
+                            )}
                             <SelectField
                                 name="category_id"
                                 label={t('factor.category')}
@@ -146,45 +155,50 @@ export default function BookCaregiver({
                             />
                         </div>
                     </Panel>
-                    <Panel title={t('book.when')}>
+                    <Panel
+                        title={t('book.when')}
+                        aside={
+                            <Button asChild variant="outline">
+                                <Link
+                                    href={edit({
+                                        query: {
+                                            caregiver: c.id,
+                                            step: 'schedule',
+                                        },
+                                    })}
+                                    aria-label={t('book.editSchedule')}
+                                >
+                                    {t('book.edit')}
+                                </Link>
+                            </Button>
+                        }
+                    >
                         <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
-                            <Choices<Weekday>
-                                name="days"
-                                label={t('assess.days')}
-                                layout="week"
-                                options={WEEKDAYS.map((d) => ({
-                                    value: d,
-                                    label: t(`day.${d}`),
-                                }))}
-                                value={data.days}
-                                onChange={(value) => setData('days', value)}
-                                error={errors.days}
-                            />
-                            <Choices<Shift>
-                                name="shift"
-                                label={t('book.shift')}
-                                layout="row"
-                                multiple={false}
-                                options={SHIFTS.map((s) => ({
-                                    value: s,
-                                    label: t(`shift.${s}`),
-                                    icon: (
-                                        <ShiftIcon
-                                            shift={s}
-                                            className="size-7"
-                                        />
-                                    ),
-                                    checkedClass: SHIFT_SKY[s],
-                                }))}
-                                value={[data.shift]}
-                                onChange={([next = 'morning']) =>
-                                    setData({
-                                        ...data,
-                                        shift: next,
-                                        start_time: START[next],
-                                    })
-                                }
-                                error={errors.shift}
+                            <Facts
+                                rows={[
+                                    [
+                                        t('book.days'),
+                                        list(
+                                            plan.days.map((d) => t(`day.${d}`)),
+                                        ),
+                                    ],
+                                    [
+                                        t('book.shift'),
+                                        t('booking.time', visitTime(plan)),
+                                    ],
+                                    [
+                                        t('assess.period'),
+                                        `${t('booking.range', {
+                                            start: date(plan.start_date),
+                                            end: date(
+                                                addDays(
+                                                    plan.start_date,
+                                                    plan.weeks * 7 - 1,
+                                                ),
+                                            ),
+                                        })} (${weekLabel(plan.weeks)})`,
+                                    ],
+                                ]}
                             />
                             {missing.length > 0 && (
                                 <Notice tone="warn">
@@ -196,59 +210,6 @@ export default function BookCaregiver({
                                     })}
                                 </Notice>
                             )}
-                            <div className={pair}>
-                                <TextField
-                                    name="start_date"
-                                    type="date"
-                                    min={tomorrow}
-                                    required
-                                    label={t('book.startDate')}
-                                    value={data.start_date}
-                                    onChange={(e) =>
-                                        setData('start_date', e.target.value)
-                                    }
-                                    error={errors.start_date}
-                                />
-                                <SelectField
-                                    name="start_time"
-                                    label={t('book.startTime')}
-                                    value={data.start_time}
-                                    onChange={(e) =>
-                                        setData('start_time', e.target.value)
-                                    }
-                                    options={TIMES.map((time) => ({
-                                        value: time,
-                                        label: time,
-                                    }))}
-                                    error={errors.start_time}
-                                />
-                                <SelectField
-                                    name="hours"
-                                    label={t('assess.hours')}
-                                    value={data.hours}
-                                    onChange={(e) =>
-                                        setData('hours', Number(e.target.value))
-                                    }
-                                    options={HOURS.map((h) => ({
-                                        value: String(h),
-                                        label: t('unit.hours', { count: h }),
-                                    }))}
-                                    error={errors.hours}
-                                />
-                                <SelectField
-                                    name="weeks"
-                                    label={t('book.weeks')}
-                                    value={data.weeks}
-                                    onChange={(e) =>
-                                        setData('weeks', Number(e.target.value))
-                                    }
-                                    options={WEEKS.map((n) => ({
-                                        value: String(n),
-                                        label: weekLabel(n),
-                                    }))}
-                                    error={errors.weeks}
-                                />
-                            </div>
                         </div>
                     </Panel>
                     <Panel title={t('book.where')}>
@@ -257,7 +218,7 @@ export default function BookCaregiver({
                                 <SelectField
                                     name="area_id"
                                     label={t('factor.location')}
-                                    empty={t('field.choose')}
+                                    placeholder={t('field.choose')}
                                     value={data.area_id}
                                     onChange={(e) =>
                                         setData('area_id', e.target.value)
@@ -308,10 +269,7 @@ export default function BookCaregiver({
                         </div>
                     </Panel>
                 </div>
-                <Panel
-                    title={t('book.summary')}
-                    className="lg:sticky lg:top-28"
-                >
+                <Panel title={t('book.summary')} className="lg:sticky lg:top-6">
                     <div className="mb-4 flex items-center gap-3">
                         <Photo name={c.display_name} src={c.photo_url} />
                         <div>
@@ -322,21 +280,14 @@ export default function BookCaregiver({
                         </div>
                     </div>
                     <div className="grid gap-1 text-sm">
-                        {data.start_date && (
-                            <p>
-                                {t('dashboard.starts', {
-                                    date: date(data.start_date),
-                                })}
-                            </p>
-                        )}
                         <p>
-                            {t('booking.time', {
-                                time: data.start_time,
-                                hours: data.hours,
+                            {t('dashboard.starts', {
+                                date: date(plan.start_date),
                             })}
                         </p>
+                        <p>{t('booking.time', visitTime(plan))}</p>
                         <p>
-                            {weekLabel(data.weeks)},{' '}
+                            {weekLabel(plan.weeks)},{' '}
                             {t('book.visits', { count: visits })}
                         </p>
                     </div>
@@ -346,14 +297,14 @@ export default function BookCaregiver({
                     >
                         <span className="text-sm">{t('book.total')}</span>
                         <span
-                            key={visits * data.hours}
+                            key={visits * plan.hours}
                             className="animate-pop text-3xl font-extrabold tracking-tight tabular-nums"
                         >
                             {money(
                                 estimateCost({
-                                    ...data,
+                                    ...plan,
                                     rate: c.rate,
-                                    days: data.days.length,
+                                    days: plan.days.length,
                                 }),
                             )}
                         </span>
@@ -373,6 +324,11 @@ export default function BookCaregiver({
                             {t('book.consent')}
                         </Label>
                     </div>
+                    {refused && (
+                        <div role="alert" className="mb-4">
+                            <Notice tone="bad">{refused}</Notice>
+                        </div>
+                    )}
                     <Button
                         type="submit"
                         size="lg"

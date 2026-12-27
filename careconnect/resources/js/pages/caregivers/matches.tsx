@@ -29,9 +29,12 @@ function TopMatch({
     const { t, money } = useI18n();
     return (
         <section className="group/card grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-4xl bg-card shadow-lift lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-            <div className="grid content-center justify-items-center gap-4 bg-brand p-6 text-center text-primary-foreground md:p-8">
+            <div className="grid content-center justify-items-center gap-3 bg-brand p-5 text-center text-primary-foreground sm:gap-4 md:p-8">
                 <h2 className="font-semibold">{title}</h2>
-                <CaregiverPortrait caregiver={c} className="h-60 w-48" />
+                <CaregiverPortrait
+                    caregiver={c}
+                    className="h-60 w-48 max-sm:h-44 max-sm:w-36"
+                />
                 <div className="grid gap-1">
                     <Link
                         href={show(c.id)}
@@ -48,14 +51,14 @@ function TopMatch({
                     </span>{' '}
                     {t('unit.perHour')}
                 </p>
-                <div className="flex flex-wrap justify-center gap-2 text-foreground">
+                <div className="flex justify-center gap-2 text-foreground max-sm:w-full max-sm:*:h-12 max-sm:*:flex-1">
                     <Button asChild variant="outline" size="lg">
                         <Link href={create(c.id)}>{t('book.short')}</Link>
                     </Button>
                     <CompareButton id={c.id} />
                 </div>
             </div>
-            <div className="grid content-center p-6 md:p-8">
+            <div className="grid content-center p-5 md:p-8">
                 <ScoreDetail match={match} wide />
             </div>
         </section>
@@ -102,7 +105,7 @@ export default function Matches({ caregivers, assessment }: Props) {
                 <p className="max-w-xl text-sm text-muted-foreground">
                     {t('score.note')}
                 </p>
-                <div className="w-48">
+                <div className="w-full sm:w-48">
                     <SelectField
                         name="min"
                         label={t('matches.min')}

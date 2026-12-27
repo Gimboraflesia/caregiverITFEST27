@@ -3,7 +3,9 @@
 return [
     'account_suspended' => 'Akun ini sedang dinonaktifkan. Hubungi tim CareConnect untuk bantuan.',
     'caregiver_unavailable' => 'Pendamping ini sedang tidak menerima pemesanan.',
+    'assessment_required' => 'Isi atau konfirmasi dulu kebutuhan orang yang akan didampingi, lalu pesan lagi.',
     'transition_not_allowed' => 'Status pemesanan sudah berubah atau tidak bisa diubah ke pilihan itu. Muat ulang lalu coba lagi.',
+    'payment_required' => 'Pemesanan ini belum lunas. Perawatan bisa dimulai setelah pembayaran selesai.',
     'payment_already_recorded' => 'Pembayaran untuk pemesanan ini sudah tercatat.',
     'no_cash_due' => 'Tidak ada pembayaran tunai yang menunggu konfirmasi.',
     'plan_changed' => 'Rencana perawatan sudah berubah. Baca versi terbarunya dulu, lalu setujui.',
@@ -26,7 +28,7 @@ return [
         'handover_acknowledged' => 'Catatan serah terima sudah dibaca.',
         'feedback_sent' => 'Terima kasih, masukan Anda dikirim.',
         'complaint_sent' => 'Laporan masalah dikirim ke tim CareConnect.',
-        'assessment_saved' => 'Asesmen disimpan.',
+        'assessment_saved' => 'Kebutuhan perawatan disimpan.',
         'contact_saved' => 'Kontak keluarga disimpan.',
         'contact_deleted' => 'Kontak keluarga dihapus.',
         'availability_saved' => 'Jadwal tersedia disimpan.',

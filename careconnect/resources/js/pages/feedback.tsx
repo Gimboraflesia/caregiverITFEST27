@@ -88,7 +88,7 @@ function FeedbackForm({ booking }: { booking: Reviewed }) {
             <Button
                 type="submit"
                 size="lg"
-                className="justify-self-start"
+                className="sm:justify-self-start"
                 disabled={
                     form.processing ||
                     !data.accuracy ||

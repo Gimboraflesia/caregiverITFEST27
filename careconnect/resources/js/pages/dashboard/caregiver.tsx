@@ -13,9 +13,15 @@ import {
 } from '@/components/care/ui';
 import { Button } from '@/components/ui/button';
 import { useI18n } from '@/i18n';
-import { todayInJakarta, visitsOn } from '@/lib/booking';
+import {
+    awaitsPayment,
+    careIsOpen,
+    todayInJakarta,
+    visitsOn,
+} from '@/lib/booking';
+import { visitTime } from '@/lib/schedule';
 import type { Booking, Passport } from '@/lib/types';
-import { care } from '@/routes/bookings';
+import { care, show } from '@/routes/bookings';
 import { profile, schedule } from '@/routes/caregiver';
 
 export default function CaregiverDashboard({
@@ -33,7 +39,10 @@ export default function CaregiverDashboard({
     const today = todayInJakarta();
     const requests = bookings.filter((b) => b.status === 'pending');
     const running = bookings.filter((b) => b.status !== 'pending');
-    const visits = running.filter((b) => visitsOn(b, today));
+    const visits = running.filter((b) => careIsOpen(b) && visitsOn(b, today));
+    const cashDue = running.filter(
+        (b) => awaitsPayment(b) && b.payment_status === 'cash_due',
+    );
     const weekly = running.reduce((sum, b) => sum + b.est_cost / b.weeks, 0);
 
     return (
@@ -50,6 +59,21 @@ export default function CaregiverDashboard({
             }
         >
             {!c.listed && <Notice tone="warn">{t('dash.unlisted')}</Notice>}
+            {cashDue.map((b) => (
+                <Notice
+                    key={b.id}
+                    tone="warn"
+                    action={
+                        <Button asChild>
+                            <Link href={show(b.id)}>
+                                {t('dash.confirmCash')}
+                            </Link>
+                        </Button>
+                    }
+                >
+                    {t('dash.cashDue', { name: b.seeker_name })}
+                </Notice>
+            ))}
             {unreadPlans.map((id) => {
                 const b = bookings.find((x) => x.id === id)!;
                 return (
@@ -113,10 +137,7 @@ export default function CaregiverDashboard({
                                         {b.recipient_name}
                                     </p>
                                     <p className="text-sm text-muted-foreground">
-                                        {t('booking.time', {
-                                            time: b.start_time,
-                                            hours: b.hours,
-                                        })}
+                                        {t('booking.time', visitTime(b))}
                                     </p>
                                 </div>
                                 {reportedToday.includes(b.id) ? (

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Category;
+use App\Support\Reference;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -34,6 +35,7 @@ class CategoryController extends Controller
             ]);
             $category->setNeeds($data['needs']);
         });
+        Reference::forget();
 
         return $this->done('category_saved');
     }

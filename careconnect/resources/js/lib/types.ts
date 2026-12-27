@@ -107,12 +107,16 @@ export interface Assessment {
     recovery_other: string;
     days: Weekday[];
     shifts: Shift[];
+    start_time: string | null;
     hours: number;
+    weeks: number | null;
     start_date: string | null;
     area_id: string | null;
     budget_max: number;
     notes: string;
 }
+
+export type PaymentStatus = 'unpaid' | 'cash_due' | 'paid';
 
 /** Bentuk dari App\Support\BookingView::summary. */
 export interface Booking {
@@ -130,6 +134,7 @@ export interface Booking {
     area_id: string | null;
     est_cost: number;
     status: BookingStatus;
+    payment_status: PaymentStatus;
     created_at: string;
     caregiver: {
         id: number;
@@ -140,12 +145,16 @@ export interface Booking {
 }
 /** Bentuk dari App\Support\BookingView::detail. */
 export interface BookingDetail extends Booking {
+    recipient_age: number | null;
+    /** Kosong pada pemesanan lama. */
+    needs: string[] | null;
+    recovery_other: string | null;
     seeker_phone: string;
     address: string;
     notes: string;
     rate: number;
     payment: {
-        status: 'unpaid' | 'cash_due' | 'paid';
+        status: PaymentStatus;
         method: 'transfer' | 'ewallet' | 'cash' | null;
         reference: string | null;
         paid_at: string | null;

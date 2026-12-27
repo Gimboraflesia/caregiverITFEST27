@@ -11,8 +11,6 @@ export const id: Record<keyof typeof en, string> = {
     'nav.demo': 'Coba demo',
     'nav.search': 'Cari',
     'nav.bookings': 'Pesanan',
-    'nav.more': 'Lainnya',
-    'nav.moreText': 'Menu lain dan pengaturan akun.',
     'nav.demoShort': 'Demo',
     'nav.settings': 'Pengaturan',
     'nav.logout': 'Keluar',
@@ -20,6 +18,11 @@ export const id: Record<keyof typeof en, string> = {
     'nav.menuText': 'Halaman di CareConnect.',
     'nav.toggle': 'Tampilkan atau sembunyikan menu',
     'nav.close': 'Tutup',
+    'nav.open': 'Buka menu',
+    'nav.main': 'Menu utama',
+    'nav.needs': 'Kebutuhan',
+    'nav.profile': 'Profil',
+    'nav.loading': 'Memuat halaman',
 
     'home.title': 'Pendampingan yang pas untuk keluarga Anda',
     'home.text':
@@ -29,10 +32,10 @@ export const id: Record<keyof typeof en, string> = {
     'home.cta.demo': 'Coba demo',
     'home.cta.assess': 'Coba asesmen',
 
-    'home.hero.line1': 'Pendamping tepat,',
-    'home.hero.line2': 'keluarga tenang',
+    'home.hero.line1': 'Tetap bekerja,',
+    'home.hero.line2': 'keluarga terawat',
     'home.hero.text':
-        'Temukan pendamping untuk lansia, anak, pemulihan pasca rawat inap, dan kebutuhan khusus. Bandingkan kecocokan, jadwal, dan tarifnya sebelum memesan.',
+        'Orang tua butuh ditemani, pekerjaan tidak bisa ditinggal. Temukan pendamping untuk lansia, anak, pemulihan, atau kebutuhan khusus, lalu pantau kabarnya lewat laporan harian.',
     'home.hero.photo': 'Pendamping mendengarkan seorang lansia di rumah',
     'home.hero.match': 'Ratna, 89 dari 100',
     'home.hero.matchText': 'Contoh hasil kecocokan',
@@ -43,7 +46,7 @@ export const id: Record<keyof typeof en, string> = {
     'home.proof.record': '1 catatan bersama',
 
     'home.moments.label': 'Perawatan sehari-hari',
-    'home.moments.title': 'Perawatan yang baik dimulai dengan hadir',
+    'home.moments.title': 'Saat Anda bekerja, mereka tidak sendirian',
     'home.moments.text':
         'Bantuan kecil membuat seseorang merasa lebih aman, terhubung, dan nyaman di rumah.',
     'home.moments.listen': 'Waktu untuk mendengar',
@@ -157,8 +160,6 @@ export const id: Record<keyof typeof en, string> = {
         'Daftar periksa keamanan dan cara melaporkan masalah.',
 
     'home.trust.title': 'Kepercayaan dibuktikan, bukan diklaim',
-    'home.trust.text':
-        'Keempat cek ditampilkan terpisah di profil pendamping. Cek yang masih ditinjau diberi label dan tidak pernah disebut terverifikasi.',
     'home.trust.identity': 'Identitas',
     'home.trust.identityText': 'KTP dicocokkan dengan profil',
     'home.trust.background': 'Latar belakang',
@@ -170,8 +171,23 @@ export const id: Record<keyof typeof en, string> = {
     'home.trust.report':
         'Hari ini lebih tenang. Sarapannya lebih sedikit, tetapi minumnya baik.',
     'home.trust.reportBy': 'Contoh laporan harian untuk keluarga',
-    'home.trust.notice':
-        'Situs ini prototipe kompetisi. Pendamping, verifikasi, dan pembayarannya hanya simulasi.',
+
+    'home.book.title': 'Cara pesan',
+    'home.book.need': 'Isi kebutuhan perawatan',
+    'home.book.needText':
+        'Siapa yang didampingi, bantuan yang dibutuhkan, dan jadwalnya.',
+    'home.book.choose': 'Pilih pendamping',
+    'home.book.chooseText':
+        'Lihat kecocokannya, lalu ajukan tanggal dan jamnya.',
+    'home.book.accept': 'Tunggu diterima',
+    'home.book.acceptText':
+        'Pendamping memeriksa permintaan Anda dan menjawabnya.',
+    'home.book.pay': 'Bayar pesanan',
+    'home.book.payText':
+        'Setelah diterima, selesaikan pembayaran supaya jadwalnya bisa dimulai.',
+    'home.book.care': 'Perawatan berjalan',
+    'home.book.careText':
+        'Pantau lewat chat, rencana perawatan, dan laporan harian.',
 
     'home.demo.title': 'Coba dari tiga sudut pandang',
     'home.demo.text':
@@ -188,17 +204,6 @@ export const id: Record<keyof typeof en, string> = {
     'home.demo.adminText':
         'Tim CareConnect memverifikasi pendamping dan menangani keluhan serta masukan.',
     'home.demo.adminOpen': 'Masuk sebagai admin',
-    'home.demo.tour': 'Tur lima menit',
-    'home.demo.tour1':
-        'Sebagai keluarga, isi asesmen dan lihat urutan kecocokannya.',
-    'home.demo.tour2':
-        'Buka paspor, bandingkan pendamping, lalu ajukan pemesanan.',
-    'home.demo.tour3':
-        'Sebagai pendamping, terima permintaan dan isi laporan harian.',
-    'home.demo.tour4':
-        'Kembali sebagai keluarga, ubah rencana dan baca riwayatnya.',
-    'home.demo.tour5':
-        'Kirim masukan, lalu cek sebagai admin di halaman moderasi.',
 
     'home.closing.title': 'Siap menemukan pendamping yang pas?',
     'home.closing.text':
@@ -212,12 +217,9 @@ export const id: Record<keyof typeof en, string> = {
 
     'home.footer.text':
         'Membantu keluarga menemukan pendamping dan menjaga semua orang tetap tahu kabarnya.',
+    'home.footer.areas': 'Area layanan',
+    'home.footer.maps': 'Buka di Google Maps',
     'home.footer.explore': 'Jelajahi',
-    'home.footer.account': 'Akun',
-    'home.footer.prototype': 'Tentang prototipe',
-    'home.footer.disclaimer':
-        'Dibuat untuk tema Layanan Sosial dan Kesejahteraan. Semua orang dan organisasi yang ditampilkan fiktif.',
-    'home.footer.photos': 'Foto dari Unsplash:',
 
     'auth.login': 'Masuk',
     'auth.loginText': 'Pakai email dan kata sandi yang Anda daftarkan.',
@@ -239,6 +241,15 @@ export const id: Record<keyof typeof en, string> = {
     'field.passwordNew': 'Kata sandi baru',
     'field.passwordShow': 'Tampilkan kata sandi',
     'field.passwordHide': 'Sembunyikan kata sandi',
+    'password.level.empty': 'Belum diisi',
+    'password.level.bad': 'Belum bisa',
+    'password.level.weak': 'Masih kurang',
+    'password.level.good': 'Bisa dipakai',
+    'password.rule.length': 'Minimal {count} karakter',
+    'password.rule.mixed': 'Huruf besar dan kecil',
+    'password.rule.number': 'Angka',
+    'password.met': 'terpenuhi',
+    'password.incomplete': 'Kata sandi belum memenuhi semua syarat.',
     'field.area': 'Area yang membutuhkan pendamping',
     'field.areas': 'Area layanan Anda',
     'field.headline': 'Judul profil',

@@ -32,7 +32,7 @@ export default function Care(props: CareProps) {
             title={t('care.title', { name: b.recipient_name })}
             description={
                 <span className="flex flex-wrap items-center gap-3">
-                    <StatusBadge status={b.status} />
+                    <StatusBadge booking={b} />
                     {t(isFamily ? 'booking.with' : 'booking.from', {
                         name: isFamily
                             ? b.caregiver.display_name
@@ -42,7 +42,7 @@ export default function Care(props: CareProps) {
             }
             actions={
                 bookings.length > 1 && (
-                    <div className="w-72 max-w-full">
+                    <div className="col-span-2 sm:w-72">
                         <SelectField
                             name="booking"
                             label={t('care.switch')}

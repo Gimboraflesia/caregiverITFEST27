@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\ApplicationStatus;
 use App\Enums\BookingStatus;
 use App\Enums\CheckStatus;
+use App\Enums\PaymentStatus;
 use App\Enums\Role;
 use App\Models\Booking;
 use App\Models\Caregiver;
@@ -36,24 +37,26 @@ class DashboardController extends Controller
 
     private function seeker(User $user): Response
     {
-        $bookings = $user->bookings()->with('caregiver')->latest('id')->get();
+        $bookings = $user->bookings()->with(['caregiver', 'payment'])->withExists(['carePlan', 'reports', 'feedback'])->latest('id')->get();
         $live = $bookings->whereIn('status', [BookingStatus::Active, BookingStatus::Confirmed]);
         $current = $live->firstWhere('status', BookingStatus::Active) ?? $live->first() ?? $bookings->first();
-        $open = $bookings->filter(fn (Booking $b): bool => $b->status->isOpen())->modelKeys();
-        $has = fn (string $relation): bool => $user->bookings()->whereKey($open)->has($relation)->exists();
+        $open = $bookings->filter(fn (Booking $b): bool => $b->status->isOpen());
         $assessment = $user->assessment;
 
         return Inertia::render('dashboard/family', [
             'current' => $current ? BookingView::summary($current) : null,
+            'toPay' => $bookings->filter(fn (Booking $b): bool => $b->awaitsPayment() && $b->payment->status === PaymentStatus::Unpaid)
+                ->map(fn (Booking $b): array => $b->only(['id', 'recipient_name']))->values(),
             'reports' => $current ? $current->reports()->latest('report_date')->limit(10)->get()->map(CareRecord::report(...))->reverse()->values() : [],
             'counts' => ['live' => $live->count(), 'contacts' => $user->careContacts()->count()],
             'steps' => [
                 'assessment' => $assessment !== null,
                 'booking' => $bookings->isNotEmpty(),
-                'confirmed' => $open !== [],
-                'plan' => $has('carePlan'),
-                'report' => $has('reports'),
-                'feedback' => $has('feedback'),
+                'confirmed' => $open->isNotEmpty(),
+                'paid' => $open->contains(fn (Booking $b): bool => $b->careIsOpen()),
+                'plan' => $open->contains('care_plan_exists', true),
+                'report' => $open->contains('reports_exists', true),
+                'feedback' => $open->contains('feedback_exists', true),
             ],
             'assessment' => $assessment,
             'caregivers' => $assessment ? CaregiverView::listed() : [],
@@ -68,14 +71,14 @@ class DashboardController extends Controller
         }
 
         $today = Jakarta::today()->toDateString();
-        $bookings = $caregiver->bookings()->with(['caregiver', 'carePlan'])
+        $bookings = $caregiver->bookings()->with(['caregiver', 'carePlan', 'payment'])
             ->whereIn('status', [BookingStatus::Pending, BookingStatus::Confirmed, BookingStatus::Active])->oldest('start_date')->get();
 
         return Inertia::render('dashboard/caregiver', [
             'caregiver' => CaregiverView::passport($caregiver),
             'bookings' => $bookings->map(BookingView::summary(...)),
             'reportedToday' => $caregiver->bookings()->whereHas('reports', fn ($q) => $q->whereDate('report_date', $today))->pluck('id'),
-            'unreadPlans' => $bookings->filter(fn (Booking $b): bool => $b->status->isOpen() && $b->carePlan !== null && $b->carePlan->acknowledged_at === null)->values()->modelKeys(),
+            'unreadPlans' => $bookings->filter(fn (Booking $b): bool => $b->careIsOpen() && $b->carePlan !== null && $b->carePlan->acknowledged_at === null)->values()->modelKeys(),
         ]);
     }
 

@@ -3,9 +3,12 @@
 namespace Tests;
 
 use App\Enums\BookingStatus;
+use App\Enums\PaymentMethod;
+use App\Enums\PaymentStatus;
 use App\Models\Booking;
 use App\Models\Caregiver;
 use App\Models\User;
+use App\Support\Jakarta;
 use Database\Seeders\ReferenceSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
@@ -24,9 +27,28 @@ abstract class TestCase extends BaseTestCase
         $this->withoutVite();
     }
 
-    protected function booking(BookingStatus $status = BookingStatus::Confirmed): Booking
+    /** Pemesanan yang sudah lunas, kecuali diminta sebaliknya. */
+    protected function booking(BookingStatus $status = BookingStatus::Confirmed, bool $paid = true): Booking
     {
-        return Booking::factory()->create(['status' => $status]);
+        $booking = Booking::factory()->create(['status' => $status]);
+        if ($paid) {
+            $booking->payment()->update(['status' => PaymentStatus::Paid, 'method' => PaymentMethod::Transfer, 'paid_at' => now()]);
+        }
+
+        return $booking;
+    }
+
+    /** Keluarga yang sudah mengisi kebutuhan, jadi siap memesan. */
+    protected function familyWithNeeds(string $recipient = 'Pak Hartono'): User
+    {
+        $user = User::factory()->createOne();
+        $user->assessment()->create([
+            'category_id' => 'elderly', 'recipient_name' => $recipient, 'recipient_age' => 78, 'relation' => 'parent', 'needs' => ['meals'],
+            'days' => ['mon', 'wed'], 'shifts' => ['morning'], 'start_time' => '07:30', 'hours' => 4, 'weeks' => 3,
+            'start_date' => Jakarta::today()->addDay()->toDateString(), 'budget_max' => 0,
+        ]);
+
+        return $user;
     }
 
     protected function caregiverOf(Booking $booking): User

@@ -1,5 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
-import { ArrowLeft, Award, Check, Quote, X } from 'lucide-react';
+import { Award, Check, Quote, X } from 'lucide-react';
 import { AvailabilityGrid } from '@/components/care/availability-grid';
 import {
     CaregiverPortrait,
@@ -26,7 +26,7 @@ export default function CaregiverPassport({ caregiver: c, assessment }: Props) {
     const match = assessment && scoreMatch(c, toRequest(assessment));
     const actions = isFamily && c.listed && (
         <div className="flex flex-wrap gap-2">
-            <Button asChild size="lg">
+            <Button asChild size="lg" className="max-lg:hidden">
                 <Link href={create(c.id)}>{t('book.short')}</Link>
             </Button>
             <CompareButton id={c.id} />
@@ -34,37 +34,35 @@ export default function CaregiverPassport({ caregiver: c, assessment }: Props) {
     );
 
     return (
-        <Page bare title={c.display_name}>
-            <Button asChild variant="ghost" className="justify-self-start">
-                <Link href={index()} viewTransition>
-                    <ArrowLeft aria-hidden />
-                    {t('passport.back')}
-                </Link>
-            </Button>
+        <Page
+            bare
+            title={c.display_name}
+            back={{ href: index(), label: t('passport.back') }}
+        >
             {!c.listed && <Notice tone="warn">{t('passport.unlisted')}</Notice>}
             <Panel className="relative isolate flex flex-wrap items-center gap-x-10 gap-y-6 overflow-hidden rounded-4xl md:p-8">
                 <span
                     aria-hidden
-                    className="absolute inset-y-0 left-0 -z-10 w-1/2 rounded-r-full bg-secondary max-sm:h-52 max-sm:w-full max-sm:rounded-t-none max-sm:rounded-b-[50%] sm:w-52"
+                    className="absolute inset-y-0 left-0 -z-10 w-1/2 rounded-r-full bg-secondary max-sm:h-40 max-sm:w-full max-sm:rounded-t-none max-sm:rounded-b-[50%] sm:w-52"
                 />
                 <CaregiverPortrait
                     caregiver={c}
                     match={match}
-                    className="h-64 w-52 max-sm:mx-auto"
-                    bloomClass="-right-10 -bottom-3 size-32"
+                    className="h-64 w-52 max-sm:mx-auto max-sm:h-48 max-sm:w-40"
+                    bloomClass="-right-10 -bottom-3 size-32 max-sm:size-26"
                 />
-                <div className="grid min-w-0 flex-1 basis-64 gap-3">
-                    <h1 className="text-4xl font-extrabold tracking-tight md:text-5xl">
+                <div className="grid min-w-0 flex-1 basis-64 gap-3 max-sm:justify-items-center max-sm:text-center">
+                    <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl">
                         {c.display_name}
                     </h1>
-                    <p className="max-w-lg text-lg text-pretty text-muted-foreground">
+                    <p className="max-w-lg text-pretty text-muted-foreground sm:text-lg">
                         {c.headline}
                     </p>
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 max-sm:justify-center">
                         <Stars value={c.rating} reviews={c.reviews} />
                         <VerifyBadge caregiver={c} />
                     </div>
-                    <p>
+                    <p className={actions ? 'max-lg:hidden' : undefined}>
                         <span className="text-4xl font-extrabold tracking-tight tabular-nums">
                             {money(c.rate)}
                         </span>{' '}
@@ -279,7 +277,23 @@ export default function CaregiverPassport({ caregiver: c, assessment }: Props) {
                     {t('passport.demo')}
                 </p>
             )}
-            <CompareBar />
+            {actions && <div aria-hidden className="h-12 lg:hidden" />}
+            {actions && (
+                <div className="fixed inset-x-4 bottom-26 z-30 mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl bg-card p-2.5 pl-4 shadow-float lg:hidden print:hidden">
+                    <p className="grid leading-tight">
+                        <span className="text-lg font-extrabold tabular-nums">
+                            {money(c.rate)}
+                        </span>
+                        <span className="text-xs text-muted-foreground">
+                            {t('unit.perHour')}
+                        </span>
+                    </p>
+                    <Button asChild className="flex-1">
+                        <Link href={create(c.id)}>{t('book.short')}</Link>
+                    </Button>
+                </div>
+            )}
+            <CompareBar raised={Boolean(actions)} />
         </Page>
     );
 }

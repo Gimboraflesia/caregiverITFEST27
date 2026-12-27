@@ -1,5 +1,5 @@
-import { Link, useForm, usePage, usePoll } from '@inertiajs/react';
-import { ArrowLeft, SendHorizontal } from 'lucide-react';
+import { useForm, usePage, usePoll } from '@inertiajs/react';
+import { SendHorizontal } from 'lucide-react';
 import { Fragment, useEffect, useRef } from 'react';
 import InputError from '@/components/input-error';
 import { Page, Photo } from '@/components/care/ui';
@@ -37,7 +37,7 @@ export default function Chat({
     const last = messages.at(-1)?.id;
 
     // Berhenti sendiri saat tab disembunyikan.
-    usePoll(6000, { only: ['messages'] });
+    usePoll(6000, { only: ['messages', 'chats'] });
     useEffect(() => {
         log.current?.scrollTo({ top: log.current.scrollHeight });
     }, [last]);
@@ -55,14 +55,7 @@ export default function Chat({
         <Page
             title={t('chat.with', { name: other })}
             description={t('chat.about', { name: b.recipient_name })}
-            actions={
-                <Button asChild variant="ghost">
-                    <Link href={show(b.id)}>
-                        <ArrowLeft aria-hidden />
-                        {t('chat.back')}
-                    </Link>
-                </Button>
-            }
+            back={{ href: show(b.id), label: t('chat.back') }}
         >
             <div className="flex h-[calc(100dvh-24rem)] min-h-72 flex-col overflow-hidden rounded-4xl bg-card shadow-card lg:h-[70dvh] lg:min-h-96">
                 <div className="flex items-center gap-3 border-b p-3 md:px-6">

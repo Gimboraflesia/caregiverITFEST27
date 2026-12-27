@@ -43,7 +43,7 @@ class ProfileController extends Controller
 
         return Inertia::render('caregiver/schedule', [
             'availability' => (object) $caregiver->availability,
-            'bookings' => $caregiver->bookings()->with('caregiver')->whereIn('status', [BookingStatus::Pending, BookingStatus::Confirmed, BookingStatus::Active])
+            'bookings' => $caregiver->bookings()->with(['caregiver', 'payment'])->whereIn('status', [BookingStatus::Pending, BookingStatus::Confirmed, BookingStatus::Active])
                 ->get()->map(BookingView::summary(...)),
         ]);
     }

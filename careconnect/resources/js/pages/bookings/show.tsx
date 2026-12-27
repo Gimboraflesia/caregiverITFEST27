@@ -1,11 +1,12 @@
 import { Link, useForm, usePage } from '@inertiajs/react';
 import {
-    ArrowLeft,
+    Lock,
     MessagesSquare,
     NotebookPen,
     Star,
     TriangleAlert,
 } from 'lucide-react';
+import { useState } from 'react';
 import { ActionDialog } from '@/components/care/action-dialog';
 import { Choices } from '@/components/care/form';
 import { Journey } from '@/components/care/journey';
@@ -15,7 +16,8 @@ import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { useReference } from '@/hooks/use-reference';
 import { useI18n } from '@/i18n';
-import { addDays, nextStatuses } from '@/lib/booking';
+import { addDays, awaitsPayment, nextStatuses } from '@/lib/booking';
+import { visitTime } from '@/lib/schedule';
 import type { BookingDetail } from '@/lib/types';
 import { feedback, safety } from '@/routes';
 import { care, chat, index, status } from '@/routes/bookings';
@@ -23,10 +25,20 @@ import { cash, store as pay } from '@/routes/bookings/payment';
 
 const METHODS = ['transfer', 'ewallet', 'cash'] as const;
 
+/** Selama belum lunas, panel ini menjadi tahap tersendiri dengan penjelasan untuk tiap peran. */
 function Payment({ booking: b }: { booking: BookingDetail }) {
     const { t, money, dateTime } = useI18n();
+    const role = usePage().props.auth.user!.role;
     const { payment: p, can } = b;
+    const waiting = awaitsPayment(b);
     const form = useForm({ method: 'transfer' as (typeof METHODS)[number] });
+    const [changing, setChanging] = useState(false);
+    // Tunai butuh pendamping yang bisa mengonfirmasi, dan tidak ditawarkan lagi saat mengganti cara bayar.
+    const methods = METHODS.filter(
+        (m) =>
+            m !== 'cash' || (p.status === 'unpaid' && b.caregiver.has_account),
+    );
+    const showForm = can.pay && (p.status === 'unpaid' || changing);
     const tone =
         p.status === 'paid'
             ? 'good'
@@ -35,12 +47,23 @@ function Payment({ booking: b }: { booking: BookingDetail }) {
               : 'neutral';
 
     return (
-        <div className="drop-shadow-[0_12px_18px_rgb(6_95_91/0.16)]">
+        <div className="drop-shadow-[0_12px_18px_rgb(122_62_20/0.16)]">
             <Panel
-                title={t('pay.title')}
+                id="payment"
+                title={t(waiting ? 'pay.stage' : 'pay.title')}
                 aside={<Badge tone={tone}>{t(`pay.status.${p.status}`)}</Badge>}
                 className="rounded-b-none pb-8 shadow-none receipt-edge md:pb-9"
             >
+                {waiting && (
+                    <p className="mb-5 max-w-prose">
+                        {t(
+                            `pay.next.${role}.${p.status as 'unpaid' | 'cash_due'}`,
+                            {
+                                name: b.caregiver.display_name,
+                            },
+                        )}
+                    </p>
+                )}
                 <p className="text-sm text-muted-foreground">
                     {t('pay.rateRow', {
                         rate: money(b.rate),
@@ -60,19 +83,34 @@ function Payment({ booking: b }: { booking: BookingDetail }) {
                         ]}
                     />
                 )}
-                {p.status === 'unpaid' && can.pay && (
+                {p.status === 'cash_due' && can.pay && !changing && (
+                    <Button
+                        variant="outline"
+                        className="mt-4"
+                        onClick={() => {
+                            form.setData('method', 'transfer');
+                            setChanging(true);
+                        }}
+                    >
+                        {t('pay.change')}
+                    </Button>
+                )}
+                {showForm && (
                     <form
-                        className="grid gap-4"
+                        className="grid gap-4 not-first:mt-4"
                         onSubmit={(e) => {
                             e.preventDefault();
-                            form.submit(pay(b.id), { preserveScroll: true });
+                            form.submit(pay(b.id), {
+                                preserveScroll: true,
+                                onSuccess: () => setChanging(false),
+                            });
                         }}
                     >
                         <Choices
                             name="method"
                             label={t('pay.method')}
                             multiple={false}
-                            options={METHODS.map((m) => ({
+                            options={methods.map((m) => ({
                                 value: m,
                                 label: t(`pay.method.${m}`),
                             }))}
@@ -85,10 +123,14 @@ function Payment({ booking: b }: { booking: BookingDetail }) {
                         <Button
                             type="submit"
                             disabled={form.processing}
-                            className="justify-self-start"
+                            className="sm:justify-self-start"
                         >
                             {form.processing && <Spinner />}
-                            {t('pay.submit')}
+                            {t(
+                                form.data.method === 'cash'
+                                    ? 'pay.submitCash'
+                                    : 'pay.submit',
+                            )}
                         </Button>
                     </form>
                 )}
@@ -120,27 +162,22 @@ export default function BookingPage({
     booking: BookingDetail;
 }) {
     const { t, date, dateTime, list } = useI18n();
-    const { areaName, categoryName } = useReference();
+    const { areaName, categoryName, needName } = useReference();
     const role = usePage().props.auth.user!.role;
     const isFamily = role === 'seeker';
-    const next = nextStatuses(role, b.status);
+    const paid = b.payment.status === 'paid';
+    const next = nextStatuses(role, b.status, paid);
+    const waiting = awaitsPayment(b);
 
     return (
         <Page
             title={t('booking.title', { name: b.recipient_name })}
             description={
                 <span className="flex flex-wrap items-center gap-3">
-                    <StatusBadge status={b.status} /> {b.code}
+                    <StatusBadge booking={b} /> {b.code}
                 </span>
             }
-            actions={
-                <Button asChild variant="ghost">
-                    <Link href={index()}>
-                        <ArrowLeft aria-hidden />
-                        {t('bookings.back')}
-                    </Link>
-                </Button>
-            }
+            back={{ href: index(), label: t('bookings.back') }}
         >
             {b.status === 'pending' && isFamily && (
                 <Notice>
@@ -148,8 +185,28 @@ export default function BookingPage({
                     {!b.caregiver.has_account && ` ${t('booking.noAccount')}`}
                 </Notice>
             )}
-            <Journey status={b.status} events={b.events} />
-            <div className="flex flex-wrap gap-2">
+            <Journey booking={b} />
+            {waiting && <Payment booking={b} />}
+            <div className="button-row">
+                {waiting && role !== 'admin' && (
+                    <div className="grid gap-1.5">
+                        <Button
+                            type="button"
+                            aria-disabled
+                            aria-describedby="chat-locked"
+                            className="cursor-not-allowed opacity-50"
+                        >
+                            <Lock aria-hidden />
+                            {t('booking.chat')}
+                        </Button>
+                        <p
+                            id="chat-locked"
+                            className="text-sm text-muted-foreground"
+                        >
+                            {t('booking.chatLocked')}
+                        </p>
+                    </div>
+                )}
                 {b.can.message && (
                     <Button asChild>
                         <Link href={chat(b.id)}>
@@ -198,6 +255,24 @@ export default function BookingPage({
                                     categoryName(b.category_id),
                                 ],
                                 [
+                                    t('booking.age'),
+                                    b.recipient_age !== null &&
+                                        t('unit.years', {
+                                            count: b.recipient_age,
+                                        }),
+                                ],
+                                [
+                                    t('factor.needs'),
+                                    b.needs &&
+                                        list(
+                                            b.needs.map((id) =>
+                                                id === 'other'
+                                                    ? (b.recovery_other ?? '')
+                                                    : needName(id),
+                                            ),
+                                        ),
+                                ],
+                                [
                                     t('booking.schedule'),
                                     <>
                                         {t('booking.range', {
@@ -212,10 +287,7 @@ export default function BookingPage({
                                         <br />
                                         {list(b.days.map((d) => t(`day.${d}`)))}
                                         <br />
-                                        {t('booking.time', {
-                                            time: b.start_time,
-                                            hours: b.hours,
-                                        })}
+                                        {t('booking.time', visitTime(b))}
                                     </>,
                                 ],
                                 [t('factor.location'), areaName(b.area_id)],
@@ -264,10 +336,10 @@ export default function BookingPage({
                         </ol>
                     </Panel>
                 </div>
-                <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
+                <div className="grid grid-cols-[minmax(0,1fr)] gap-6 max-lg:-order-1">
                     {next.length > 0 && (
                         <Panel title={t('booking.status')}>
-                            <div className="flex flex-wrap gap-2">
+                            <div className="button-row">
                                 {next.map((to) => {
                                     const negative =
                                         to === 'declined' || to === 'cancelled';
@@ -295,7 +367,7 @@ export default function BookingPage({
                             </div>
                         </Panel>
                     )}
-                    <Payment booking={b} />
+                    {!waiting && <Payment booking={b} />}
                 </div>
             </div>
         </Page>

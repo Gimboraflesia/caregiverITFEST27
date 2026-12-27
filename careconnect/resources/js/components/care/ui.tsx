@@ -1,8 +1,20 @@
 import { Head, Link } from '@inertiajs/react';
 import type { LucideIcon } from 'lucide-react';
-import { CircleCheck, Info, Star, TriangleAlert } from 'lucide-react';
-import { useState, type ComponentProps, type ReactNode } from 'react';
-import { CloudDoodle, HeartDoodle } from '@/components/doodles';
+import {
+    ArrowLeft,
+    CircleCheck,
+    Info,
+    Star,
+    TriangleAlert,
+} from 'lucide-react';
+import {
+    useEffect,
+    useRef,
+    useState,
+    type ComponentProps,
+    type ReactNode,
+} from 'react';
+import { Arcs } from '@/components/doodles';
 import { useI18n } from '@/i18n';
 import type { Paginated } from '@/lib/types';
 import { cn } from '@/lib/utils';
@@ -11,16 +23,32 @@ export type Tone = 'neutral' | 'brand' | 'good' | 'warn' | 'bad';
 
 const TONES: Record<Tone, string> = {
     neutral: 'bg-muted text-foreground',
-    brand: 'bg-primary/10 text-primary',
+    brand: 'bg-teal-soft text-teal',
     good: 'bg-emerald-50 text-emerald-800',
     warn: 'bg-amber-50 text-amber-900',
     bad: 'bg-red-50 text-red-800',
 };
 
+type LinkTarget = ComponentProps<typeof Link>['href'];
+
+/** Tautan kembali di atas judul halaman. */
+export function BackLink({ href, label }: { href: LinkTarget; label: string }) {
+    return (
+        <Link
+            href={href}
+            className="-my-2 -ml-2 inline-flex min-h-11 items-center gap-1.5 justify-self-start rounded-full px-2 text-sm font-bold text-primary hover:underline focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none print:hidden"
+        >
+            <ArrowLeft className="size-4" aria-hidden />
+            {label}
+        </Link>
+    );
+}
+
 /** Bingkai isi setiap halaman dalam: judul tab, judul halaman, dan tombol utamanya. */
 export function Page({
     title,
     description,
+    back,
     actions,
     banner = false,
     bare = false,
@@ -28,6 +56,7 @@ export function Page({
 }: {
     title: string;
     description?: ReactNode;
+    back?: ComponentProps<typeof BackLink>;
     actions?: ReactNode;
     /** Kepala halaman berupa panel teal, untuk dasbor. */
     banner?: boolean;
@@ -36,22 +65,19 @@ export function Page({
     children: ReactNode;
 }) {
     return (
-        <div className="mx-auto grid w-full max-w-6xl page-enter grid-cols-[minmax(0,1fr)] gap-6 p-4 pb-48 sm:px-6 lg:pb-28 print:p-0">
+        <div className="mx-auto grid w-full max-w-6xl page-enter grid-cols-[minmax(0,1fr)] content-start gap-5 p-4 pb-32 sm:gap-6 sm:px-6 lg:pb-28 print:p-0">
             <Head title={title} />
+            {back && <BackLink {...back} />}
             {!bare && (
                 <header
                     className={cn(
                         'flex flex-wrap items-end justify-between gap-4',
                         banner &&
-                            'relative isolate items-center overflow-hidden rounded-3xl bg-brand p-6 text-primary-foreground shadow-lift md:p-9',
+                            'relative isolate items-center overflow-hidden rounded-3xl bg-brand p-5 text-primary-foreground shadow-lift sm:p-6 md:p-9',
                     )}
                 >
                     {banner && (
-                        <>
-                            <CloudDoodle className="absolute -top-2 right-1/3 -z-10 w-28 text-white/25" />
-                            <CloudDoodle className="absolute right-4 -bottom-5 -z-10 w-40 text-white/20" />
-                            <HeartDoodle className="absolute top-5 right-6 -z-10 w-9 rotate-12 text-coral max-sm:opacity-60 sm:top-auto sm:right-[42%] sm:bottom-5" />
-                        </>
+                        <Arcs className="absolute right-0 bottom-0 -z-10 h-[190%] text-white/20" />
                     )}
                     <div className="grid max-w-2xl gap-1.5">
                         <h1 className="text-2xl font-extrabold tracking-tight text-balance md:text-3xl">
@@ -72,7 +98,7 @@ export function Page({
                     {actions && (
                         <div
                             className={cn(
-                                'flex flex-wrap gap-2 print:hidden',
+                                'button-row max-sm:w-full print:hidden',
                                 banner &&
                                     '*:border-0 *:bg-white *:bg-none *:text-foreground *:shadow-tile *:hover:bg-secondary',
                             )}
@@ -100,7 +126,7 @@ export function Panel({
     return (
         <section
             className={cn(
-                'min-w-0 rounded-2xl bg-card p-5 text-card-foreground shadow-card md:p-6',
+                'min-w-0 rounded-2xl bg-card p-4 text-card-foreground shadow-card sm:p-5 md:p-6',
                 className,
             )}
             {...props}
@@ -219,7 +245,7 @@ export function Stat({
 export type Tab = {
     key: string;
     label: string;
-    href: ComponentProps<typeof Link>['href'];
+    href: LinkTarget;
     count?: number;
 };
 
@@ -233,11 +259,25 @@ export function LinkTabs({
     active: string;
     label: string;
 }) {
+    const row = useRef<HTMLUListElement>(null);
+
+    // Di HP tabnya satu baris yang bisa digeser; tab aktif selalu dibawa ke dalam layar.
+    useEffect(() => {
+        const list = row.current;
+        const tab = list?.querySelector<HTMLElement>('[aria-current]');
+        if (!list || !tab) return;
+        const shift =
+            tab.getBoundingClientRect().left -
+            list.getBoundingClientRect().left -
+            (list.clientWidth - tab.offsetWidth) / 2;
+        list.scrollBy({ left: shift });
+    }, [active]);
+
     return (
         <nav aria-label={label} className="print:hidden">
-            <ul className="flex flex-wrap gap-2">
+            <ul ref={row} className="swipe-row">
                 {tabs.map((tab) => (
-                    <li key={tab.key}>
+                    <li key={tab.key} className="shrink-0">
                         <Link
                             href={tab.href}
                             preserveScroll
@@ -264,13 +304,16 @@ export function LinkTabs({
 /** Pasangan nama dan isi. Baris yang isinya kosong tidak ditampilkan. */
 export function Facts({ rows }: { rows: [string, ReactNode][] }) {
     return (
-        <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-[10rem_minmax(0,1fr)]">
+        <dl className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-4 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-x-6 sm:gap-y-3">
             {rows
-                .filter(([, value]) => value !== '' && value != null)
+                .filter(
+                    ([, value]) =>
+                        value !== '' && value !== false && value != null,
+                )
                 .map(([label, value]) => (
                     <div
                         key={label}
-                        className="grid gap-0.5 sm:col-span-2 sm:grid-cols-subgrid"
+                        className="col-span-2 grid grid-cols-subgrid max-sm:border-b max-sm:py-2.5 max-sm:first:pt-0 max-sm:last:border-0 max-sm:last:pb-0"
                     >
                         <dt className="text-sm text-muted-foreground">
                             {label}
@@ -291,16 +334,24 @@ export function Photo({
     src?: string;
     className?: string;
 }) {
-    const [failed, setFailed] = useState(false);
+    const [state, setState] = useState<'loading' | 'ready' | 'failed'>(
+        'loading',
+    );
     const box = cn('size-12 shrink-0 rounded-full', className);
 
-    return src && !failed ? (
+    return src && state !== 'failed' ? (
         <img
             src={src}
             alt=""
             loading="lazy"
-            onError={() => setFailed(true)}
-            className={cn('bg-muted object-cover', box)}
+            decoding="async"
+            onLoad={() => setState('ready')}
+            onError={() => setState('failed')}
+            className={cn(
+                'object-cover',
+                state === 'loading' ? 'animate-pulse bone' : 'bg-muted',
+                box,
+            )}
         />
     ) : (
         <span

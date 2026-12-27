@@ -36,8 +36,8 @@ export function BookingRow({ booking: b }: { booking: Booking }) {
                     {list(b.days.map((d) => t(`day.${d}`)))}
                 </p>
             </div>
-            <div className="grid justify-items-start gap-1.5 sm:justify-items-end">
-                <StatusBadge status={b.status} />
+            <div className="flex w-full items-center justify-between gap-1.5 border-t pt-3 sm:grid sm:w-auto sm:justify-items-end sm:border-0 sm:pt-0">
+                <StatusBadge booking={b} />
                 <span className="text-sm font-semibold tabular-nums">
                     {money(b.est_cost)}
                 </span>

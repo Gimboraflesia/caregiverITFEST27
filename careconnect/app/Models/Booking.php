@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\BookingStatus;
+use App\Enums\PaymentStatus;
 use App\Enums\Role;
 use Database\Factories\BookingFactory;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
@@ -26,6 +27,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon $start_date
  * @property BookingStatus $status
  * @property list<string> $days
+ * @property list<string>|null $needs
  * @property-read string $code
  * @property-read User $seeker
  * @property-read Caregiver $caregiver
@@ -43,7 +45,7 @@ class Booking extends Model
     /** @return array<string, string> */
     protected function casts(): array
     {
-        return ['status' => BookingStatus::class, 'days' => 'array', 'start_date' => 'date:Y-m-d'];
+        return ['status' => BookingStatus::class, 'days' => 'array', 'needs' => 'array', 'start_date' => 'date:Y-m-d'];
     }
 
     public function getCodeAttribute(): string
@@ -60,6 +62,29 @@ class Booking extends Model
             Role::Seeker => $query->where('seeker_id', $user->id),
             Role::Caregiver => $query->where('caregiver_id', $user->caregiver?->id),
         };
+    }
+
+    /**
+     * Chat, rencana, laporan, dan serah terima baru terbuka setelah lunas. Perawatan yang sudah
+     * berjalan atau selesai tidak ikut terkunci.
+     */
+    public function careIsOpen(): bool
+    {
+        return $this->status->isOpen() && ! $this->awaitsPayment();
+    }
+
+    public function awaitsPayment(): bool
+    {
+        return $this->status === BookingStatus::Confirmed && $this->payment->status !== PaymentStatus::Paid;
+    }
+
+    /** @param  Builder<self>  $query */
+    #[Scope]
+    protected function whereCareIsOpen(Builder $query): void
+    {
+        $query->where(fn (Builder $q) => $q->whereIn('status', [BookingStatus::Active, BookingStatus::Completed])
+            ->orWhere(fn (Builder $q) => $q->where('status', BookingStatus::Confirmed)
+                ->whereHas('payment', fn (Builder $p) => $p->where('status', PaymentStatus::Paid))));
     }
 
     /** Posisi pengguna di booking ini. Admin tidak termasuk salah satu pihak. */

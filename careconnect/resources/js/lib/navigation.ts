@@ -36,13 +36,13 @@ import { index as caregivers } from '@/routes/caregivers';
 export type NavItem = {
     href: { url: string; method: 'get' };
     label: TextKey;
-    /** Nama pendek untuk navbar. */
+    /** Nama pendek untuk bar bawah. */
     tab?: TextKey;
     icon: LucideIcon;
 };
 
-/** Jumlah menu yang tampil langsung. Sisanya masuk ke "Lainnya", jadi totalnya lima. */
-export const TAB_COUNT = 4;
+/** Jumlah menu di bar bawah HP. Menu lengkapnya ada di menu samping. */
+export const TAB_COUNT = 5;
 
 /** Menu tiap peran, urut dari yang paling sering dipakai. */
 export const NAVIGATION: Record<Role, NavItem[]> = {
@@ -61,7 +61,12 @@ export const NAVIGATION: Record<Role, NavItem[]> = {
             icon: CalendarDays,
         },
         { href: care(), label: 'menu.care', icon: NotebookPen },
-        { href: assessment(), label: 'menu.assessment', icon: ClipboardList },
+        {
+            href: assessment(),
+            label: 'menu.assessment',
+            tab: 'nav.needs',
+            icon: ClipboardList,
+        },
         { href: matches(), label: 'menu.matches', icon: Sparkles },
         { href: compare(), label: 'menu.compare', icon: GitCompare },
         { href: contacts(), label: 'menu.contacts', icon: Users },
@@ -85,6 +90,7 @@ export const NAVIGATION: Record<Role, NavItem[]> = {
         {
             href: caregiver.profile(),
             label: 'menu.caregiverProfile',
+            tab: 'nav.profile',
             icon: UserRound,
         },
         {

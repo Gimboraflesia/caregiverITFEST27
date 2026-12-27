@@ -15,6 +15,7 @@ class BookingView
         return [
             ...$booking->only(['id', 'code', 'seeker_name', 'recipient_name', 'category_id', 'start_date', 'days', 'shift', 'start_time', 'hours', 'weeks', 'area_id', 'est_cost', 'status', 'created_at']),
             'start_date' => $booking->start_date->toDateString(),
+            'payment_status' => $booking->payment->status,
             'caregiver' => [
                 ...$booking->caregiver->only(['id', 'display_name', 'photo_url']),
                 'has_account' => $booking->caregiver->user_id !== null,
@@ -29,14 +30,14 @@ class BookingView
 
         return [
             ...self::summary($booking),
-            ...$booking->only(['seeker_phone', 'address', 'notes', 'rate']),
+            ...$booking->only(['seeker_phone', 'address', 'notes', 'rate', 'recipient_age', 'needs', 'recovery_other']),
             'payment' => $booking->payment->only(['status', 'method', 'reference', 'paid_at']),
             'events' => $booking->events()->latest('id')->get(['id', 'status', 'actor_name', 'note', 'created_at']),
             'can' => [
                 'message' => $gate->allows('message', $booking),
                 'pay' => $gate->allows('pay', $booking),
                 'confirmCash' => $gate->allows('confirmCash', $booking),
-                'readCare' => $gate->allows('readCare', $booking) && $booking->status->isOpen(),
+                'readCare' => $gate->allows('readCare', $booking) && $booking->careIsOpen(),
                 'giveFeedback' => $gate->allows('giveFeedback', $booking) && $booking->feedback()->doesntExist(),
             ],
         ];

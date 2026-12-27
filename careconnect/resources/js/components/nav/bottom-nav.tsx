@@ -27,7 +27,7 @@ export function BottomNav({
     return (
         <nav
             aria-label={label}
-            className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 mx-auto max-w-md rounded-[1.75rem] border border-white/80 bg-background/92 px-1 shadow-float backdrop-blur-xl lg:hidden print:hidden"
+            className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 mx-auto max-w-md rounded-[1.75rem] border border-white/80 bg-background/97 px-1 shadow-float lg:hidden print:hidden"
         >
             <ul className="relative flex">
                 <li

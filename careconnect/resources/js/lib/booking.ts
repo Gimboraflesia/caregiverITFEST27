@@ -1,4 +1,4 @@
-import type { BookingStatus, Role, Weekday } from './types.ts';
+import type { Booking, BookingStatus, Role, Weekday } from './types.ts';
 
 /** Aturan yang sama ditegakkan di server oleh App\Enums\BookingStatus. Ini hanya untuk menampilkan tombol. */
 const TRANSITIONS: Record<
@@ -21,17 +21,29 @@ const ALL: BookingStatus[] = [
     'cancelled',
 ];
 
+const isRunning = (status: BookingStatus) =>
+    status === 'active' || status === 'completed';
+
+/** Perawatan baru bisa dimulai setelah lunas. */
 export const nextStatuses = (
     role: Role,
     status: BookingStatus,
+    paid = true,
 ): BookingStatus[] =>
-    role === 'admin'
+    (role === 'admin'
         ? ALL.filter((s) => s !== status)
-        : (TRANSITIONS[role][status] ?? []);
+        : (TRANSITIONS[role][status] ?? [])
+    ).filter((to) => paid || isRunning(status) || !isRunning(to));
 
-/** Chat, pembayaran, dan rencana perawatan terbuka setelah booking diterima. */
-export const isOpen = (status: BookingStatus) =>
-    status === 'confirmed' || status === 'active' || status === 'completed';
+type Payable = Pick<Booking, 'status' | 'payment_status'>;
+
+/** Sudah diterima, tetapi belum lunas. */
+export const awaitsPayment = (b: Payable) =>
+    b.status === 'confirmed' && b.payment_status !== 'paid';
+
+/** Rencana dan laporan terbuka setelah pemesanan diterima dan lunas. */
+export const careIsOpen = (b: Payable) =>
+    isRunning(b.status) || (b.status === 'confirmed' && !awaitsPayment(b));
 
 export const estimateCost = (b: {
     rate: number;

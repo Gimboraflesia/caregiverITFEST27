@@ -27,10 +27,13 @@ class CareController extends Controller
             : Inertia::render('care/empty');
     }
 
-    public function show(Request $request, Booking $booking): Response
+    public function show(Request $request, Booking $booking): Response|RedirectResponse
     {
         Gate::authorize('readCare', $booking);
         abort_unless($booking->status->isOpen(), 404);
+        if ($booking->awaitsPayment()) {
+            return redirect()->route('bookings.show', $booking);
+        }
         $user = $request->user();
 
         return Inertia::render('care/show', [
@@ -53,7 +56,7 @@ class CareController extends Controller
     {
         $order = [BookingStatus::Active->value => 0, BookingStatus::Confirmed->value => 1, BookingStatus::Completed->value => 2];
 
-        return Booking::query()->visibleTo($user)->whereIn('status', BookingStatus::open())->with('caregiver')->latest('id')->get()
+        return Booking::query()->visibleTo($user)->whereCareIsOpen()->with('caregiver')->latest('id')->get()
             ->sortBy(fn (Booking $b): int => $order[$b->status->value] ?? 3)->values();
     }
 }

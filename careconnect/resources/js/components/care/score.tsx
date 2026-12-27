@@ -104,7 +104,7 @@ export function ScoreDetail({
             <ScoreBloom
                 match={match}
                 active={active}
-                className="mx-auto size-48 sm:size-56"
+                className="mx-auto size-44 sm:size-56"
             />
             <ScoreBreakdown match={match} onActive={setActive} />
         </div>
@@ -171,10 +171,17 @@ export function ScoreReasons({
     gaps?: number;
 }) {
     const reason = useReason();
-    const row = (f: Factor, ok: boolean) => {
+    const row = (f: Factor, ok: boolean, index: number) => {
         const Icon = ok ? CircleCheck : CircleAlert;
         return (
-            <li key={f.key} className="flex gap-2 text-sm">
+            <li
+                key={f.key}
+                className={cn(
+                    'flex gap-2 text-sm',
+                    // Di HP cukup satu kelebihan dan satu catatan; sisanya ada di rincian nilai.
+                    index > 0 && 'max-sm:hidden',
+                )}
+            >
                 <Icon
                     aria-hidden
                     className={cn(
@@ -188,8 +195,8 @@ export function ScoreReasons({
     };
     return (
         <ul className="grid gap-1.5">
-            {match.strengths.slice(0, good).map((f) => row(f, true))}
-            {match.gaps.slice(0, gaps).map((f) => row(f, false))}
+            {match.strengths.slice(0, good).map((f, i) => row(f, true, i))}
+            {match.gaps.slice(0, gaps).map((f, i) => row(f, false, i))}
         </ul>
     );
 }

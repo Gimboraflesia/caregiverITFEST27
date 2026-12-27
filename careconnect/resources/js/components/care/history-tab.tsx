@@ -155,7 +155,7 @@ export function HistoryTab({ booking, related, handovers }: CareProps) {
                 </div>
                 <Button
                     variant="outline"
-                    className="h-11"
+                    className="h-11 max-sm:w-full"
                     onClick={download}
                     disabled={!shown.length}
                 >
@@ -166,7 +166,7 @@ export function HistoryTab({ booking, related, handovers }: CareProps) {
             <div
                 role="group"
                 aria-label={t('history.filter')}
-                className="flex flex-wrap gap-2 print:hidden"
+                className="swipe-row print:hidden"
             >
                 {KINDS.map((k) => (
                     <button
@@ -174,7 +174,7 @@ export function HistoryTab({ booking, related, handovers }: CareProps) {
                         type="button"
                         aria-pressed={k === kind}
                         onClick={() => setKind(k)}
-                        className="min-h-11 rounded-full border bg-card px-4 text-sm font-semibold transition-colors hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none aria-pressed:border-transparent aria-pressed:bg-brand aria-pressed:text-primary-foreground aria-pressed:shadow-brand"
+                        className="min-h-11 shrink-0 rounded-full border bg-card px-4 text-sm font-semibold transition-colors hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none aria-pressed:border-transparent aria-pressed:bg-brand aria-pressed:text-primary-foreground aria-pressed:shadow-brand"
                     >
                         {t(`history.kind.${k}`)}
                     </button>

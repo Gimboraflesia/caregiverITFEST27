@@ -1,6 +1,7 @@
 import { Check } from 'lucide-react';
 import { SHIFT_SKY, ShiftIcon } from '@/components/care/shift';
 import { useI18n } from '@/i18n';
+import { shiftRange } from '@/lib/schedule';
 import {
     SHIFTS,
     WEEKDAYS,
@@ -44,6 +45,10 @@ export function AvailabilityGrid({
                                 className="mx-auto mb-1 size-5"
                             />
                             {t(`shift.${shift}`)}
+                            <span className="block font-medium text-muted-foreground tabular-nums">
+                                {shiftRange(shift).from.slice(0, 2)}–
+                                {shiftRange(shift).to.slice(0, 2)}
+                            </span>
                         </th>
                     ))}
                 </tr>

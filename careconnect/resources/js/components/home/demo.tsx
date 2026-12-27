@@ -28,13 +28,6 @@ const ROLES = [
         tone: 'bg-sunny-soft',
     },
 ] as const;
-const TOUR = [
-    'home.demo.tour1',
-    'home.demo.tour2',
-    'home.demo.tour3',
-    'home.demo.tour4',
-    'home.demo.tour5',
-] as const;
 
 export function Demo() {
     const { t } = useI18n();
@@ -42,7 +35,7 @@ export function Demo() {
     return (
         <section
             id="demo"
-            className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20"
+            className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
         >
             <SectionTitle
                 centered
@@ -54,21 +47,23 @@ export function Demo() {
                 {ROLES.map(({ key, email, icon: Icon, tone }) => (
                     <li key={key}>
                         <Card className="flex h-full card-lift flex-col items-start sm:p-7">
-                            <span
-                                className={cn(
-                                    'grid size-14 place-items-center rounded-2xl shadow-tile',
-                                    tone,
-                                )}
-                            >
-                                <Icon className="size-7" aria-hidden />
-                            </span>
-                            <h3 className="mt-5 text-xl font-extrabold">
-                                {t(key)}
-                            </h3>
+                            <div className="flex items-center gap-4 lg:grid">
+                                <span
+                                    className={cn(
+                                        'grid size-14 shrink-0 place-items-center rounded-2xl shadow-tile',
+                                        tone,
+                                    )}
+                                >
+                                    <Icon className="size-7" aria-hidden />
+                                </span>
+                                <h3 className="text-xl font-extrabold lg:mt-1">
+                                    {t(key)}
+                                </h3>
+                            </div>
                             <p className="mt-2 text-pretty text-muted-foreground">
                                 {t(`${key}Text`)}
                             </p>
-                            <p className="mt-4 mb-6 font-bold break-all">
+                            <p className="mt-3 mb-5 font-bold break-all">
                                 {email}
                             </p>
                             <Link
@@ -84,21 +79,6 @@ export function Demo() {
                     </li>
                 ))}
             </ul>
-            <div className="mt-8 rounded-3xl bg-shell p-6 sm:p-8">
-                <h3 className="text-xl font-extrabold">
-                    {t('home.demo.tour')}
-                </h3>
-                <ol className="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-5">
-                    {TOUR.map((key, index) => (
-                        <li key={key} className="flex gap-3 xl:flex-col">
-                            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary font-extrabold text-white">
-                                {index + 1}
-                            </span>
-                            <span className="text-pretty">{t(key)}</span>
-                        </li>
-                    ))}
-                </ol>
-            </div>
         </section>
     );
 }

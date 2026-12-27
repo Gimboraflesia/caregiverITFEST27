@@ -110,12 +110,14 @@ export default function Caregivers({ caregivers, assessment }: Props) {
                 aria-label={t('explore.filters')}
                 className="grid gap-4 rounded-2xl bg-card p-4 shadow-card md:p-5"
             >
-                <div className="grid grid-cols-[minmax(0,1fr)] items-end gap-3 sm:grid-cols-[minmax(0,1fr)_13rem_auto]">
-                    <TextField
-                        type="search"
-                        label={t('explore.search')}
-                        {...set('q')}
-                    />
+                <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3 max-[22rem]:grid-cols-[minmax(0,1fr)] sm:grid-cols-[minmax(0,1fr)_13rem_auto]">
+                    <div className="max-sm:col-span-full">
+                        <TextField
+                            type="search"
+                            label={t('explore.search')}
+                            {...set('q')}
+                        />
+                    </div>
                     <SelectField
                         name="sort"
                         label={t('explore.sort')}

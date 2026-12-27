@@ -13,7 +13,7 @@ export const SHIFT_SKY: Record<Shift, string> = {
     morning: 'bg-linear-to-b from-[#ffd9a0] to-[#fff0c2] text-foreground',
     afternoon: 'bg-linear-to-b from-[#8fd3ee] to-[#cdeffa] text-foreground',
     evening: 'bg-linear-to-b from-[#c9a5ee] to-[#ffc3a6] text-foreground',
-    night: 'bg-linear-to-b from-[#0c1b3a] to-[#33457f] text-white',
+    night: 'bg-linear-to-b from-[#2f1d3d] to-[#6b4470] text-white',
 };
 const ICONS: Record<Shift, LucideIcon> = {
     morning: Sunrise,

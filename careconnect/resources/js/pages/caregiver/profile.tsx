@@ -1,6 +1,7 @@
 import { Link, router, useForm, usePage } from '@inertiajs/react';
 import { ExternalLink } from 'lucide-react';
 import { AreaField, Choices, TextField } from '@/components/care/form';
+import { NeedChoices } from '@/components/care/need-choices';
 import { RowsField } from '@/components/care/rows-field';
 import { CheckBadge } from '@/components/care/status';
 import { LinkTabs, Notice, Page, Panel } from '@/components/care/ui';
@@ -30,8 +31,7 @@ export default function CaregiverProfile({
     caregiver: Passport;
 }) {
     const { t } = useI18n();
-    const { activeCategories, needs, areas, categoryName, needName } =
-        useReference();
+    const { activeCategories, areas, categoryName } = useReference();
     const wanted = new URLSearchParams(usePage().url.split('?')[1]).get('tab');
     const tab = TABS.find((key) => key === wanted) ?? 'profile';
     const form = useForm({
@@ -232,13 +232,9 @@ export default function CaregiverProfile({
                                         }
                                         error={errors.categories}
                                     />
-                                    <Choices
+                                    <NeedChoices
                                         name="skills"
                                         label={t('field.skills')}
-                                        options={needs.map((n) => ({
-                                            value: n.id,
-                                            label: needName(n.id),
-                                        }))}
                                         value={data.skills}
                                         onChange={(v) => setData('skills', v)}
                                         error={errors.skills}
@@ -334,7 +330,7 @@ export default function CaregiverProfile({
                     <Button
                         type="submit"
                         size="lg"
-                        className="justify-self-start"
+                        className="sm:justify-self-start"
                         disabled={form.processing}
                     >
                         {form.processing && <Spinner />}

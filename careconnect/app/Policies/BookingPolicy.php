@@ -28,7 +28,7 @@ class BookingPolicy
 
     public function message(User $user, Booking $booking): bool
     {
-        return $booking->sideOf($user) !== null && $booking->status->isOpen();
+        return $booking->sideOf($user) !== null && $booking->careIsOpen();
     }
 
     public function pay(User $user, Booking $booking): bool
@@ -43,7 +43,7 @@ class BookingPolicy
 
     public function editPlan(User $user, Booking $booking): bool
     {
-        return $booking->sideOf($user) === Role::Seeker && $booking->status->isOpen();
+        return $booking->sideOf($user) === Role::Seeker && $booking->careIsOpen();
     }
 
     public function acknowledgePlan(User $user, Booking $booking): bool
@@ -54,12 +54,12 @@ class BookingPolicy
     public function report(User $user, Booking $booking): bool
     {
         return $booking->sideOf($user) === Role::Caregiver
-            && in_array($booking->status, [BookingStatus::Confirmed, BookingStatus::Active], true);
+            && $booking->status !== BookingStatus::Completed && $booking->careIsOpen();
     }
 
     public function handOver(User $user, Booking $booking): bool
     {
-        return $booking->sideOf($user) !== null && $booking->status->isOpen();
+        return $booking->sideOf($user) !== null && $booking->careIsOpen();
     }
 
     public function giveFeedback(User $user, Booking $booking): bool

@@ -2,7 +2,6 @@
 
 namespace App\Support;
 
-use App\Enums\BookingStatus;
 use App\Enums\Role;
 use App\Models\Booking;
 use App\Models\BookingEvent;
@@ -68,7 +67,7 @@ class CareRecord
     {
         $name = fn (Booking $b): string => Str::lower(trim($b->recipient_name));
 
-        return Booking::query()->where('seeker_id', $booking->seeker_id)->whereIn('status', BookingStatus::open())->get()
+        return Booking::query()->where('seeker_id', $booking->seeker_id)->whereCareIsOpen()->get()
             ->filter(fn (Booking $b): bool => $name($b) === $name($booking));
     }
 }

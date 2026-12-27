@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use App\Support\Jakarta;
 use Tests\TestCase;
 
 class AdminAndProfileTest extends TestCase
@@ -75,16 +76,18 @@ class AdminAndProfileTest extends TestCase
     {
         $this->actingAs(User::factory()->admin()->createOne());
         $data = ['name_en' => 'Night care', 'name_id' => 'Perawatan malam', 'active' => true, 'needs' => ['night', 'meals']];
+        $this->get('/safety')->assertOk(); // Mengisi cache data acuan.
         $this->put('/admin/categories/night-care', $data)->assertSessionHasNoErrors();
         $this->put('/admin/categories/night-care', [...$data, 'active' => false])->assertSessionHasNoErrors();
         $this->assertDatabaseHas('categories', ['id' => 'night-care', 'active' => false]);
+        $this->get('/safety')->assertInertia(fn ($page) => $page->where('reference.categories', fn ($all) => collect($all)->firstWhere('id', 'night-care')['active'] === false));
         $this->put('/admin/categories/Bad_Id', $data)->assertSessionHasErrors('id');
     }
 
     public function test_assessment_contacts_and_safety(): void
     {
         $user = User::factory()->createOne();
-        $input = ['category_id' => 'recovery', 'recipient_name' => 'Oma', 'relation' => 'Parent', 'needs' => ['other'], 'days' => ['tue', 'mon'], 'shifts' => ['morning'], 'hours' => 4, 'budget_max' => 0];
+        $input = ['category_id' => 'recovery', 'recipient_name' => 'Oma', 'relation' => 'Parent', 'needs' => ['other'], 'days' => ['tue', 'mon'], 'start_time' => '07:00', 'hours' => 4, 'weeks' => 2, 'start_date' => Jakarta::today()->addDay()->toDateString(), 'budget_max' => 0];
         $this->actingAs($user)->put('/assessment', $input)->assertSessionHasErrors('recovery_other');
         $this->put('/assessment', [...$input, 'recovery_other' => 'Terapi bicara'])->assertSessionHasNoErrors();
         $this->put('/assessment', [...$input, 'recovery_other' => 'Terapi bicara', 'hours' => 6])->assertSessionHasNoErrors();

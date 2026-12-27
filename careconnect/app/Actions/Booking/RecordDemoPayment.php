@@ -16,7 +16,9 @@ class RecordDemoPayment
     {
         DB::transaction(function () use ($booking, $method): void {
             $cash = $method === PaymentMethod::Cash;
-            $updated = $booking->payment()->where('status', PaymentStatus::Unpaid)->update([
+            // Tunai yang belum diterima masih boleh diganti, supaya pemesanan tidak buntu di tahap ini.
+            $from = $cash ? [PaymentStatus::Unpaid] : [PaymentStatus::Unpaid, PaymentStatus::CashDue];
+            $updated = $booking->payment()->whereIn('status', $from)->update([
                 'status' => $cash ? PaymentStatus::CashDue : PaymentStatus::Paid,
                 'method' => $method,
                 'reference' => 'CC-DEMO-'.(1000 + $booking->id),

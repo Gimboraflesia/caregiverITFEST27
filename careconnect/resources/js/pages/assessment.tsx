@@ -1,4 +1,6 @@
 import { useForm, usePage } from '@inertiajs/react';
+import { UserPlus, UserRoundCheck, type LucideIcon } from 'lucide-react';
+import { useState } from 'react';
 import { Bloom } from '@/components/care/bloom';
 import { CategoryIcon } from '@/components/care/category-icon';
 import {
@@ -8,8 +10,9 @@ import {
     SelectField,
     TextField,
 } from '@/components/care/form';
-import { Page } from '@/components/care/ui';
+import { Notice, Page } from '@/components/care/ui';
 import { SHIFT_SKY, ShiftIcon } from '@/components/care/shift';
+import { NeedChoices } from '@/components/care/need-choices';
 import { ReviewRow, Wizard, type Step } from '@/components/care/wizard';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useChecks } from '@/hooks/use-checks';
@@ -17,12 +20,15 @@ import { useReference } from '@/hooks/use-reference';
 import { useI18n, type TextKey } from '@/i18n';
 import { addDays, todayInJakarta } from '@/lib/booking';
 import {
-    SHIFTS,
-    WEEKDAYS,
-    type Assessment,
-    type Shift,
-    type Weekday,
-} from '@/lib/types';
+    HOURS,
+    SHIFT_START,
+    shiftOf,
+    shiftRange,
+    startTimes,
+    visitTime,
+    WEEKS,
+} from '@/lib/schedule';
+import { SHIFTS, WEEKDAYS, type Assessment, type Weekday } from '@/lib/types';
 import { update } from '@/routes/assessment';
 
 const RELATIONS = [
@@ -34,16 +40,111 @@ const RELATIONS = [
     'self',
     'other',
 ] as const;
-const HOURS = [2, 3, 4, 5, 6, 8, 10, 12];
 const BUDGET = { min: 50_000, max: 200_000, step: 5_000 };
+
+/** Langkah jadwal, dibuka langsung dari tombol ubah jadwal di form pesan. */
+const SCHEDULE = 2;
+
+type Wanted = { id: number; display_name: string };
 
 export default function AssessmentPage({
     assessment: saved,
+    caregiver,
 }: {
     assessment: Assessment | null;
+    /** Pendamping yang tadi mau dipesan. */
+    caregiver: Wanted | null;
+}) {
+    const { t } = useI18n();
+    const { url } = usePage();
+    const editSchedule = url.includes('step=schedule');
+    const [who, setWho] = useState<'same' | 'new' | null>(
+        !saved ? 'new' : editSchedule ? 'same' : null,
+    );
+
+    return (
+        <Page
+            title={t(who ? 'menu.assessment' : 'assess.again')}
+            description={t(who ? 'assess.text' : 'assess.againText')}
+        >
+            {caregiver && (
+                <Notice>
+                    {t('assess.forBooking', { name: caregiver.display_name })}
+                </Notice>
+            )}
+            {who === null && saved ? (
+                <WhoIsItFor saved={saved} onChoose={setWho} />
+            ) : (
+                <AssessmentForm
+                    saved={who === 'same' ? saved : null}
+                    caregiver={caregiver}
+                    editSchedule={editSchedule}
+                />
+            )}
+        </Page>
+    );
+}
+
+/** Pemesanan berikutnya bisa untuk orang yang sama atau orang lain. */
+function WhoIsItFor({
+    saved,
+    onChoose,
+}: {
+    saved: Assessment;
+    onChoose: (who: 'same' | 'new') => void;
+}) {
+    const { t } = useI18n();
+    const { categoryName } = useReference();
+    const age =
+        saved.recipient_age !== null &&
+        t('unit.years', { count: saved.recipient_age });
+    const options: ['same' | 'new', LucideIcon, string, string, string?][] = [
+        [
+            'same',
+            UserRoundCheck,
+            t('assess.same', { name: saved.recipient_name }),
+            t('assess.sameText'),
+            [age, categoryName(saved.category_id)].filter(Boolean).join(', '),
+        ],
+        ['new', UserPlus, t('assess.new'), t('assess.newText')],
+    ];
+
+    return (
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 sm:gap-6">
+            {options.map(([who, Icon, title, text, detail]) => (
+                <button
+                    key={who}
+                    type="button"
+                    onClick={() => onChoose(who)}
+                    className="flex card-lift items-start gap-4 rounded-3xl bg-card p-5 text-left shadow-card focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none md:p-7"
+                >
+                    <span className="grid size-12 shrink-0 place-items-center rounded-full bg-secondary text-primary">
+                        <Icon className="size-6" aria-hidden />
+                    </span>
+                    <span className="grid min-w-0 gap-1 [overflow-wrap:anywhere]">
+                        <span className="text-lg font-bold">{title}</span>
+                        {detail && <span className="text-sm">{detail}</span>}
+                        <span className="text-sm text-muted-foreground">
+                            {text}
+                        </span>
+                    </span>
+                </button>
+            ))}
+        </div>
+    );
+}
+
+function AssessmentForm({
+    saved,
+    caregiver,
+    editSchedule,
+}: {
+    saved: Assessment | null;
+    caregiver: Wanted | null;
+    editSchedule: boolean;
 }) {
     const { t, money, list, date } = useI18n();
-    const { activeCategories, areas, categoryName, needName, areaName, needs } =
+    const { activeCategories, areas, categoryName, needName, areaName } =
         useReference();
     const check = useChecks();
     const page = usePage();
@@ -63,8 +164,10 @@ export default function AssessmentPage({
             days:
                 saved?.days ??
                 (['mon', 'tue', 'wed', 'thu', 'fri'] as Weekday[]),
-            shifts: saved?.shifts ?? (['morning'] as Shift[]),
+            start_time:
+                saved?.start_time ?? SHIFT_START[saved?.shifts[0] ?? 'morning'],
             hours: saved?.hours ?? 4,
+            weeks: saved?.weeks ?? 4,
             // Tanggal lama yang sudah lewat tidak dipakai lagi.
             start_date:
                 saved?.start_date && saved.start_date >= tomorrow
@@ -75,14 +178,15 @@ export default function AssessmentPage({
             notes: saved?.notes ?? '',
         });
 
+    const shift = shiftOf(data.start_time);
+    const scheduleIsReady =
+        Boolean(saved?.start_time && saved.weeks) && data.start_date !== '';
+    const weekLabel = (n: number) =>
+        n === 1 ? t('unit.week') : t('unit.weeks', { count: n });
+    const lastDay =
+        data.start_date && date(addDays(data.start_date, data.weeks * 7 - 1));
     const typical =
         activeCategories.find((c) => c.id === data.category_id)?.needs ?? [];
-    const needOptions = [...needs]
-        .sort(
-            (a, b) =>
-                Number(typical.includes(b.id)) - Number(typical.includes(a.id)),
-        )
-        .map((n) => ({ value: n.id, label: needName(n.id) }));
     const relation = t(`relation.${data.relation}` as TextKey);
     const weekly =
         data.budget_max > 0 &&
@@ -182,13 +286,16 @@ export default function AssessmentPage({
             }),
             content: (
                 <>
-                    <Choices
+                    <NeedChoices
                         name="needs"
                         label={t('assess.needs')}
                         hint={t('assess.needsHint')}
-                        options={needOptions}
+                        typical={typical}
                         value={data.needs}
-                        onChange={(value) => setData('needs', value)}
+                        onChange={(value) => {
+                            setData('needs', value);
+                            clearErrors('needs');
+                        }}
                         error={errors.needs}
                     />
                     {data.needs.includes('other') && (
@@ -208,10 +315,12 @@ export default function AssessmentPage({
         },
         {
             title: t('assess.step.schedule'),
-            fields: ['days', 'shifts', 'hours', 'start_date'],
+            fields: ['days', 'start_time', 'hours', 'start_date', 'weeks'],
             check: () => ({
                 days: check.picked(data.days),
-                shifts: check.picked(data.shifts),
+                start_date: check.filled(
+                    data.start_date >= tomorrow ? data.start_date : '',
+                ),
             }),
             content: (
                 <>
@@ -228,20 +337,37 @@ export default function AssessmentPage({
                         error={errors.days}
                     />
                     <Choices
-                        name="shifts"
+                        name="shift"
                         label={t('assess.shifts')}
                         layout="row"
+                        multiple={false}
                         options={SHIFTS.map((s) => ({
                             value: s,
                             label: t(`shift.${s}`),
+                            detail: t('assess.shiftRange', shiftRange(s)),
                             icon: <ShiftIcon shift={s} className="size-7" />,
                             checkedClass: SHIFT_SKY[s],
                         }))}
-                        value={data.shifts}
-                        onChange={(value) => setData('shifts', value)}
-                        error={errors.shifts}
+                        value={[shift]}
+                        onChange={([next = 'morning']) =>
+                            setData('start_time', SHIFT_START[next])
+                        }
                     />
                     <div className="grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-2">
+                        <SelectField
+                            name="start_time"
+                            label={t('book.startTime')}
+                            hint={t('assess.visitTime', visitTime(data))}
+                            value={data.start_time}
+                            onChange={(e) =>
+                                setData('start_time', e.target.value)
+                            }
+                            options={startTimes(shift).map((time) => ({
+                                value: time,
+                                label: time,
+                            }))}
+                            error={errors.start_time}
+                        />
                         <SelectField
                             name="hours"
                             label={t('assess.hours')}
@@ -259,12 +385,31 @@ export default function AssessmentPage({
                             name="start_date"
                             type="date"
                             min={tomorrow}
-                            label={`${t('assess.start')} (${t('form.optional').toLowerCase()})`}
+                            label={t('book.startDate')}
+                            required
                             value={data.start_date}
                             onChange={(e) =>
                                 setData('start_date', e.target.value)
                             }
                             error={errors.start_date}
+                        />
+                        <SelectField
+                            name="weeks"
+                            label={t('assess.weeks')}
+                            hint={
+                                lastDay
+                                    ? t('assess.weeksUntil', { date: lastDay })
+                                    : t('assess.weeksHint')
+                            }
+                            value={data.weeks}
+                            onChange={(e) =>
+                                setData('weeks', Number(e.target.value))
+                            }
+                            options={WEEKS.map((n) => ({
+                                value: String(n),
+                                label: weekLabel(n),
+                            }))}
+                            error={errors.weeks}
                         />
                     </div>
                 </>
@@ -354,12 +499,15 @@ export default function AssessmentPage({
                     <ReviewRow label={t('assess.step.schedule')}>
                         {list(data.days.map((d) => t(`day.${d}`)))}
                         <br />
-                        {list(data.shifts.map((s) => t(`shift.${s}`)))},{' '}
-                        {t('unit.hours', { count: data.hours })}
+                        {t('booking.time', visitTime(data))}
                     </ReviewRow>
                     {data.start_date && (
-                        <ReviewRow label={t('assess.start')}>
-                            {date(data.start_date)}
+                        <ReviewRow label={t('assess.period')}>
+                            {t('booking.range', {
+                                start: date(data.start_date),
+                                end: lastDay,
+                            })}{' '}
+                            ({weekLabel(data.weeks)})
                         </ReviewRow>
                     )}
                     <ReviewRow label={t('factor.location')}>
@@ -385,9 +533,7 @@ export default function AssessmentPage({
         category: data.category_id ? 1 : 0,
         needs: step >= 1 ? Math.min(1, data.needs.length / 3) : 0,
         schedule:
-            step >= 2 && data.shifts.length
-                ? Math.min(1, 0.4 + data.days.length * 0.12)
-                : 0,
+            step >= SCHEDULE ? Math.min(1, 0.4 + data.days.length * 0.12) : 0,
         location: step >= 3 ? (data.area_id ? 1 : 0.6) : 0,
         budget: step >= 3 ? 1 : 0,
     });
@@ -408,18 +554,28 @@ export default function AssessmentPage({
     );
 
     return (
-        <Page title={t('menu.assessment')} description={t('assess.text')}>
-            <Wizard
-                aside={aside}
-                steps={steps}
-                submitLabel={t('assess.submit')}
-                processing={processing}
-                setErrors={(next) => {
-                    clearErrors();
-                    setError(next as never);
-                }}
-                onSubmit={(onError) => submit(update(), { onError })}
-            />
-        </Page>
+        <Wizard
+            aside={aside}
+            steps={steps}
+            // Data yang sudah ada tinggal diperiksa.
+            start={
+                !saved || wanted
+                    ? 0
+                    : editSchedule || !scheduleIsReady
+                      ? SCHEDULE
+                      : steps.length - 1
+            }
+            submitLabel={t(caregiver ? 'assess.submitBook' : 'assess.submit')}
+            processing={processing}
+            setErrors={(next) => {
+                clearErrors();
+                setError(next as never);
+            }}
+            onSubmit={(onError) =>
+                submit(update({ query: { caregiver: caregiver?.id } }), {
+                    onError,
+                })
+            }
+        />
     );
 }

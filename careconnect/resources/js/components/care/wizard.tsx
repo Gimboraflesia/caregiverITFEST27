@@ -12,8 +12,15 @@ export type Step = {
     /** Nama isian di langkah ini, untuk membuka langkah yang salah setelah server menolak. */
     fields: string[];
     check?: () => Errors;
+    /** Pemeriksaan ke server sebelum pindah langkah, dijalankan setelah `check` lolos. */
+    verify?: () => Promise<Errors>;
     content: ReactNode;
 };
+
+const problems = (errors: Errors = {}) =>
+    Object.entries(errors).filter((entry): entry is [string, string] =>
+        Boolean(entry[1]),
+    );
 
 const focusFirstError = (root: HTMLElement | null) =>
     requestAnimationFrame(() =>
@@ -28,6 +35,7 @@ export function Wizard({
     steps,
     submitLabel,
     processing,
+    start = 0,
     plain = false,
     aside,
     setErrors,
@@ -36,6 +44,8 @@ export function Wizard({
     steps: Step[];
     submitLabel: string;
     processing: boolean;
+    /** Langkah yang dibuka pertama. */
+    start?: number;
     /** Tanpa kartu, untuk halaman yang sudah berada di dalam kartu. */
     plain?: boolean;
     /** Panel pendamping yang ikut berubah menurut langkah. */
@@ -44,8 +54,10 @@ export function Wizard({
     onSubmit: (onError: (errors: Record<string, string>) => void) => void;
 }) {
     const { t } = useI18n();
-    const [index, setIndex] = useState(0);
+    const [index, setIndex] = useState(start);
     const [back, setBack] = useState(false);
+    const [verifying, setVerifying] = useState(false);
+    const busy = processing || verifying;
     const heading = useRef<HTMLHeadingElement>(null);
     const form = useRef<HTMLFormElement>(null);
     const moved = useRef(false);
@@ -62,10 +74,13 @@ export function Wizard({
         setIndex(to);
     };
 
-    const submit = () => {
-        const found = Object.entries(step.check?.() ?? {}).filter(
-            (entry): entry is [string, string] => Boolean(entry[1]),
-        );
+    const submit = async () => {
+        let found = problems(step.check?.());
+        if (!found.length && step.verify) {
+            setVerifying(true);
+            found = problems(await step.verify());
+            setVerifying(false);
+        }
         setErrors(Object.fromEntries(found));
         if (found.length) {
             focusFirstError(form.current);
@@ -91,7 +106,7 @@ export function Wizard({
             className="grid grid-cols-[minmax(0,1fr)] gap-6"
             onSubmit={(e) => {
                 e.preventDefault();
-                submit();
+                if (!busy) void submit();
             }}
         >
             <ol
@@ -150,26 +165,32 @@ export function Wizard({
                 <h2
                     ref={heading}
                     tabIndex={-1}
-                    className="mb-6 text-2xl font-extrabold tracking-tight outline-none"
+                    className="mb-5 text-2xl font-extrabold tracking-tight outline-none sm:mb-6"
                 >
                     {step.title}
                 </h2>
-                <div className="grid grid-cols-[minmax(0,1fr)] gap-8">
+                <div className="grid grid-cols-[minmax(0,1fr)] gap-6 sm:gap-8">
                     {step.content}
                 </div>
             </Panel>
-            <div className="flex flex-wrap justify-between gap-3">
+            <div className="flex justify-between gap-3">
                 <Button
                     type="button"
                     variant="outline"
                     size="lg"
                     disabled={index === 0}
                     onClick={() => go(index - 1)}
+                    className="max-sm:disabled:hidden"
                 >
                     {t('form.back')}
                 </Button>
-                <Button type="submit" size="lg" disabled={processing}>
-                    {processing && <Spinner />}
+                <Button
+                    type="submit"
+                    size="lg"
+                    disabled={busy}
+                    className="max-sm:flex-1"
+                >
+                    {busy && <Spinner />}
                     {last ? submitLabel : t('form.next')}
                 </Button>
             </div>
@@ -195,7 +216,7 @@ export function ReviewRow({
     children: ReactNode;
 }) {
     return (
-        <div className="grid gap-0.5 border-b pb-3 last:border-0 last:pb-0 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-4">
+        <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-0.5 gap-x-4 border-b pb-3 last:border-0 last:pb-0 sm:grid-cols-[11rem_minmax(0,1fr)]">
             <span className="text-sm text-muted-foreground">{label}</span>
             <span className="[overflow-wrap:anywhere]">{children}</span>
         </div>

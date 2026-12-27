@@ -1,28 +1,40 @@
-import { Check, X } from 'lucide-react';
+import { Check, Wallet, X } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import { statusIcon } from '@/components/care/status';
 import { useI18n } from '@/i18n';
-import type { BookingEvent, BookingStatus } from '@/lib/types';
+import type { BookingDetail, BookingStatus } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
-const STAGES: BookingStatus[] = ['pending', 'confirmed', 'active', 'completed'];
+type Stage = BookingStatus | 'payment';
+const STAGES: Stage[] = [
+    'pending',
+    'confirmed',
+    'payment',
+    'active',
+    'completed',
+];
 
-/** Perjalanan pemesanan dari permintaan sampai selesai. Yang ditolak atau batal berhenti di tempatnya. */
+/**
+ * Perjalanan pemesanan dari permintaan sampai selesai. Pembayaran punya tahap sendiri di antara
+ * diterima dan berjalan. Yang ditolak atau batal berhenti di tempatnya.
+ */
 export function Journey({
-    status,
-    events,
+    booking: { status, events, payment },
 }: {
-    status: BookingStatus;
-    events: BookingEvent[];
+    booking: Pick<BookingDetail, 'status' | 'events' | 'payment'>;
 }) {
     const { t, eventDay } = useI18n();
     const stopped = status === 'declined' || status === 'cancelled';
-    const reached = (stage: BookingStatus) =>
-        events.findLast((e) => e.status === stage);
+    const paid = payment.status === 'paid';
+    const reachedAt = (stage: Stage) =>
+        stage === 'payment'
+            ? payment.paid_at
+            : events.findLast((e) => e.status === stage)?.created_at;
     const stages = stopped
-        ? [...STAGES.filter((s) => s === 'pending' || reached(s)), status]
+        ? [...STAGES.filter((s) => s === 'pending' || reachedAt(s)), status]
         : STAGES;
-    const at = stages.indexOf(status);
+    // Setelah diterima, tahap yang sedang ditunggu adalah pembayaran.
+    const at = stages.indexOf(status === 'confirmed' ? 'payment' : status);
 
     return (
         <ol
@@ -30,20 +42,25 @@ export function Journey({
             aria-label={t('booking.history')}
         >
             {stages.map((stage, i) => {
-                const done = i < at || status === 'completed';
+                const done =
+                    stage === 'payment'
+                        ? paid
+                        : i < at || status === 'completed';
                 const now = i === at && !done;
                 const Icon = done
                     ? Check
                     : now && stopped
                       ? X
-                      : statusIcon(stage);
-                const when = i <= at && reached(stage);
+                      : stage === 'payment'
+                        ? Wallet
+                        : statusIcon(stage);
+                const when = i <= at && reachedAt(stage);
                 return (
                     <li
                         key={stage}
                         aria-current={i === at ? 'step' : undefined}
                         style={{ '--delay': `${i * 260}ms` } as CSSProperties}
-                        className="relative flex min-h-18 gap-4 sm:grid sm:justify-items-center sm:gap-3 sm:text-center"
+                        className="relative flex min-h-18 gap-4 last:min-h-0 sm:grid sm:content-start sm:justify-items-center sm:gap-3 sm:text-center"
                     >
                         {i < stages.length - 1 && (
                             <span
@@ -63,7 +80,9 @@ export function Journey({
                                     (stopped
                                         ? 'bg-destructive text-white'
                                         : 'bg-sunny text-foreground shadow-tile'),
-                                i > at && 'bg-secondary text-muted-foreground',
+                                !done &&
+                                    !now &&
+                                    'bg-secondary text-muted-foreground',
                             )}
                         >
                             {now && !stopped && (
@@ -77,16 +96,18 @@ export function Journey({
                         <span className="grid content-start max-sm:pt-1">
                             <span
                                 className={
-                                    i > at
+                                    !done && !now
                                         ? 'font-semibold text-muted-foreground'
                                         : 'font-bold'
                                 }
                             >
-                                {t(`status.${stage}`)}
+                                {stage === 'payment'
+                                    ? t('pay.title')
+                                    : t(`status.${stage}`)}
                             </span>
                             {when && (
                                 <time className="text-sm text-muted-foreground">
-                                    {eventDay(when.created_at)}
+                                    {eventDay(when)}
                                 </time>
                             )}
                         </span>

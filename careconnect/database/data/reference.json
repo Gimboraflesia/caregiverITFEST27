@@ -93,7 +93,7 @@
         {
             "id": "childdev",
             "name_en": "Child routines and homework",
-            "name_id": "Rutinitas anak dan pekerjaan rumah",
+            "name_id": "Rutinitas anak dan bantuan PR sekolah",
             "icon": "book-open"
         },
         {
@@ -128,8 +128,8 @@
         },
         {
             "id": "transport",
-            "name_en": "Escort to appointments",
-            "name_id": "Antar ke janji temu",
+            "name_en": "Escort to hospital",
+            "name_id": "Antar ke rumah sakit",
             "icon": "car"
         },
         {

@@ -1,4 +1,5 @@
 import { Head, usePage } from '@inertiajs/react';
+import { BookingSteps } from '@/components/home/booking-steps';
 import { Categories } from '@/components/home/categories';
 import { Closing } from '@/components/home/closing';
 import { Demo } from '@/components/home/demo';
@@ -12,6 +13,7 @@ import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 import { useI18n } from '@/i18n';
 import { useReference } from '@/hooks/use-reference';
+import { SHOW_DEMO } from '@/lib/site';
 import { dashboard, register } from '@/routes';
 import { edit as assessment } from '@/routes/assessment';
 
@@ -40,7 +42,8 @@ export default function Welcome() {
                 <Features start={start} />
                 <Support />
                 <Trust />
-                <Demo />
+                <BookingSteps />
+                {SHOW_DEMO && <Demo />}
                 <Closing start={start} />
             </main>
             <SiteFooter />

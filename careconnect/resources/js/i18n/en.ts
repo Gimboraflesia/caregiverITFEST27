@@ -8,8 +8,6 @@ export const en = {
     'nav.demo': 'Try the demo',
     'nav.search': 'Search',
     'nav.bookings': 'Bookings',
-    'nav.more': 'More',
-    'nav.moreText': 'Other pages and account settings.',
     'nav.demoShort': 'Demo',
     'nav.settings': 'Settings',
     'nav.logout': 'Log out',
@@ -17,6 +15,11 @@ export const en = {
     'nav.menuText': 'Pages in CareConnect.',
     'nav.toggle': 'Show or hide menu',
     'nav.close': 'Close',
+    'nav.open': 'Open menu',
+    'nav.main': 'Main menu',
+    'nav.needs': 'Needs',
+    'nav.profile': 'Profile',
+    'nav.loading': 'Loading page',
 
     'home.title': 'Care that fits your family',
     'home.text':
@@ -26,10 +29,10 @@ export const en = {
     'home.cta.demo': 'Try the demo',
     'home.cta.assess': 'Try the assessment',
 
-    'home.hero.line1': 'The right caregiver,',
-    'home.hero.line2': 'a calmer family',
+    'home.hero.line1': 'Work goes on,',
+    'home.hero.line2': 'so does their care',
     'home.hero.text':
-        'Find care for older adults, children, recovery after hospital, and additional needs. Compare fit, schedule, and rates before you book.',
+        'Your parents need company, and your job cannot wait. Find a caregiver for older adults, children, recovery, or additional needs, then follow along through daily reports.',
     'home.hero.photo': 'A caregiver listening to an older adult at home',
     'home.hero.match': 'Ratna, 89 out of 100',
     'home.hero.matchText': 'Sample match result',
@@ -40,7 +43,7 @@ export const en = {
     'home.proof.record': '1 shared care record',
 
     'home.moments.label': 'Everyday care',
-    'home.moments.title': 'Good care starts with being there',
+    'home.moments.title': 'While you work, they are not alone',
     'home.moments.text':
         'Small moments of support help people feel safer, more connected, and more at home.',
     'home.moments.listen': 'Time to listen',
@@ -151,8 +154,6 @@ export const en = {
         'A safety checklist and a way to report concerns.',
 
     'home.trust.title': 'Trust is shown, not claimed',
-    'home.trust.text':
-        'The four checks appear separately on each profile. A check still in review is labelled that way and is never shown as verified.',
     'home.trust.identity': 'Identity',
     'home.trust.identityText': 'Government ID checked against the profile',
     'home.trust.background': 'Background',
@@ -163,8 +164,22 @@ export const en = {
     'home.trust.referencesText': 'Past families contacted',
     'home.trust.report': 'Quiet today. Ate less breakfast but drank well.',
     'home.trust.reportBy': 'Sample daily report to the family',
-    'home.trust.notice':
-        'This is a competition prototype. Caregivers, verification, and payments are simulated.',
+
+    'home.book.title': 'How to book',
+    'home.book.need': 'Fill in the care needs',
+    'home.book.needText': 'Who needs care, what help they need, and when.',
+    'home.book.choose': 'Choose a caregiver',
+    'home.book.chooseText':
+        'See how well they match, then request a date and time.',
+    'home.book.accept': 'Wait for a reply',
+    'home.book.acceptText':
+        'The caregiver reviews your request and answers it.',
+    'home.book.pay': 'Pay for the booking',
+    'home.book.payText':
+        'Once accepted, complete the payment so care can start.',
+    'home.book.care': 'Care begins',
+    'home.book.careText':
+        'Follow along with chat, the care plan and daily reports.',
 
     'home.demo.title': 'Try it from three points of view',
     'home.demo.text':
@@ -181,17 +196,6 @@ export const en = {
     'home.demo.adminText':
         'The care team verifies caregivers and handles complaints and feedback.',
     'home.demo.adminOpen': 'Log in as administrator',
-    'home.demo.tour': 'Five-minute tour',
-    'home.demo.tour1':
-        'As the family, take the assessment and review your matches.',
-    'home.demo.tour2':
-        'Open a passport, compare caregivers, and request a booking.',
-    'home.demo.tour3':
-        'As the caregiver, accept the request and fill in a daily report.',
-    'home.demo.tour4':
-        'Back as the family, edit the plan and read the history.',
-    'home.demo.tour5':
-        'Send feedback, then find it in moderation as the administrator.',
 
     'home.closing.title': 'Ready to find the right caregiver?',
     'home.closing.text':
@@ -205,12 +209,9 @@ export const en = {
 
     'home.footer.text':
         'Helping families find a caregiver and keep everyone informed.',
+    'home.footer.areas': 'Service areas',
+    'home.footer.maps': 'Open in Google Maps',
     'home.footer.explore': 'Explore',
-    'home.footer.account': 'Account',
-    'home.footer.prototype': 'About this prototype',
-    'home.footer.disclaimer':
-        'Built for the Social Care and Well-being theme. All people and organisations shown are fictional.',
-    'home.footer.photos': 'Photos from Unsplash:',
 
     'auth.login': 'Log in',
     'auth.loginText': 'Use the email and password you signed up with.',
@@ -232,6 +233,15 @@ export const en = {
     'field.passwordNew': 'New password',
     'field.passwordShow': 'Show password',
     'field.passwordHide': 'Hide password',
+    'password.level.empty': 'Not filled in',
+    'password.level.bad': 'Not allowed yet',
+    'password.level.weak': 'Still lacking',
+    'password.level.good': 'Good to use',
+    'password.rule.length': 'At least {count} characters',
+    'password.rule.mixed': 'Upper and lower case',
+    'password.rule.number': 'A number',
+    'password.met': 'met',
+    'password.incomplete': 'Password does not meet all requirements yet.',
     'field.area': 'Area where you need care',
     'field.areas': 'Areas you serve',
     'field.headline': 'Profile headline',

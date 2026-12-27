@@ -36,6 +36,15 @@ declare module '@inertiajs/core' {
                 read_at: string | null;
                 created_at: string;
             }[];
+            /** Pesan yang belum dibuka, satu baris per percakapan. */
+            chats: {
+                /** Id pesan terbaru. */
+                id: number;
+                booking_id: number;
+                sender: string;
+                count: number;
+                created_at: string;
+            }[];
             [key: string]: unknown;
         };
     }

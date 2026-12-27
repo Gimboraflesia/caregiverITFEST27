@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { useI18n } from '@/i18n';
 import { addDays, todayInJakarta, visitsOn } from '@/lib/booking';
+import { visitTime } from '@/lib/schedule';
 import type { Availability, Booking } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { show } from '@/routes/bookings';
@@ -125,15 +126,13 @@ export default function Schedule({
                                                         </strong>
                                                         <br />
                                                         <span className="text-sm text-muted-foreground">
-                                                            {t('booking.time', {
-                                                                time: b.start_time,
-                                                                hours: b.hours,
-                                                            })}
+                                                            {t(
+                                                                'booking.time',
+                                                                visitTime(b),
+                                                            )}
                                                         </span>
                                                     </span>
-                                                    <StatusBadge
-                                                        status={b.status}
-                                                    />
+                                                    <StatusBadge booking={b} />
                                                 </Link>
                                             </li>
                                         ))}
@@ -159,7 +158,7 @@ export default function Schedule({
                         message={form.errors.availability as string | undefined}
                     />
                     <Button
-                        className="mt-4"
+                        className="mt-4 max-sm:w-full"
                         disabled={form.processing || !form.isDirty}
                         onClick={() =>
                             form.submit(update(), {

@@ -2,7 +2,6 @@
 
 namespace App\Policies;
 
-use App\Enums\BookingStatus;
 use App\Enums\Role;
 use App\Models\Booking;
 use App\Models\Handover;
@@ -44,7 +43,7 @@ class HandoverPolicy
         return Booking::query()
             ->where('caregiver_id', $caregiverId)
             ->where('seeker_id', $booking->seeker_id)
-            ->whereIn('status', BookingStatus::open())
+            ->whereCareIsOpen()
             ->pluck('recipient_name')
             ->contains(fn (string $recipient): bool => $name($recipient) === $name($booking->recipient_name));
     }

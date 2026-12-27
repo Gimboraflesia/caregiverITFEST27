@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Str;
 use Pdo\Mysql;
+use Pdo\Pgsql;
 
 return [
 
@@ -97,6 +98,14 @@ return [
             'prefix_indexes' => true,
             'search_path' => env('DB_SCHEMA', 'public'),
             'sslmode' => env('DB_SSLMODE', 'prefer'),
+            // Menjaga koneksi yang lama diam tidak diputus diam-diam oleh router.
+            'keepalives_idle' => 30,
+            'keepalives_interval' => 5,
+            // Tanpa prepare terpisah, tiap query cukup sekali bolak-balik ke Supabase. Nilainya tetap dikirim sebagai parameter.
+            'options' => extension_loaded('pdo_pgsql') ? [
+                Pgsql::ATTR_DISABLE_PREPARES => true,
+                PDO::ATTR_PERSISTENT => (bool) env('DB_PERSISTENT', false),
+            ] : [],
         ],
 
         'sqlsrv' => [

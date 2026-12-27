@@ -86,7 +86,7 @@ export default function Users({
                                     {u.email}
                                 </p>
                             </div>
-                            <div className="flex flex-wrap items-center gap-2">
+                            <div className="flex flex-wrap items-center gap-2 max-sm:w-full max-sm:justify-between">
                                 <Badge>{t(`role.${u.role}`)}</Badge>
                                 {u.suspended && (
                                     <Badge tone="bad">
