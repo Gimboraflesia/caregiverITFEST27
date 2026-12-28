@@ -161,6 +161,8 @@ export interface BookingDetail extends Booking {
         paid_at: string | null;
     };
     events: BookingEvent[];
+    /** Kunjungan tanpa laporan: sudah lewat, dan hari ini atau nanti. Hanya untuk pendamping. */
+    visits: { total: number; past: string[]; ahead: string[] } | null;
     can: Record<
         | 'message'
         | 'pay'

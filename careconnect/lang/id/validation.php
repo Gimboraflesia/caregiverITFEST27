@@ -32,6 +32,7 @@ return [
     'required' => ':Attribute wajib diisi.',
     'required_if' => ':Attribute wajib diisi.',
     'required_if_declined' => ':Attribute wajib diisi saat meminta perbaikan.',
+    'required_if_accepted' => ':Attribute wajib diisi.',
     'required_with' => ':Attribute wajib diisi.',
     'required_without' => ':Attribute wajib diisi.',
     'required_without_all' => 'Isi minimal satu catatan serah terima.',

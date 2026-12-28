@@ -6,6 +6,7 @@ return [
     'assessment_required' => 'Isi atau konfirmasi dulu kebutuhan orang yang akan didampingi, lalu pesan lagi.',
     'transition_not_allowed' => 'Status pemesanan sudah berubah atau tidak bisa diubah ke pilihan itu. Muat ulang lalu coba lagi.',
     'payment_required' => 'Pemesanan ini belum lunas. Perawatan bisa dimulai setelah pembayaran selesai.',
+    'reports_missing' => 'Masih ada jadwal yang belum punya laporan harian. Isi dulu laporannya, lalu selesaikan perawatan.',
     'payment_already_recorded' => 'Pembayaran untuk pemesanan ini sudah tercatat.',
     'no_cash_due' => 'Tidak ada pembayaran tunai yang menunggu konfirmasi.',
     'plan_changed' => 'Rencana perawatan sudah berubah. Baca versi terbarunya dulu, lalu setujui.',

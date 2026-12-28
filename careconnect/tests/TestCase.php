@@ -51,6 +51,13 @@ abstract class TestCase extends BaseTestCase
         return $user;
     }
 
+    protected function reportEveryVisit(Booking $booking): void
+    {
+        foreach ($booking->visitDates() as $date) {
+            $booking->reports()->create(['report_date' => $date, 'mood' => 4, 'activities' => 'Jalan pagi', 'note' => '', 'incident_text' => '']);
+        }
+    }
+
     protected function caregiverOf(Booking $booking): User
     {
         return User::query()->findOrFail($booking->caregiver->user_id);

@@ -1,4 +1,4 @@
-import { useForm } from '@inertiajs/react';
+import { useForm, usePage } from '@inertiajs/react';
 import { NotebookPen } from 'lucide-react';
 import { useState } from 'react';
 import type { CareProps } from '@/components/care/care-types';
@@ -18,9 +18,14 @@ function ReportForm({ booking }: Pick<CareProps, 'booking'>) {
     const { t } = useI18n();
     const { categoryName } = useReference();
     const today = todayInJakarta();
+    // Tanggal dari daftar jadwal yang belum dilaporkan (?date=2026-12-21).
+    const wanted = new URLSearchParams(usePage().url.split('?')[1]).get('date');
     const [formKey, setFormKey] = useState(0);
     const form = useForm({
-        report_date: today,
+        report_date:
+            wanted && /^\d{4}-\d\d-\d\d$/.test(wanted) && wanted <= today
+                ? wanted
+                : today,
         mood: 4,
         activities: '',
         note: '',

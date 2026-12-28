@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { ActionDialog } from '@/components/care/action-dialog';
+import { FinishCare } from '@/components/care/finish-care';
 import { Choices } from '@/components/care/form';
 import { Journey } from '@/components/care/journey';
 import { StatusBadge, statusIcon } from '@/components/care/status';
@@ -168,6 +169,10 @@ export default function BookingPage({
     const paid = b.payment.status === 'paid';
     const next = nextStatuses(role, b.status, paid);
     const waiting = awaitsPayment(b);
+    const unfinished =
+        b.visits && b.visits.past.length + b.visits.ahead.length > 0
+            ? b.visits
+            : null;
 
     return (
         <Page
@@ -347,32 +352,37 @@ export default function BookingPage({
                 <div className="grid grid-cols-[minmax(0,1fr)] gap-6 max-lg:-order-1">
                     {next.length > 0 && (
                         <Panel title={t('booking.status')}>
-                            <div className="button-row">
-                                {next.map((to) => {
-                                    const negative =
-                                        to === 'declined' || to === 'cancelled';
-                                    return (
-                                        <ActionDialog
-                                            key={to}
-                                            label={t(`booking.do.${to}`)}
-                                            title={t(`booking.ask.${to}`)}
-                                            text={t('booking.askText')}
-                                            action={status(b.id)}
-                                            data={{ status: to }}
-                                            note={{
-                                                label: `${t('booking.note')} (${t('form.optional').toLowerCase()})`,
-                                            }}
-                                            variant={
-                                                negative
-                                                    ? 'destructive'
-                                                    : role === 'admin'
-                                                      ? 'outline'
-                                                      : 'default'
-                                            }
-                                        />
-                                    );
-                                })}
-                            </div>
+                            {unfinished ? (
+                                <FinishCare id={b.id} visits={unfinished} />
+                            ) : (
+                                <div className="button-row">
+                                    {next.map((to) => {
+                                        const negative =
+                                            to === 'declined' ||
+                                            to === 'cancelled';
+                                        return (
+                                            <ActionDialog
+                                                key={to}
+                                                label={t(`booking.do.${to}`)}
+                                                title={t(`booking.ask.${to}`)}
+                                                text={t('booking.askText')}
+                                                action={status(b.id)}
+                                                data={{ status: to }}
+                                                note={{
+                                                    label: `${t('booking.note')} (${t('form.optional').toLowerCase()})`,
+                                                }}
+                                                variant={
+                                                    negative
+                                                        ? 'destructive'
+                                                        : role === 'admin'
+                                                          ? 'outline'
+                                                          : 'default'
+                                                }
+                                            />
+                                        );
+                                    })}
+                                </div>
+                            )}
                         </Panel>
                     )}
                     {!waiting && <Payment booking={b} />}

@@ -89,10 +89,11 @@ class BookingController extends Controller
         Gate::authorize('changeStatus', $booking);
         $data = $request->validate([
             'status' => ['required', Rule::enum(BookingStatus::class)],
-            'note' => ['nullable', 'string', 'max:500'],
+            'early' => ['boolean'],
+            'note' => ['nullable', 'required_if_accepted:early', 'string', 'max:500'],
         ]);
 
-        $change($request->user(), $booking, BookingStatus::from($data['status']), $data['note'] ?? '');
+        $change($request->user(), $booking, BookingStatus::from($data['status']), $data['note'] ?? '', $request->boolean('early'));
 
         return $this->done('status_updated');
     }

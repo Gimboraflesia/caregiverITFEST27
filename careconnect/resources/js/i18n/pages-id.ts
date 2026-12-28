@@ -330,6 +330,20 @@ export const pagesId: Record<keyof typeof pagesEn, string> = {
     'booking.do.completed': 'Selesaikan perawatan',
     'booking.do.cancelled': 'Batalkan pemesanan',
     'booking.do.pending': 'Kembalikan ke menunggu',
+    'finish.progress': '{done} dari {total} jadwal sudah dilaporkan',
+    'finish.rule':
+        'Perawatan bisa diselesaikan setelah semua jadwal punya laporan harian.',
+    'finish.past': 'Sudah lewat, belum ada laporan',
+    'finish.pastHint': 'Pilih tanggal untuk mengisi laporannya.',
+    'finish.more': 'dan {count} tanggal lagi',
+    'finish.ahead': '{count} jadwal lagi, terakhir {date}.',
+    'finish.early': 'Akhiri lebih awal',
+    'finish.earlyTitle': 'Akhiri perawatan lebih awal?',
+    'finish.earlyText':
+        'Jadwal yang tersisa tidak akan dijalankan, dan keluarga mendapat notifikasi. Pembayaran tidak berubah.',
+    'finish.earlyNote': 'Alasan',
+    'finish.earlyLocked':
+        'Untuk berhenti lebih awal, isi dulu laporan jadwal yang sudah lewat.',
     'booking.ask.confirmed': 'Terima pemesanan ini?',
     'booking.ask.declined': 'Tolak pemesanan ini?',
     'booking.ask.active': 'Mulai perawatan sekarang?',
@@ -507,7 +521,7 @@ export const pagesId: Record<keyof typeof pagesEn, string> = {
     'booking.shareNote':
         'Pendamping yang Anda pesan bisa membaca laporan harian dan serah terima sebelumnya untuk orang ini.',
     'handover.next.finish':
-        'Tulis serah terima sebelum hari itu, lalu tandai pemesanan Anda selesai setelah tugas terakhir.',
+        'Tulis serah terima sebelum hari itu, lalu selesaikan atau akhiri lebih awal pemesanan Anda setelah tugas terakhir.',
     'handover.next.unknown':
         'Pendamping berikutnya belum ditentukan. Catatan tetap bisa ditulis sekarang.',
     'handover.next.how':

@@ -318,6 +318,20 @@ export const pagesEn = {
     'booking.do.completed': 'Finish care',
     'booking.do.cancelled': 'Cancel booking',
     'booking.do.pending': 'Move back to waiting',
+    'finish.progress': '{done} of {total} visits reported',
+    'finish.rule':
+        'You can finish the care once every visit has a daily report.',
+    'finish.past': 'Past visits without a report',
+    'finish.pastHint': 'Choose a date to write its report.',
+    'finish.more': 'and {count} more dates',
+    'finish.ahead': 'Visits to go: {count}, the last on {date}.',
+    'finish.early': 'End early',
+    'finish.earlyTitle': 'End the care early?',
+    'finish.earlyText':
+        'The remaining visits will not take place, and the family gets a notification. The payment does not change.',
+    'finish.earlyNote': 'Reason',
+    'finish.earlyLocked':
+        'To stop early, first write the reports for the visits that have passed.',
     'booking.ask.confirmed': 'Accept this booking?',
     'booking.ask.declined': 'Decline this booking?',
     'booking.ask.active': 'Start care now?',
@@ -490,7 +504,7 @@ export const pagesEn = {
     'booking.shareNote':
         'The caregiver you book can read earlier daily reports and handovers for this person.',
     'handover.next.finish':
-        'Write the handover before that day, then mark your booking as completed after your last visit.',
+        'Write the handover before that day, then finish your booking, or end it early, after your last visit.',
     'handover.next.unknown':
         'The next caregiver is not decided yet. You can still write the note now.',
     'handover.next.how':

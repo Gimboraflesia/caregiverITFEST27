@@ -16,9 +16,9 @@ class ChangeBookingStatus
 {
     public function __construct(private ReplaceCaregiver $replace) {}
 
-    public function __invoke(User $actor, Booking $booking, BookingStatus $next, string $note = ''): void
+    public function __invoke(User $actor, Booking $booking, BookingStatus $next, string $note = '', bool $early = false): void
     {
-        DB::transaction(function () use ($actor, $booking, $next, $note): void {
+        DB::transaction(function () use ($actor, $booking, $next, $note, $early): void {
             $booking = Booking::query()->lockForUpdate()->findOrFail($booking->id);
             $side = $actor->isAdmin() ? Role::Admin : $booking->sideOf($actor);
 
@@ -28,6 +28,15 @@ class ChangeBookingStatus
 
             if ($booking->status->startsCare($next) && $booking->payment->status !== PaymentStatus::Paid) {
                 Refuse::because('payment_required');
+            }
+
+            // Pendamping baru bisa menyelesaikan setelah tiap kunjungan dilaporkan. Kalau berhenti lebih awal,
+            // yang boleh kosong hanya kunjungan yang belum terjadi.
+            if ($side === Role::Caregiver && $next === BookingStatus::Completed) {
+                $missing = $booking->visitsWithoutReport();
+                if ($missing['past'] !== [] || ($missing['ahead'] !== [] && ! $early)) {
+                    Refuse::because('reports_missing');
+                }
             }
 
             // Dibaca sebelum statusnya berubah, selagi pemesanan ini masih dihitung sebagai pengganti.

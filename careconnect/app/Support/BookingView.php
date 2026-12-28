@@ -2,6 +2,8 @@
 
 namespace App\Support;
 
+use App\Enums\BookingStatus;
+use App\Enums\Role;
 use App\Models\Booking;
 use App\Models\User;
 use Illuminate\Support\Facades\Gate;
@@ -33,6 +35,9 @@ class BookingView
             ...$booking->only(['seeker_phone', 'address', 'notes', 'rate', 'recipient_age', 'needs', 'recovery_other']),
             'payment' => $booking->payment->only(['status', 'method', 'reference', 'paid_at']),
             'events' => $booking->events()->latest('id')->get(['id', 'status', 'actor_name', 'note', 'created_at']),
+            // Hanya untuk pendamping, sebagai syarat menyelesaikan perawatan.
+            'visits' => $booking->status === BookingStatus::Active && $booking->sideOf($user) === Role::Caregiver
+                ? ['total' => count($booking->visitDates()), ...$booking->visitsWithoutReport()] : null,
             'can' => [
                 'message' => $gate->allows('message', $booking),
                 'pay' => $gate->allows('pay', $booking),

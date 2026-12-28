@@ -159,6 +159,7 @@ class BookingTest extends TestCase
     {
         foreach (BookingStatus::cases() as $to) {
             $booking = $this->booking(BookingStatus::from($from));
+            $this->reportEveryVisit($booking);
             $user = match ($role) {
                 'seeker' => $booking->seeker, 'caregiver' => $this->caregiverOf($booking), default => User::factory()->admin()->createOne(),
             };
@@ -253,9 +254,48 @@ class BookingTest extends TestCase
     public function test_care_that_already_runs_is_not_locked_by_an_old_unpaid_booking(): void
     {
         $booking = $this->booking(BookingStatus::Active, paid: false);
+        $this->reportEveryVisit($booking);
         $this->actingAs($this->caregiverOf($booking))->get("/bookings/{$booking->id}/care")->assertOk();
         $this->patch("/bookings/{$booking->id}/status", ['status' => 'completed'])->assertSessionHasNoErrors();
         $this->actingAs($booking->seeker)->post("/bookings/{$booking->id}/payment", ['method' => 'transfer'])->assertSessionHasNoErrors();
+    }
+
+    public function test_care_is_finished_only_after_every_visit_has_a_report(): void
+    {
+        $this->travelTo('2026-12-23 03:00:00'); // Rabu
+        $booking = $this->booking(BookingStatus::Active);
+        $booking->update(['start_date' => '2026-12-14', 'days' => ['mon', 'wed'], 'weeks' => 2]);
+        $url = "/bookings/{$booking->id}";
+        $finish = fn (array $data = []) => $this->patch("$url/status", ['status' => 'completed', ...$data]);
+        $report = fn (string $date) => $this->post("$url/reports", ['report_date' => $date, 'mood' => 4, 'activities' => 'Jalan pagi'])->assertSessionHasNoErrors();
+        $refused = ['booking' => __('care.reports_missing')];
+
+        $this->assertSame(['2026-12-14', '2026-12-16', '2026-12-21', '2026-12-23'], $booking->visitDates());
+        $this->actingAs($this->caregiverOf($booking));
+        $report('2026-12-14');
+        $report('2026-12-15'); // di luar jadwal, tidak menggantikan kunjungan lain
+        $this->get($url)->assertInertia(fn ($page) => $page->where('booking.visits', ['total' => 4, 'past' => ['2026-12-16', '2026-12-21'], 'ahead' => ['2026-12-23']]));
+
+        // Kunjungan yang sudah lewat tetap harus dilaporkan, juga kalau berhenti lebih awal.
+        $finish()->assertSessionHasErrors($refused);
+        $finish(['early' => true, 'note' => 'Pindah kota'])->assertSessionHasErrors($refused);
+        $report('2026-12-16');
+        $report('2026-12-21');
+        $finish()->assertSessionHasErrors($refused);
+        $finish(['early' => true])->assertSessionHasErrors('note');
+        $this->assertSame(BookingStatus::Active, $booking->refresh()->status);
+
+        $report('2026-12-23');
+        $finish()->assertSessionHasNoErrors();
+        $this->assertSame(BookingStatus::Completed, $booking->refresh()->status);
+        $this->actingAs($booking->seeker)->get($url)->assertInertia(fn ($page) => $page->where('booking.visits', null));
+    }
+
+    public function test_care_can_end_early_with_a_reason(): void
+    {
+        $booking = $this->booking(BookingStatus::Active); // semua kunjungannya masih nanti
+        $this->actingAs($this->caregiverOf($booking))->patch("/bookings/{$booking->id}/status", ['status' => 'completed', 'early' => true, 'note' => 'Diganti Maya'])->assertSessionHasNoErrors();
+        $this->assertSame([BookingStatus::Completed, 'Diganti Maya'], [$booking->refresh()->status, $booking->events()->sole()->note]);
     }
 
     public function test_chat_payment_and_plan_open_after_confirmation(): void

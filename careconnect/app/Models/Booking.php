@@ -5,6 +5,8 @@ namespace App\Models;
 use App\Enums\BookingStatus;
 use App\Enums\PaymentStatus;
 use App\Enums\Role;
+use App\Enums\Weekday;
+use App\Support\Jakarta;
 use Database\Factories\BookingFactory;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -28,6 +30,7 @@ use Illuminate\Support\Carbon;
  * @property BookingStatus $status
  * @property list<string> $days
  * @property list<string>|null $needs
+ * @property int $weeks
  * @property-read string $code
  * @property-read User $seeker
  * @property-read Caregiver $caregiver
@@ -76,6 +79,41 @@ class Booking extends Model
     public function awaitsPayment(): bool
     {
         return $this->status === BookingStatus::Confirmed && $this->payment->status !== PaymentStatus::Paid;
+    }
+
+    /**
+     * Tanggal semua kunjungan yang dipesan. Aturan yang sama dipakai visitsOn di resources/js/lib/booking.ts.
+     *
+     * @return list<string>
+     */
+    public function visitDates(): array
+    {
+        $dates = [];
+        for ($i = 0; $i < $this->weeks * 7; $i++) {
+            $date = $this->start_date->copy()->addDays($i);
+            if (in_array(Weekday::cases()[$date->dayOfWeekIso - 1]->value, $this->days, true)) {
+                $dates[] = $date->toDateString();
+            }
+        }
+
+        return $dates;
+    }
+
+    /**
+     * Kunjungan yang belum punya laporan: yang sudah lewat, dan yang hari ini atau nanti.
+     *
+     * @return array{past: list<string>, ahead: list<string>}
+     */
+    public function visitsWithoutReport(): array
+    {
+        $reported = $this->reports()->get(['report_date'])->map(fn (DailyReport $r): string => $r->report_date->toDateString())->all();
+        $missing = array_diff($this->visitDates(), $reported);
+        $today = Jakarta::today()->toDateString();
+
+        return [
+            'past' => array_values(array_filter($missing, fn (string $date): bool => $date < $today)),
+            'ahead' => array_values(array_filter($missing, fn (string $date): bool => $date >= $today)),
+        ];
     }
 
     /** @param  Builder<self>  $query */
