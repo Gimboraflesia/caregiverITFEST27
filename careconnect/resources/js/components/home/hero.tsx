@@ -4,7 +4,6 @@ import {
     ClipboardList,
     ListChecks,
     NotebookPen,
-    Play,
     Search,
     ShieldCheck,
 } from 'lucide-react';
@@ -12,7 +11,6 @@ import type { CSSProperties } from 'react';
 import { Swoosh } from '@/components/doodles';
 import { Button } from '@/components/ui/button';
 import { useI18n } from '@/i18n';
-import { SHOW_DEMO } from '@/lib/site';
 import { cn } from '@/lib/utils';
 import type { RouteDefinition } from '@/wayfinder';
 
@@ -93,17 +91,10 @@ export function Hero({ start }: { start: RouteDefinition<'get'> }) {
                             </Link>
                         </Button>
                         <Button asChild size="lg" variant="outline">
-                            {SHOW_DEMO ? (
-                                <a href="#demo">
-                                    <Play aria-hidden />
-                                    {t('home.cta.demo')}
-                                </a>
-                            ) : (
-                                <a href="#booking">
-                                    <CalendarCheck aria-hidden />
-                                    {t('home.book.title')}
-                                </a>
-                            )}
+                            <a href="#booking">
+                                <CalendarCheck aria-hidden />
+                                {t('home.book.title')}
+                            </a>
                         </Button>
                     </div>
                 </div>

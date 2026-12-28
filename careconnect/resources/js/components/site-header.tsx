@@ -5,7 +5,6 @@ import {
     House,
     LayoutGrid,
     LogIn,
-    Play,
     Search,
     Sparkles,
 } from 'lucide-react';
@@ -16,7 +15,6 @@ import { BottomNav } from '@/components/nav/bottom-nav';
 import { Capsule, CapsuleNav, capsuleItem } from '@/components/nav/capsule';
 import { Button } from '@/components/ui/button';
 import { useI18n } from '@/i18n';
-import { SHOW_DEMO } from '@/lib/site';
 import { dashboard, home, login, register } from '@/routes';
 
 /** `tab` adalah menu bar bawah yang menyala saat bagian itu terlihat. */
@@ -26,11 +24,7 @@ const SECTIONS = [
     { id: 'how', label: 'nav.how', tab: 'categories' },
     { id: 'features', label: 'nav.features', tab: 'features' },
     { id: 'trust', label: 'nav.trust', tab: 'features' },
-    ...(SHOW_DEMO
-        ? ([{ id: 'demo', label: 'nav.demo', tab: 'demo' }] as const)
-        : ([
-              { id: 'booking', label: 'home.book.title', tab: 'booking' },
-          ] as const)),
+    { id: 'booking', label: 'home.book.title', tab: 'booking' },
 ] as const;
 
 /** Bagian yang sedang melewati sepertiga atas layar. */
@@ -142,19 +136,12 @@ export function SiteHeader() {
                         icon: Sparkles,
                         href: '#features',
                     },
-                    SHOW_DEMO
-                        ? {
-                              key: 'demo',
-                              label: t('nav.demoShort'),
-                              icon: Play,
-                              href: '#demo',
-                          }
-                        : {
-                              key: 'booking',
-                              label: t('home.book.title'),
-                              icon: CalendarCheck,
-                              href: '#booking',
-                          },
+                    {
+                        key: 'booking',
+                        label: t('home.book.title'),
+                        icon: CalendarCheck,
+                        href: '#booking',
+                    },
                     user
                         ? {
                               key: 'account',

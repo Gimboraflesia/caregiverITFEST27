@@ -8,10 +8,8 @@ export const id: Record<keyof typeof en, string> = {
     'nav.how': 'Cara kerja',
     'nav.features': 'Fitur',
     'nav.trust': 'Keamanan',
-    'nav.demo': 'Coba demo',
     'nav.search': 'Cari',
     'nav.bookings': 'Pesanan',
-    'nav.demoShort': 'Demo',
     'nav.settings': 'Pengaturan',
     'nav.logout': 'Keluar',
     'nav.menu': 'Menu',
@@ -29,7 +27,6 @@ export const id: Record<keyof typeof en, string> = {
         'CareConnect membantu Anda mencari, membandingkan, dan memesan pendamping, lalu menjaga semua orang tetap tahu kabarnya selama perawatan berjalan.',
 
     'home.cta.find': 'Cari pendamping',
-    'home.cta.demo': 'Coba demo',
     'home.cta.assess': 'Coba asesmen',
 
     'home.hero.line1': 'Tetap bekerja,',
@@ -187,22 +184,6 @@ export const id: Record<keyof typeof en, string> = {
     'home.book.care': 'Perawatan berjalan',
     'home.book.careText':
         'Pantau lewat chat, rencana perawatan, dan laporan harian.',
-
-    'home.demo.title': 'Coba dari tiga sudut pandang',
-    'home.demo.text':
-        'Pilih akun demo, lalu masuk dengan kata sandi demo dari tim CareConnect.',
-    'home.demo.seeker': 'Keluarga',
-    'home.demo.seekerText':
-        'Dewi mencari pendamping untuk ayahnya, memesan, lalu memantau perawatannya.',
-    'home.demo.seekerOpen': 'Masuk sebagai keluarga',
-    'home.demo.caregiver': 'Pendamping',
-    'home.demo.caregiverText':
-        'Ratna mengelola permintaan, jadwal, rencana perawatan, dan laporan harian.',
-    'home.demo.caregiverOpen': 'Masuk sebagai pendamping',
-    'home.demo.admin': 'Admin',
-    'home.demo.adminText':
-        'Tim CareConnect memverifikasi pendamping dan menangani keluhan serta masukan.',
-    'home.demo.adminOpen': 'Masuk sebagai admin',
 
     'home.closing.title': 'Siap menemukan pendamping yang pas?',
     'home.closing.text':

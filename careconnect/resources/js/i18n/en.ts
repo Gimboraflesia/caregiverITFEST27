@@ -5,10 +5,8 @@ export const en = {
     'nav.how': 'How it works',
     'nav.features': 'Features',
     'nav.trust': 'Safety',
-    'nav.demo': 'Try the demo',
     'nav.search': 'Search',
     'nav.bookings': 'Bookings',
-    'nav.demoShort': 'Demo',
     'nav.settings': 'Settings',
     'nav.logout': 'Log out',
     'nav.menu': 'Menu',
@@ -26,7 +24,6 @@ export const en = {
         'CareConnect helps you find, compare, and book a caregiver, then keeps everyone informed while care is under way.',
 
     'home.cta.find': 'Find a caregiver',
-    'home.cta.demo': 'Try the demo',
     'home.cta.assess': 'Try the assessment',
 
     'home.hero.line1': 'Work goes on,',
@@ -179,22 +176,6 @@ export const en = {
     'home.book.care': 'Care begins',
     'home.book.careText':
         'Follow along with chat, the care plan and daily reports.',
-
-    'home.demo.title': 'Try it from three points of view',
-    'home.demo.text':
-        'Pick a demo account, then log in with the demo password from the CareConnect team.',
-    'home.demo.seeker': 'Family',
-    'home.demo.seekerText':
-        'Dewi finds a caregiver for her father, books, and follows his care.',
-    'home.demo.seekerOpen': 'Log in as family',
-    'home.demo.caregiver': 'Caregiver',
-    'home.demo.caregiverText':
-        'Ratna manages requests, her schedule, care plans, and daily reports.',
-    'home.demo.caregiverOpen': 'Log in as caregiver',
-    'home.demo.admin': 'Administrator',
-    'home.demo.adminText':
-        'The care team verifies caregivers and handles complaints and feedback.',
-    'home.demo.adminOpen': 'Log in as administrator',
 
     'home.closing.title': 'Ready to find the right caregiver?',
     'home.closing.text':

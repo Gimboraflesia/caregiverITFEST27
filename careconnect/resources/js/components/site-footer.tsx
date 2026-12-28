@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import AppLogo from '@/components/app-logo';
 import { useReference } from '@/hooks/use-reference';
 import { useI18n } from '@/i18n';
-import { CONTACT, SHOW_DEMO, SOCIALS } from '@/lib/site';
+import { CONTACT, SOCIALS } from '@/lib/site';
 import { home, login, register } from '@/routes';
 
 const LINK =
@@ -122,11 +122,6 @@ export function SiteFooter() {
                         <a className={LINK} href="#trust">
                             {t('nav.trust')}
                         </a>
-                        {SHOW_DEMO && (
-                            <a className={LINK} href="#demo">
-                                {t('nav.demo')}
-                            </a>
-                        )}
                         <Link className={LINK} href={register()}>
                             {t('auth.register')}
                         </Link>

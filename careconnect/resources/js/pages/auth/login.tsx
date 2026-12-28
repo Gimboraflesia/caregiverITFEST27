@@ -1,4 +1,4 @@
-import { Form, Head, usePage } from '@inertiajs/react';
+import { Form, Head } from '@inertiajs/react';
 import { useState } from 'react';
 import { Field } from '@/components/field';
 import PasswordInput from '@/components/password-input';
@@ -16,8 +16,6 @@ export default function Login() {
     const { t } = useI18n();
     const check = useChecks();
     const [emailError, setEmailError] = useState<string>();
-    // Kartu akun demo di beranda mengirim emailnya lewat alamat.
-    const email = new URLSearchParams(usePage().url.split('?')[1]).get('email');
 
     return (
         <>
@@ -34,7 +32,6 @@ export default function Login() {
                             type="email"
                             label={t('field.email')}
                             error={emailError ?? errors.email}
-                            defaultValue={email ?? ''}
                             autoComplete="email"
                             onBlur={(e) =>
                                 setEmailError(
