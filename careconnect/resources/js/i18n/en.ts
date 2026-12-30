@@ -42,16 +42,38 @@ export const en = {
     'home.moments.label': 'Everyday care',
     'home.moments.title': 'While you work, they are not alone',
     'home.moments.text':
-        'Small moments of support help people feel safer, more connected, and more at home.',
+        'A caregiver is at home while you are at the office: sharing meals, helping with movement, giving medication reminders, and keeping them company. You stay informed without having to leave work.',
     'home.moments.listen': 'Time to listen',
-    'home.moments.listenText': 'Care begins with understanding the person.',
+    'home.moments.listenText':
+        'Caregivers get to know the habits, stories, and small comforts that matter to your parent.',
     'home.moments.move': 'Support to move',
-    'home.moments.moveText': 'Everyday help that protects independence.',
+    'home.moments.moveText':
+        'From getting out of bed to a morning walk, with just enough help to stay independent.',
     'home.moments.movePhoto': 'A caregiver helping an older adult walk',
     'home.moments.connect': 'Room to connect',
-    'home.moments.connectText': 'Familiar routines and meaningful company.',
+    'home.moments.connectText':
+        'Knitting, dominoes, or a cup of tea. Every day still has something in it.',
     'home.moments.connectPhoto':
         'A caregiver sharing an activity with older adults',
+    'home.moments.helpMeal': 'Meal and medication reminders',
+    'home.moments.helpTalk': 'Someone to talk to',
+    'home.moments.helpReport': 'A report for every visit',
+    'home.day.title': 'One workday, two places running smoothly',
+    'home.day.text': 'An example of an ordinary day with a caregiver visit.',
+    'home.day.morning': 'Breakfast and morning medication',
+    'home.day.morningText':
+        'Company at breakfast, and reminders that follow the care plan.',
+    'home.day.morningYou': 'You have just reached the office',
+    'home.day.walk': 'A slow walk on the porch',
+    'home.day.walkText': 'A little movement, then a rest and a chat.',
+    'home.day.walkYou': 'You are in a meeting',
+    'home.day.noon': 'Lunch and a rest',
+    'home.day.noonText': 'News or a question? A quick chat message is enough.',
+    'home.day.noonYou': 'You send a short reply',
+    'home.day.report': 'The daily report is written',
+    'home.day.reportText':
+        'Meals, mood, and the activities of the day are recorded.',
+    'home.day.reportYou': 'You read it before heading home',
 
     'home.categories.title': 'What kind of care do you need?',
     'home.categories.text':

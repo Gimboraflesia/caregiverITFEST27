@@ -45,16 +45,38 @@ export const id: Record<keyof typeof en, string> = {
     'home.moments.label': 'Perawatan sehari-hari',
     'home.moments.title': 'Saat Anda bekerja, mereka tidak sendirian',
     'home.moments.text':
-        'Bantuan kecil membuat seseorang merasa lebih aman, terhubung, dan nyaman di rumah.',
+        'Pendamping hadir di rumah selama Anda di kantor: menemani makan, membantu bergerak, mengingatkan obat, dan mengajak mengobrol. Anda tetap tahu kabarnya tanpa harus izin pulang.',
     'home.moments.listen': 'Waktu untuk mendengar',
-    'home.moments.listenText': 'Perawatan dimulai dengan memahami orangnya.',
+    'home.moments.listenText':
+        'Pendamping mengenal kebiasaan, cerita, dan hal yang membuat orang tua Anda nyaman.',
     'home.moments.move': 'Bantuan untuk bergerak',
-    'home.moments.moveText': 'Bantuan harian yang menjaga kemandirian.',
+    'home.moments.moveText':
+        'Dari bangun tidur sampai jalan pagi, dibantu seperlunya supaya tetap mandiri.',
     'home.moments.movePhoto': 'Pendamping membantu seorang lansia berjalan',
     'home.moments.connect': 'Ruang untuk terhubung',
-    'home.moments.connectText': 'Rutinitas yang akrab dan teman yang berarti.',
+    'home.moments.connectText':
+        'Merajut, main domino, atau sekadar minum teh. Harinya tetap terisi.',
     'home.moments.connectPhoto':
         'Pendamping menemani lansia beraktivitas bersama',
+    'home.moments.helpMeal': 'Makan dan obat diingatkan',
+    'home.moments.helpTalk': 'Ada teman mengobrol',
+    'home.moments.helpReport': 'Laporan setiap kunjungan',
+    'home.day.title': 'Satu hari kerja, dua tempat yang sama-sama berjalan',
+    'home.day.text': 'Contoh hari biasa saat pendamping berkunjung ke rumah.',
+    'home.day.morning': 'Sarapan dan obat pagi',
+    'home.day.morningText':
+        'Makan ditemani, obat diingatkan sesuai rencana perawatan.',
+    'home.day.morningYou': 'Anda baru sampai kantor',
+    'home.day.walk': 'Jalan santai di teras',
+    'home.day.walkText': 'Bergerak sebentar, lalu istirahat sambil mengobrol.',
+    'home.day.walkYou': 'Anda sedang rapat',
+    'home.day.noon': 'Makan siang dan istirahat',
+    'home.day.noonText': 'Ada kabar atau pertanyaan? Tinggal kirim lewat chat.',
+    'home.day.noonYou': 'Anda membalas chat sebentar',
+    'home.day.report': 'Laporan harian ditulis',
+    'home.day.reportText':
+        'Makan, suasana hati, dan kegiatan hari itu tercatat.',
+    'home.day.reportYou': 'Anda baca sebelum pulang',
 
     'home.categories.title': 'Perawatan apa yang Anda butuhkan?',
     'home.categories.text':
