@@ -6,6 +6,9 @@ CareConnect membantu keluarga mencari, membandingkan, dan memesan pendamping di 
 
 **[Buka website](https://careconnect-production-46def217.up.railway.app)** · [Cara mencoba](#cara-mencoba) · [Jalankan di laptop](#jalankan-di-laptop)
 
+> [!NOTE]
+> **Pembukaan pertama bisa butuh beberapa detik.** Web ini memakai mode hemat (Serverless) dari Railway, jadi servernya otomatis tidur setelah sekitar 5 sampai 10 menit tanpa pengunjung, lalu bangun lagi saat dibuka. Jeda ini berasal dari proses bangun server, bukan karena aplikasinya berat. Kalau muncul halaman error, tunggu sebentar lalu muat ulang.
+
 ![Halaman depan CareConnect](docs/images/beranda.webp)
 
 ## Cara mencoba
@@ -21,7 +24,7 @@ CareConnect membantu keluarga mencari, membandingkan, dan memesan pendamping di 
 | Pendamping (Maya) | `maya@careconnect.test` | `akundemo123` |
 | Admin | `admin@careconnect.test` | `akundemo123` |
 
-Bahasa bisa diganti lewat tombol **EN** atau **ID**. Kalau halaman pertama lama terbuka, tunggu sebentar lalu muat ulang, karena server tidur saat sepi.
+Bahasa bisa diganti lewat tombol **EN** atau **ID**.
 
 > Buka dua jendela browser, satu biasa dan satu penyamaran, supaya bisa masuk sebagai keluarga dan pendamping bersamaan.
 
