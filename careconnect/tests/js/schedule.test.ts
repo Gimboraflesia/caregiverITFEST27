@@ -6,8 +6,8 @@ import {
     shiftRange,
     startTimes,
     visitTime,
-} from '../resources/js/lib/schedule.ts';
-import { SHIFTS } from '../resources/js/lib/types.ts';
+} from '../../resources/js/lib/schedule.ts';
+import { SHIFTS } from '../../resources/js/lib/types.ts';
 
 void test('tiap jam mulai masuk tepat satu waktu', () => {
     const all = SHIFTS.flatMap((shift) => startTimes(shift));

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { passwordLevel } from '../resources/js/lib/password.ts';
+import { passwordLevel } from '../../resources/js/lib/password.ts';
 
 // Contoh yang sama dipakai AccountTest, jadi indikator dan server tidak bisa berbeda.
 const cases: Record<string, string> = JSON.parse(

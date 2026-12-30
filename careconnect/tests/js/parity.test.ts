@@ -1,5 +1,5 @@
 // Membandingkan logika baru dengan hasil prototipe JS lama yang dibekukan di
-// test/data/prototype-scores.json. Kode lamanya ada di riwayat git (76b0a98, folder js/).
+// tests/js/data/prototype-scores.json. Kode lamanya ada di riwayat git (76b0a98, folder js/).
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -8,8 +8,8 @@ import {
     estimateCost,
     nextStatuses,
     todayInJakarta,
-} from '../resources/js/lib/booking.ts';
-import { scoreMatch } from '../resources/js/lib/matching.ts';
+} from '../../resources/js/lib/booking.ts';
+import { scoreMatch } from '../../resources/js/lib/matching.ts';
 
 const old = JSON.parse(
     fs.readFileSync(

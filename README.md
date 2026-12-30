@@ -1,27 +1,126 @@
 # CareConnect
 
-Web untuk mencari, memesan, dan memantau pendamping perawatan (caregiver) di rumah, dalam bahasa Indonesia dan Inggris. Dibuat untuk lomba web **Social Care & Well-being**.
+**Tetap bekerja, keluarga terawat.**
 
-Laravel 13, React 19 (Inertia), Tailwind 4, database Supabase, hosting Railway. Seluruh aplikasinya ada di folder [`careconnect/`](careconnect/).
+CareConnect membantu keluarga mencari, membandingkan, dan memesan pendamping di rumah, lalu menjaga semua orang tetap tahu kabarnya selama perawatan berjalan. Tersedia dalam bahasa Indonesia dan Inggris, di HP sampai desktop.
 
-## Mulai
+**[Buka website](https://careconnect-production-46def217.up.railway.app)** · [Cara mencoba](#cara-mencoba) · [Jalankan di laptop](#jalankan-di-laptop)
 
-- **Windows:** klik dua kali `careconnect/jalankan.cmd`.
-- **Cara manual, Supabase, dan Railway:** [careconnect/README.md](careconnect/README.md).
-- **Kondisi terakhir dan yang belum ada:** [HANDOFF.md](HANDOFF.md).
+![Halaman depan CareConnect](docs/images/beranda.webp)
 
-## Fitur
+## Cara mencoba
 
-- **Keluarga:** isi kebutuhan perawatan, lihat skor kecocokan beserta alasannya, bandingkan pendamping, pesan, chat, baca rencana dan laporan harian, beri masukan.
-- **Pendamping:** daftar dan ditinjau admin, atur jadwal dan profil, terima pemesanan, tulis rencana, laporan harian, dan serah terima.
-- **Admin:** kelola pengguna, pendaftaran dan verifikasi pendamping, keluhan, ulasan, dan kategori.
+1. Buka [halaman masuk](https://careconnect-production-46def217.up.railway.app/login).
+2. Masuk dengan salah satu akun di bawah. Kata sandi semuanya **`akundemo123`**.
+3. Untuk ganti peran, pilih **Keluar** di menu, lalu masuk dengan akun lain.
 
-Skor kecocokan: kebutuhan 35, kategori 20, jadwal 15, lokasi 20, anggaran 10.
+| Peran | Email | Kata sandi |
+| --- | --- | --- |
+| Keluarga (Dewi) | `keluarga@careconnect.test` | `akundemo123` |
+| Pendamping (Ratna) | `pendamping@careconnect.test` | `akundemo123` |
+| Pendamping (Maya) | `maya@careconnect.test` | `akundemo123` |
+| Admin | `admin@careconnect.test` | `akundemo123` |
 
-## Batasan
+Bahasa bisa diganti lewat tombol **EN** atau **ID**. Kalau halaman pertama lama terbuka, tunggu sebentar lalu muat ulang, karena server tidur saat sepi.
 
-Pembayaran hanya simulasi, tidak ada uang yang ditagih. Semua orang di data demo fiktif.
+> Buka dua jendela browser, satu biasa dan satu penyamaran, supaya bisa masuk sebagai keluarga dan pendamping bersamaan.
 
-## Versi lama
+### Sebagai keluarga
 
-Prototipe HTML/JavaScript sebelum versi Laravel sudah dihapus, tetapi masih ada di riwayat git. Commit terakhir yang memuatnya: `76b0a98`.
+1. **Kebutuhan perawatan:** isi siapa yang didampingi, bantuan yang dibutuhkan, jadwal, lokasi, dan anggaran.
+2. **Paling cocok:** lihat skor tiap pendamping dan alasannya. Pilih **Bandingkan** untuk menyandingkan sampai tiga orang.
+3. Pilih **Pesan** pada Ratna atau Maya, periksa ringkasannya, lalu **Kirim permintaan**.
+4. Setelah pendamping menerima, buka pesanannya di **Pemesanan** dan pilih **Bayar sekarang**. Chat dan perawatan terbuka setelah lunas.
+5. **Perawatan:** tulis rencana, baca laporan harian, dan lihat perubahan suasana hati.
+6. **Ulasan:** beri nilai setelah perawatan dimulai.
+
+![Hasil kecocokan dengan skor dan alasannya](docs/images/kecocokan.webp)
+
+![Laporan harian dan grafik suasana hati](docs/images/laporan.webp)
+
+### Sebagai pendamping
+
+1. **Pemesanan:** buka permintaan yang masuk, lalu pilih **Terima** atau **Tolak**.
+2. Setelah keluarga membayar, pilih **Mulai perawatan**. Kalau keluarga memilih tunai, pilih **Konfirmasi uang diterima** dulu.
+3. **Perawatan**, tab **Laporan harian**: isi suasana hati, kegiatan, catatan, dan foto, lalu **Simpan laporan**.
+4. **Perawatan**, tab **Serah terima**: tulis catatan untuk pendamping berikutnya.
+5. Kembali ke pesanannya dan pilih **Selesaikan perawatan**. Tombolnya terbuka setelah semua jadwal punya laporan. Kalau berhenti di tengah jalan, pakai **Akhiri lebih awal**.
+6. **Jadwal** dan **Profil pendamping:** atur waktu yang tersedia dan isi profil.
+
+Mau mencoba dari awal sebagai pendamping baru? Pilih **Daftar jadi pendamping** di halaman depan. Pendaftarannya lalu ditinjau admin.
+
+![Halaman pesanan dari sisi pendamping](docs/images/pendamping.webp)
+
+### Sebagai admin
+
+1. **Pendamping:** tinjau pendaftaran dan cek identitas, latar belakang, sertifikat, dan referensi.
+2. **Pengguna:** cari akun, nonaktifkan, atau aktifkan lagi.
+3. **Pemesanan:** lihat semua pesanan dan ubah statusnya bila perlu.
+4. **Moderasi:** jawab masalah yang dilaporkan dan sembunyikan ulasan yang melanggar.
+5. **Kategori:** atur jenis layanan.
+
+Admin tidak bisa membaca rencana dan laporan perawatan, karena itu milik keluarga dan pendampingnya.
+
+## Yang membuatnya berbeda
+
+- **Skor kecocokan perawatan.** Setiap pendamping mendapat skor dari 100, disusun dari jawaban keluarga, lengkap dengan alasannya.
+- **Paspor pendamping.** Satu profil berisi gaya merawat, cara berkomunikasi, batasan kerja, dan status cek identitas, latar belakang, sertifikat, dan referensi.
+- **Catatan perawatan yang berlanjut.** Rencana, laporan harian, dan serah terima ada di satu tempat, jadi pendamping baru langsung tahu yang perlu dilanjutkan.
+
+| Faktor skor | Bobot |
+| ----------- | ----: |
+| Kebutuhan   |    35 |
+| Kategori    |    20 |
+| Lokasi      |    20 |
+| Jadwal      |    15 |
+| Anggaran    |    10 |
+
+Layanannya mencakup perawatan lansia, pengasuhan anak, dukungan kebutuhan khusus, pemulihan pasca rawat inap, serta teman dan bantuan harian.
+
+## Teknologi
+
+| Bagian | Yang dipakai |
+| --- | --- |
+| Server | Laravel 13, PHP 8.4 |
+| Antarmuka | React 19, Inertia 3, TypeScript, Tailwind CSS 4 |
+| Database | PostgreSQL di Supabase |
+| Hosting | Railway |
+
+## Susunan folder
+
+```
+.
+├── careconnect/        Aplikasi web
+│   ├── app/            Aturan bisnis, hak akses, dan controller
+│   ├── database/       Migrasi, seeder, dan data awal
+│   ├── lang/           Pesan server (ID dan EN)
+│   ├── resources/js/   Halaman dan komponen React, teks ID dan EN
+│   ├── routes/         Daftar alamat halaman
+│   └── tests/          Tes server (Feature) dan tes antarmuka (js)
+└── docs/               Panduan pengembangan, deploy, dan gambar
+```
+
+## Jalankan di laptop
+
+Butuh PHP 8.4, Composer, dan Node.js 22.18 atau 24.11 ke atas.
+
+```bash
+cd careconnect
+composer install
+npm install
+cp .env.example .env          # isi DEMO_PASSWORD=akundemo123
+php artisan key:generate
+php artisan migrate --seed
+composer dev
+```
+
+Lalu buka <http://localhost:8000>. Selengkapnya:
+
+- [Panduan pengembangan](docs/pengembangan.md): akun untuk mencoba, struktur kode, dan pemeriksaan
+- [Panduan deploy](docs/deploy.md): Supabase dan Railway
+
+## Batasan saat ini
+
+- Pembayaran dicatat di aplikasi, belum terhubung ke layanan pembayaran. Tidak ada uang yang ditagih.
+- Lupa kata sandi dan verifikasi email belum ada.
+- Dokumen verifikasi pendamping belum bisa diunggah, hanya ditandai siap ditinjau.

@@ -138,7 +138,7 @@ class AccountTest extends TestCase
     {
         $this->withoutMiddleware(ThrottleRequests::class);
         $user = User::factory()->createOne();
-        foreach (json_decode((string) file_get_contents(base_path('test/data/passwords.json')), true) as $password => $level) {
+        foreach (json_decode((string) file_get_contents(base_path('tests/js/data/passwords.json')), true) as $password => $level) {
             $password = (string) $password;
             $this->post('/register', [...$this->seeker(), 'email' => uniqid().'@example.com', 'password' => $password, 'password_confirmation' => $password])
                 ->{$level === 'good' ? 'assertSessionHasNoErrors' : 'assertSessionHasErrors'}('password');

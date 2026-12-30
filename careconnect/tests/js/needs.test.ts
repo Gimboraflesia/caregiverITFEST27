@@ -5,11 +5,11 @@ import {
     groupNeeds,
     NEED_GROUPS,
     offeredNeeds,
-} from '../resources/js/lib/needs.ts';
+} from '../../resources/js/lib/needs.ts';
 
 const { needs, categories } = JSON.parse(
     readFileSync(
-        new URL('../database/data/reference.json', import.meta.url),
+        new URL('../../database/data/reference.json', import.meta.url),
         'utf8',
     ),
 ) as { needs: { id: string }[]; categories: { needs: string[] }[] };
